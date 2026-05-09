@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --main-color: #007abd;
+  --bg-color: linear-gradient(135deg, #001f33, #007abd); 
+}
+
+body {
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+}
