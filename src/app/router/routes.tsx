@@ -5,7 +5,9 @@ import Login from "../../pages/auth/login";
 import { ROUTES } from "../constants/routesPaths";
 import Home from "../../pages/dashboard/home";
 import ForgotPassword from "../../pages/auth/forgot-password";
-import EnterCode from "../../pages/auth/enter-code";
+import VerifyCode from "../../pages/auth/verify-code";
+import ResetPassword from "../../pages/auth/reset-password";
+import MainLayout from "../layouts/main-layout";
 
 
 export default function AppRoutes() {
@@ -16,10 +18,13 @@ export default function AppRoutes() {
             <Route element={<AuthLayout />}>
                 <Route path={ROUTES.LOGIN} element={<Login />} />
                 <Route path={ROUTES.FORGOTPASSWORD} element={<ForgotPassword />} />
-                <Route path={ROUTES.ENTERCODE} element={<EnterCode />} />
+                <Route path={ROUTES.VERIFYCODE} element={<VerifyCode />} />
+                <Route path={ROUTES.RESETPASSWORD} element={<ResetPassword />} />
             </Route>
             <Route element={<PrivateRoute />}>
-                <Route path={ROUTES.HOME} element={<Home />} />
+                <Route element={<MainLayout />}>
+                    <Route path={ROUTES.HOME} element={<Home />} />
+                </Route>
             </Route>
         </Routes>
     )

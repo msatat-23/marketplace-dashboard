@@ -5,6 +5,7 @@ import type { LoginParams, ReturnedUserAfterLoginType } from "../../types/authTy
 import { LOCAL_STORAGE_KEYS } from "../../constants/localStorageKeys";
 import { logoutRequest } from "../../../features/auth/api/auth.api";
 import { useNavigate } from "react-router";
+import { ROUTES } from "../../constants/routesPaths";
 
 
 
@@ -93,7 +94,7 @@ export default function AuthContextProvider({ children }: AuthProviderProps) {
         } finally {
             clearAuth();
             setLoading(false);
-            navigate("/login");
+            navigate(ROUTES.LOGIN);
         }
 
     };

@@ -1,5 +1,21 @@
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
+@import "./variables/colors.css";
+@import "./variables/typography.css";
+@import "./variables/spacing.css";
+@import "./variables/radius.css";
+@import "./variables/shadows.css";
+@import "./variables/transitions.css";
+@import "./variables/z-index.css";
+
+@import "./base/global.css";
+@import "./base/utilities.css";
+
+@import "./components/button.css";
+@import "./components/input.css";
+@import "./components/card.css";
+@import "./components/table.css";
+
 * {
   margin: 0;
   padding: 0;
@@ -8,7 +24,7 @@
 
 :root {
   --main-color: #007abd;
-  --bg-color: linear-gradient(135deg, #001f33, #007abd); 
+  --bg-color: linear-gradient(135deg, #001f33, #007abd);
 }
 
 body {

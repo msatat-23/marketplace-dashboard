@@ -1,0 +1,58 @@
+:root {
+  /* ========== Brand Colors ========== */
+  --main-color: #007abd;
+  --main-color-hover: #1090d8;
+  --main-color-active: #00659d;
+  --main-color-soft: rgba(0, 122, 189, 0.12);
+
+  --accent-color: #38bdf8;
+  --accent-color-hover: #7dd3fc;
+  --accent-color-soft: rgba(56, 189, 248, 0.15);
+
+  /* ========== Backgrounds ========== */
+  --bg-auth-color: linear-gradient(135deg, #001f33, #007abd);
+  --bg-main-color: #f4f7fb;
+  --bg-solid-dark: #00111d;
+  --bg-solid: #001f33;
+  --bg-soft: #0b2f47;
+  --bg-card: rgba(255, 255, 255, 0.1);
+  --bg-card-strong: rgba(255, 255, 255, 0.14);
+  --bg-card-hover: rgba(255, 255, 255, 0.16);
+  --bg-input: rgba(255, 255, 255, 0.08);
+  --bg-input-focus: rgba(255, 255, 255, 0.14);
+  --bg-overlay: rgba(0, 10, 20, 0.45);
+
+  /* ========== Text Colors ========== */
+  --text-primary: rgba(255, 255, 255, 0.96);
+  --text-secondary: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-placeholder: rgba(255, 255, 255, 0.45);
+  --text-dark-on-accent: #001f33;
+
+  /* ========== Border Colors ========== */
+  --border-color: rgba(255, 255, 255, 0.16);
+  --border-color-strong: rgba(255, 255, 255, 0.22);
+  --border-accent: rgba(125, 211, 252, 0.8);
+
+  /* ========== Status Colors ========== */
+  --success-color: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.15);
+
+  --warning-color: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+
+  --danger-color: #e53935;
+  --danger-soft: rgba(229, 57, 53, 0.15);
+
+  --info-color: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.15);
+
+  /* ========== Table ========== */
+  --table-row-hover: rgba(255, 255, 255, 0.06);
+  --table-head-bg: rgba(255, 255, 255, 0.08);
+
+  /* ========== Scrollbar ========== */
+  --scrollbar-bg: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+}

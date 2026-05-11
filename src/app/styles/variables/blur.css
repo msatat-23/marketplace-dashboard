@@ -1,0 +1,6 @@
+:root {
+  /* ========== Blur ========== */
+  --blur-sm: blur(8px);
+  --blur-md: blur(14px);
+  --blur-lg: blur(18px);
+}

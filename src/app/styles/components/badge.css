@@ -1,0 +1,35 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.badgePrimary {
+  background: rgba(56, 189, 248, 0.12);
+  color: #8bdcff;
+}
+
+.badgeNeutral {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+.badgeSuccess {
+  background: var(--success-soft);
+  color: #7df0a4;
+}
+
+.badgeWarning {
+  background: var(--warning-soft);
+  color: #ffd27a;
+}
+
+.badgeDanger {
+  background: var(--danger-soft);
+  color: #ff8c89;
+}

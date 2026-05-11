@@ -47,13 +47,54 @@ export type LoginApiResponse = {
         accessToken: string;
         refreshToken: string;
     };
-}
+};
 
 export type LogoutFormValues = {
     refreshToken: string;
-}
+};
 
 export type LogoutApiResponse = {
     message: string
-}
+};
+
+export type ForgotPasswordValues = {
+    phone: string;
+};
+
+export type VerifyResetPasswordValuesReactHookForm = {
+    code: string;
+};
+
+export type VerifyResetPasswordValues = {
+    phone: string;
+    code: string;
+};
+
+export type ResetPasswordValues = {
+    phone: string;
+    resetToken: string;
+    newPassword: string;
+};
+
+export type ForgotPasswordApiResponse = {
+    success: boolean;
+    data: {
+        message: string;
+    }
+};
+
+export type VerifyResetCodeApiResponse = {
+    success: boolean;
+    data: {
+        message: string;
+        resetToken: string;
+    }
+};
+
+export type ResetPasswordResponse = {
+    success: boolean;
+    data: {
+        message: string;
+    }
+};
 

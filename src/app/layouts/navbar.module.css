@@ -1,0 +1,4 @@
+.navbar {
+  width: 100%;
+  padding: var(--space-4) var(--space-3);
+}

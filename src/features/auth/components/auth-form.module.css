@@ -55,6 +55,7 @@
   color: rgba(255, 255, 255, 0.95);
   direction: ltr;
   text-align: right;
+  transition: all 0.3s ease;
 }
 .input::placeholder {
   color: rgba(255, 255, 255, 0.45);
@@ -68,13 +69,13 @@
   box-shadow:
     0 0 0 4px rgba(56, 189, 248, 0.15),
     0 0 20px rgba(56, 189, 248, 0.18);
-
-  transition: all 0.3s ease;
 }
 
 .link {
+  width: 100%;
   color: #bae6fd;
   transition: color 0.3s;
+  text-align: right;
 }
 .link:hover {
   color: #ffffff;

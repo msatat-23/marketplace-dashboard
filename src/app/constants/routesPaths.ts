@@ -4,6 +4,7 @@ export const ROUTES = {
     HOME: "/",
     LOGIN: "/login",
     FORGOTPASSWORD: "/forgot-password",
-    ENTERCODE: "/enter-code",
+    VERIFYCODE: "/forgot-password/verify-code",
+    RESETPASSWORD: "/forgot-password/reset-password",
     DASHBOARD: "/dashboard",
 };

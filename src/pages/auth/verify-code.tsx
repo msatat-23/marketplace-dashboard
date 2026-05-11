@@ -3,7 +3,7 @@ import classes from "./auth.module.css";
 
 
 
-export default function EnterCode() {
+export default function VerifyCode() {
 
     return <div className={classes.authPage}>
         <h1 className={classes.h1}>تأكيد رقم الهاتف</h1>
