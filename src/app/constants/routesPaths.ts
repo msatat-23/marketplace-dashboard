@@ -1,10 +1,15 @@
 
 
 export const ROUTES = {
-    HOME: "/",
     LOGIN: "/login",
     FORGOTPASSWORD: "/forgot-password",
     VERIFYCODE: "/forgot-password/verify-code",
     RESETPASSWORD: "/forgot-password/reset-password",
-    DASHBOARD: "/dashboard",
+    HOME: "/",
+    USERS: "/users",
+    STOREAPPLICATIONS: "/store-applications",
+    STORES: "/stores",
+    CATEGORIES: "/categories",
+    LISTINGS: "/listings",
 };
+

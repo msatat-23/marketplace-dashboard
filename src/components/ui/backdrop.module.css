@@ -1,0 +1,35 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  animation: backdropOpacity 0.3s;
+}
+
+@keyframes backdropOpacity {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.base {
+  z-index: var(--z-base);
+}
+
+.dropdown {
+  z-index: var(--z-dropdown);
+}
+
+.sticky {
+  z-index: var(--z-sticky);
+}
+
+.sidebar {
+  z-index: var(--z-sidebar);
+}
+
+.overlay {
+  z-index: var(--z-overlay);
+}

@@ -1,0 +1,189 @@
+.navbar {
+  width: 100%;
+  min-height: 78px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+  background: var(--bg-navbar);
+  border-bottom: 1px solid var(--border-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rightSection {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menuButton {
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.menuButton:hover {
+  transform: scale(1.1);
+}
+
+.pageTitleWrapper {
+  min-width: 0;
+}
+
+.pageTitle {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pageSubtitle {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchWrapper {
+  position: relative;
+}
+
+.searchToggle {
+  width: 46px;
+  height: 46px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.searchToggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.searchIcon {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--main-color);
+}
+
+.adminInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #007abd);
+  color: #001f33;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+}
+
+.adminText {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.adminName {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.adminRole {
+  color: var(--main-color);
+  font-size: 12px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+  .rightSection {
+    gap: 40px;
+  }
+  .pageTitle {
+    font-size: 22px;
+  }
+
+  .pageSubtitle {
+    font-size: 13px;
+  }
+
+  .adminText {
+    display: flex;
+  }
+
+  .searchBox {
+    top: 92px;
+    right: 20px;
+    left: auto;
+    width: min(560px, calc(100vw - 40px));
+    padding: 16px;
+  }
+
+  .searchTop {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar {
+    min-height: 86px;
+    padding: 18px 24px;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .searchWrapper {
+    position: relative;
+  }
+
+  .searchBox {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: auto;
+    width: 620px;
+    max-width: calc(100vw - 420px);
+  }
+}
