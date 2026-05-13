@@ -1,0 +1,35 @@
+.pendingList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pendingItem {
+  min-height: 58px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--bg-surface-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.pendingLabel {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pendingValue {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--main-color-soft);
+  color: var(--main-color);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+}

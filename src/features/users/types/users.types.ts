@@ -1,0 +1,48 @@
+import type { PaginationMeta } from "../../../app/types/paginationTypes";
+import type { SortOrder } from "../../../app/types/sortingTypes";
+
+export type UserStatus = "ACTIVE" | "PENDING" | "SUSPENDED";
+export type UserRole = "USER" | "ADMIN" | "SUPERADMIN";
+
+export type UserListItem = {
+    id: string;
+    fullName: string;
+    phone: string;
+    email: string | null;
+    avatarUrl: string | null;
+    cityName: string | null;
+    status: UserStatus;
+    role: UserRole;
+    phoneVerified: boolean;
+    emailVerified: boolean;
+    createdAt: string;
+    lastLoginAt: string | null;
+};
+
+export type UsersSummary = {
+    totalUsers: number;
+    activeUsers: number;
+    pendingUsers: number;
+    suspendedUsers: number;
+};
+
+export type UsersFilters = {
+    search: string;
+    status: "ALL" | UserStatus;
+    role: "ALL" | UserRole;
+    cityId: string;
+    sortBy: UsersSortBy;
+    sortOrder: SortOrder;
+};
+
+export type UsersSortBy =
+    | "createdAt"
+    | "fullName"
+    | "lastLoginAt"
+    | "status";
+
+export type UsersPageData = {
+    summary: UsersSummary;
+    users: UserListItem[];
+    pagination: PaginationMeta;
+};
