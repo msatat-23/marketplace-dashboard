@@ -1,7 +1,7 @@
 import classes from "./performance-chart.module.css";
 import DashboardSectionCard from "./section-card";
-import { monthlyPerformance } from "../data/home.data";
 import DashboardCustomTooltip from "./custom-tooltip";
+
 import {
     ResponsiveContainer,
     AreaChart,
@@ -11,8 +11,18 @@ import {
     XAxis,
     YAxis,
 } from "recharts";
+import type { DashboardMonthlyPerformanceResponse } from "../types/home.api.types";
 
-export default function DashboardPerformanceChart() {
+type DashboardPerformanceChartProps = {
+    monthlyPerformance?: DashboardMonthlyPerformanceResponse[];
+};
+
+export default function DashboardPerformanceChart(
+    { monthlyPerformance }: DashboardPerformanceChartProps
+) {
+
+
+
     return (
         <DashboardSectionCard
             title="نمو المستخدمين والإعلانات"

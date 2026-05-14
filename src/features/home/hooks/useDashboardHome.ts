@@ -1,100 +1,87 @@
 import { useEffect, useState } from "react";
 import { getDashboardHomeRequest } from "../api/home.api";
 import type { DashboardHomeApiResponseData } from "../types/home.api.types";
-import { useAuthStore } from "../../../app/contexts/auth-context/useAuthStore";
+import { handleBackendError } from "../../../app/utils/handleBackendError";
+import { useAppStore } from "../../../app/contexts/app-context/useAppStore";
+
 
 type UseDashboardHomeReturn = {
     data: DashboardHomeApiResponseData | null;
-    loading: boolean;
-    error: string | null;
+    mainPageLoading: boolean;
+    mainPageError: string | null;
     refetch: () => Promise<void>;
 };
 
 export const useDashboardHome = (): UseDashboardHomeReturn => {
-    const { token } = useAuthStore();
 
     const [data, setData] =
         useState<DashboardHomeApiResponseData | null>(null);
 
-    const [loading, setLoading] =
-        useState<boolean>(true);
+    const {
+        mainPageLoading,
+        mainPageError,
+        setMainPageLoading,
+        setMainPageError
+    } = useAppStore();
 
-    const [error, setError] =
-        useState<string | null>(null);
-
-    const fetchDashboardHome = async (currentToken: string) => {
-        const result = await getDashboardHomeRequest(currentToken);
+    const fetchDashboardHome = async () => {
+        const result = await getDashboardHomeRequest();
         return result;
     };
 
     useEffect(() => {
-        let isMounted = true;
 
         const run = async () => {
-            if (!token) {
-                if (isMounted) {
-                    setError("Unauthorized");
-                    setLoading(false);
-                }
-                return;
-            }
 
             try {
-                if (isMounted) {
-                    setLoading(true);
-                    setError(null);
-                }
 
-                const result = await fetchDashboardHome(token);
+                setMainPageLoading(true);
+                setMainPageError(null);
 
-                if (isMounted) {
-                    setData(result);
-                }
+                const result = await fetchDashboardHome();
+
+
+                setData(result.data);
+
             } catch (err) {
-                console.error(err);
 
-                if (isMounted) {
-                    setError("حدث خطأ أثناء تحميل بيانات الصفحة الرئيسية");
-                }
+                const message = handleBackendError(err);
+                setMainPageError(message);
+
             } finally {
-                if (isMounted) {
-                    setLoading(false);
-                }
+                setMainPageLoading(false);
             }
         };
 
         run();
 
-        return () => {
-            isMounted = false;
-        };
-    }, [token]);
+    }, [setMainPageError, setMainPageLoading]);
 
     const refetch = async () => {
-        if (!token) {
-            setError("Unauthorized");
-            setLoading(false);
-            return;
-        }
 
         try {
-            setLoading(true);
-            setError(null);
 
-            const result = await fetchDashboardHome(token);
-            setData(result);
+            setMainPageLoading(true);
+            setMainPageError(null);
+
+            const result = await fetchDashboardHome();
+
+            setData(result.data);
+
         } catch (err) {
-            console.error(err);
-            setError("حدث خطأ أثناء تحميل بيانات الصفحة الرئيسية");
+
+            const message = handleBackendError(err);
+            setMainPageError(message);
+
         } finally {
-            setLoading(false);
+            setMainPageLoading(false);
         }
     };
 
     return {
         data,
-        loading,
-        error,
+        mainPageLoading,
+        mainPageError,
         refetch,
     };
 };

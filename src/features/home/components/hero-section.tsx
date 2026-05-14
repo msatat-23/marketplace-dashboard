@@ -1,9 +1,12 @@
 import classes from "./hero-section.module.css";
 import { quickActions } from "../data/home.data";
-import { Navigate } from "react-router";
+import { useNavigate } from "react-router";
 
 
 export default function DashboardHeroSection() {
+
+    const navigate = useNavigate();
+
     return (
         <section className={classes.heroSection}>
             <div className={classes.heroContent}>
@@ -20,10 +23,9 @@ export default function DashboardHeroSection() {
                 <div className={classes.heroActions}>
                     {
                         quickActions.map((action) => (
-                            <button
-                                key={action.title}
+                            <button key={action.title}
                                 className={classes.actionButton}
-                                onClick={() => <Navigate to={action.link} />}>
+                                onClick={() => navigate(action.link)}>
                                 {action.title}
                             </button>))
                     }

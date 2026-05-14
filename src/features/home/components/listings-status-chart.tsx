@@ -1,10 +1,17 @@
 import classes from "./listings-status-chart.module.css";
 import DashboardSectionCard from "./section-card";
-import { listingsStatusData } from "../data/home.data";
 import DashboardCustomTooltip from "./custom-tooltip";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
+import type { DashboardListingsStatusResponse } from "../types/home.api.types";
 
-export default function DashboardListingsStatusChart() {
+type DashboardListingsStatusChartProps = {
+    listingsStatus?: DashboardListingsStatusResponse[];
+};
+
+const COLORS = ["#38bdf8", "#f59e0b", "#dc2626", "#16a34a"];
+
+export default function DashboardListingsStatusChart(
+    { listingsStatus }: DashboardListingsStatusChartProps) {
     return (
         <DashboardSectionCard
             title="حالة الإعلانات"
@@ -13,16 +20,18 @@ export default function DashboardListingsStatusChart() {
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie
-                            data={listingsStatusData}
+                            data={listingsStatus}
                             dataKey="value"
                             nameKey="name"
                             innerRadius={60}
                             outerRadius={95}
-                            paddingAngle={4}
-                        >
-                            {listingsStatusData.map((entry) => (
-                                <Cell key={entry.name} fill={entry.color} />
-                            ))}
+                            paddingAngle={4} >
+                            {
+                                listingsStatus &&
+                                listingsStatus.map((entry, index) => (
+                                    <Cell key={entry.name}
+                                        fill={COLORS[index % COLORS.length]} />))
+                            }
                         </Pie>
                         <Tooltip content={<DashboardCustomTooltip />} />
                     </PieChart>
@@ -30,16 +39,18 @@ export default function DashboardListingsStatusChart() {
             </div>
 
             <div className={classes.legend}>
-                {listingsStatusData.map((item) => (
-                    <div key={item.name} className={classes.legendItem}>
-                        <span
-                            className={classes.legendDot}
-                            style={{ backgroundColor: item.color }}
-                        />
-                        <span className={classes.legendText}>{item.name}</span>
-                        <span className={classes.legendValue}>{item.value}%</span>
-                    </div>
-                ))}
+                {
+                    listingsStatus &&
+                    listingsStatus.map((item, index) => (
+                        <div key={item.name} className={classes.legendItem}>
+                            <span
+                                className={classes.legendDot}
+                                style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                            />
+                            <span className={classes.legendText}>{item.name}</span>
+                            <span className={classes.legendValue}>{item.value}%</span>
+                        </div>))
+                }
             </div>
         </DashboardSectionCard>
     );

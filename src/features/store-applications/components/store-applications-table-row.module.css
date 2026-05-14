@@ -1,0 +1,104 @@
+.applicationInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.name {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaText {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.metaDivider {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.applicantInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+}
+
+.applicantName {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.applicantMeta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.badge {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.PENDING {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.APPROVED {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.NEEDS_CHANGES {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+
+.REJECTED {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.DRAFT,
+.CANCELLED {
+  background: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+}
+
+.viewButton {
+  min-width: 82px;
+  height: 38px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: var(--main-color);
+  color: var(--text-inverse);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.viewButton:hover {
+  background: var(--main-color-hover);
+  transform: translateY(-1px);
+}

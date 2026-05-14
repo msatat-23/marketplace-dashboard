@@ -1,0 +1,100 @@
+.card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.name {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.meta {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.badge {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.PENDING {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.APPROVED {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.NEEDS_CHANGES {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+
+.REJECTED {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.DRAFT,
+.CANCELLED {
+  background: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detailItem {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.viewButton {
+  width: 100%;
+  height: 42px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: var(--main-color);
+  color: var(--text-inverse);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.viewButton:hover {
+  background: var(--main-color-hover);
+  transform: translateY(-1px);
+}

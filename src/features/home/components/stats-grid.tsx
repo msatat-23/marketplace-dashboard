@@ -1,12 +1,61 @@
 import classes from "./stats-grid.module.css";
-import { stats } from "../data/home.data";
 import DashboardStatCard from "./stat-card";
+import StatSkeletonContainer from "../ui/stat-skeleton";
+import { useAppStore } from "../../../app/contexts/app-context/useAppStore";
+import type { DashboardStatsResponse } from "../types/home.api.types";
 
-export default function DashboardStatsGrid() {
+type DashboardStatsGridProps = {
+    stats?: DashboardStatsResponse;
+};
+
+const statsNum = Array.from({ length: 4 }, (_, index) => index);
+
+export default function DashboardStatsGrid(
+    { stats }: DashboardStatsGridProps) {
+
+    const { mainPageLoading } = useAppStore();
+
+    const items = [
+        {
+            title: "إجمالي المستخدمين",
+            value: String(stats?.totalUsers),
+            change: "Live",
+            positive: true,
+        },
+        {
+            title: "إجمالي المتاجر",
+            value: String(stats?.totalStores),
+            change: "Live",
+            positive: true,
+        },
+        {
+            title: "إجمالي الإعلانات",
+            value: String(stats?.totalListings),
+            change: "Live",
+            positive: true,
+        },
+        {
+            title: "طلبات المتاجر المعلقة",
+            value: String(stats?.pendingStoreApplications),
+            change: "Pending",
+            positive: false,
+        },
+    ];
+
+
+
+    if (mainPageLoading)
+        return (<section className={classes.statsGrid}>
+            {
+                statsNum.map((stat) =>
+                    <StatSkeletonContainer key={stat} />)
+            }
+        </section>);
+
 
     return (<section className={classes.statsGrid}>
         {
-            stats.map((item) => (
+            items.map((item) => (
                 <DashboardStatCard key={item.title} item={item} />))
         }
     </section>);

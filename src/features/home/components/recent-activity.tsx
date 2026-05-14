@@ -1,28 +1,43 @@
 import classes from "./recent-activity.module.css";
 import DashboardSectionCard from "./section-card";
-import { recentActivities } from "../data/home.data";
+import type { DashboardRecentActivityResponse }
+    from "../types/home.api.types";
 
-export default function DashboardRecentActivity() {
+type DashboardRecentActivityProps = {
+    recentActivity?: DashboardRecentActivityResponse[];
+}
+
+export default function DashboardRecentActivity(
+    { recentActivity }: DashboardRecentActivityProps
+) {
+
+
     return (
         <DashboardSectionCard
             title="آخر النشاطات"
-            subtitle="متابعة آخر الأحداث داخل المنصة"
-        >
+            subtitle="متابعة آخر الأحداث داخل المنصة" >
             <div className={classes.activityList}>
-                {recentActivities.map((activity) => (
-                    <div key={activity.title} className={classes.activityItem}>
-                        <span
-                            className={`${classes.activityDot} ${classes[activity.type]}`}
-                        />
-                        <div className={classes.activityContent}>
-                            <h4 className={classes.activityTitle}>{activity.title}</h4>
-                            <p className={classes.activityDescription}>
-                                {activity.description}
-                            </p>
-                        </div>
-                        <span className={classes.activityTime}>{activity.time}</span>
-                    </div>
-                ))}
+                {
+                    recentActivity &&
+                    recentActivity.map((activity) => (
+                        <div key={activity.title} className={classes.activityItem}>
+                            <span className={`${classes.activityDot} ${classes[activity.type]}`} />
+
+                            <div className={classes.activityContent}>
+                                <h4 className={classes.activityTitle}>
+                                    {activity.title}
+                                </h4>
+                                <p className={classes.activityDescription}>
+                                    {activity.description}
+                                </p>
+                            </div>
+
+                            <span className={classes.activityTime}>
+                                {activity.time}
+                            </span>
+
+                        </div>))
+                }
             </div>
         </DashboardSectionCard>
     );

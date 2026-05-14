@@ -1,6 +1,5 @@
 import classes from "./applications-chart.module.css";
 import DashboardSectionCard from "./section-card";
-import { applicationsData } from "../data/home.data";
 import DashboardCustomTooltip from "./custom-tooltip";
 import {
     ResponsiveContainer,
@@ -11,8 +10,16 @@ import {
     Tooltip,
     Bar,
 } from "recharts";
+import type { DashboardWeeklyStoreApplicationsResponse } from "../types/home.api.types";
 
-export default function DashboardApplicationsChart() {
+type DashboardApplicationsChartType = {
+    weeklyStoreApplications?: DashboardWeeklyStoreApplicationsResponse[]
+};
+
+export default function DashboardApplicationsChart(
+    { weeklyStoreApplications }: DashboardApplicationsChartType) {
+
+
     return (
         <DashboardSectionCard
             title="طلبات المتاجر هذا الأسبوع"
@@ -20,7 +27,7 @@ export default function DashboardApplicationsChart() {
         >
             <div className={classes.barWrapper}>
                 <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={applicationsData}>
+                    <BarChart data={weeklyStoreApplications}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e8eef5" />
                         <XAxis dataKey="name" stroke="#64748b" />
                         <YAxis stroke="#64748b" />
