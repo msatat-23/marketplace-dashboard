@@ -13,7 +13,7 @@ const statsNum = Array.from({ length: 4 }, (_, index) => index);
 export default function DashboardStatsGrid(
     { stats }: DashboardStatsGridProps) {
 
-    const { mainPageLoading } = useAppStore();
+    const { mainPageLoading, mainPageError } = useAppStore();
 
     const items = [
         {
@@ -51,6 +51,14 @@ export default function DashboardStatsGrid(
                     <StatSkeletonContainer key={stat} />)
             }
         </section>);
+
+
+    if (mainPageError)
+        return null;
+
+
+    if (!stats)
+        return null;
 
 
     return (<section className={classes.statsGrid}>

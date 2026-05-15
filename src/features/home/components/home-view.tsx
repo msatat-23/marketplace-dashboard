@@ -5,6 +5,7 @@ import DashboardChartsSection from "./charts-section";
 import DashboardSecondarySection from "./secondary-section";
 import DashboardBottomSection from "./bottom-section";
 import { useDashboardHome } from "../hooks/useDashboardHome";
+import Error from "../../../components/error/error";
 
 export default function DashboardHomeView() {
 
@@ -16,25 +17,11 @@ export default function DashboardHomeView() {
     if (!mainPageLoading && mainPageError) {
 
         return (
-            <section className={classes.stateWrapper}>
-                <div className={classes.stateCard}>
-                    <div className={classes.stateIcon}>!</div>
-                    <h2 className={classes.stateTitle}>تعذر تحميل الصفحة الرئيسية</h2>
-                    <p className={classes.stateText}>
-                        {mainPageError || "حدث خطأ أثناء تحميل الصفحة"}
-                    </p>
-                    <button
-                        type="button"
-                        className={classes.retryButton}
-                        onClick={() => void refetch()}
-                    >
-                        إعادة المحاولة
-                    </button>
-                </div>
-            </section>
+            <Error mainPageError={mainPageError} refetch={refetch} />
         );
 
     };
+
 
     return (
         <section className={classes.homePage}>

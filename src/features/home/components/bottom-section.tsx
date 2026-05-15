@@ -26,6 +26,10 @@ export default function DashboardBottomSection(
         return null;
 
 
+    if (!recentActivity)
+        return null;
+
+
     return (
         <section className={classes.bottomGrid}>
             <DashboardRecentActivity recentActivity={recentActivity} />

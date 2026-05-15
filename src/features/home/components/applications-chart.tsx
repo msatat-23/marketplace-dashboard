@@ -20,11 +20,12 @@ export default function DashboardApplicationsChart(
     { weeklyStoreApplications }: DashboardApplicationsChartType) {
 
 
+
     return (
         <DashboardSectionCard
             title="طلبات المتاجر هذا الأسبوع"
-            subtitle="عدد الطلبات المرسلة خلال الأسبوع الحالي"
-        >
+            subtitle="عدد الطلبات المرسلة خلال الأسبوع الحالي"  >
+
             <div className={classes.barWrapper}>
                 <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={weeklyStoreApplications}>
@@ -41,6 +42,7 @@ export default function DashboardApplicationsChart(
                     </BarChart>
                 </ResponsiveContainer>
             </div>
+
         </DashboardSectionCard>
     );
 }

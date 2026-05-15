@@ -33,6 +33,9 @@ export default function DashboardChartsSection(
         return null;
 
 
+    if (!monthlyPerformance || !listingsStatus)
+        return null;
+
     return (
         <section className={classes.mainGrid}>
             <DashboardPerformanceChart monthlyPerformance={monthlyPerformance} />

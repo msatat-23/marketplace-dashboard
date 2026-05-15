@@ -29,6 +29,11 @@ export default function DashboardSecondarySection(
     if (mainPageError)
         return null;
 
+
+    if (!weeklyStoreApplications || !attention)
+        return null;
+
+
     return (
         <section className={classes.secondaryGrid}>
             <DashboardApplicationsChart weeklyStoreApplications={weeklyStoreApplications} />
