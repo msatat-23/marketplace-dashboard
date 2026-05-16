@@ -1,5 +1,5 @@
-import classes from "./store-applications-summary-cards.module.css";
 import type { StoreApplicationsSummary } from "../types/store-applications.types";
+import SummaryCards from "../../../components/shared/summary-cards";
 
 type StoreApplicationsSummaryCardsProps = {
     summary: StoreApplicationsSummary;
@@ -8,6 +8,7 @@ type StoreApplicationsSummaryCardsProps = {
 export default function StoreApplicationsSummaryCards({
     summary,
 }: StoreApplicationsSummaryCardsProps) {
+
     const items = [
         {
             title: "إجمالي الطلبات",
@@ -28,13 +29,6 @@ export default function StoreApplicationsSummaryCards({
     ];
 
     return (
-        <section className={classes.grid}>
-            {items.map((item) => (
-                <article key={item.title} className={classes.card}>
-                    <p className={classes.cardTitle}>{item.title}</p>
-                    <h2 className={classes.cardValue}>{item.value}</h2>
-                </article>
-            ))}
-        </section>
+        <SummaryCards items={items} />
     );
 }

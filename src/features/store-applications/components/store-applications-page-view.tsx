@@ -10,6 +10,7 @@ import StoreApplicationsFilterBar from "./store-applications-filter-bar";
 import StoreApplicationsTable from "./store-applications-table";
 import StoreApplicationsMobileList from "./store-applications-mobile-list";
 
+
 type StoreApplicationsPageViewProps = {
     data: StoreApplicationsPageData;
     filters: StoreApplicationsFilters;
@@ -35,14 +36,18 @@ export default function StoreApplicationsPageView({
     onRefresh,
     onPageChange,
 }: StoreApplicationsPageViewProps) {
+
+
+
     return (
         <section className={classes.page}>
+
             <StoreApplicationsPageHeader
                 totalApplications={data.summary.totalApplications}
-                onRefresh={onRefresh}
-            />
+                onRefresh={onRefresh} />
 
-            <StoreApplicationsSummaryCards summary={data.summary} />
+            <StoreApplicationsSummaryCards
+                summary={data.summary} />
 
             <StoreApplicationsFilterBar
                 filters={filters}
@@ -55,17 +60,19 @@ export default function StoreApplicationsPageView({
             />
 
             <div className={classes.desktopOnly}>
-                <StoreApplicationsTable applications={data.applications} />
+                <StoreApplicationsTable
+                    applications={data.applications} />
             </div>
 
             <div className={classes.mobileOnly}>
-                <StoreApplicationsMobileList applications={data.applications} />
+                <StoreApplicationsMobileList
+                    applications={data.applications} />
             </div>
 
             <Pagination
                 pagination={data.pagination}
-                onPageChange={onPageChange}
-            />
+                onPageChange={onPageChange} />
+
         </section>
     );
 }

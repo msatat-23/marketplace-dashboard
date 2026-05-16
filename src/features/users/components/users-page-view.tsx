@@ -7,6 +7,8 @@ import UsersMobileList from "./users-mobile.list";
 import Pagination from "../../../components/pagination/pagination";
 import type { UsersFilters, UsersPageData } from "../types/users.types";
 
+
+
 type UsersPageViewProps = {
     data: UsersPageData;
     filters: UsersFilters;
@@ -21,6 +23,8 @@ type UsersPageViewProps = {
     onPageChange: (page: number) => void;
 };
 
+
+
 export default function UsersPageView({
     data,
     filters,
@@ -34,14 +38,17 @@ export default function UsersPageView({
     onRefresh,
     onPageChange,
 }: UsersPageViewProps) {
+
+
     return (
         <section className={classes.page}>
+
             <UsersPageHeader
                 totalUsers={data.summary.totalUsers}
-                onRefresh={onRefresh}
-            />
+                onRefresh={onRefresh} />
 
-            <UsersSummaryCards summary={data.summary} />
+            <UsersSummaryCards
+                summary={data.summary} />
 
             <UsersFilterBar
                 filters={filters}
@@ -51,8 +58,7 @@ export default function UsersPageView({
                 onCityChange={onCityChange}
                 onSortByChange={onSortByChange}
                 onSortOrderChange={onSortOrderChange}
-                onClearFilters={onClearFilters}
-            />
+                onClearFilters={onClearFilters} />
 
             <div className={classes.desktopOnly}>
                 <UsersTable users={data.users} />
@@ -64,8 +70,8 @@ export default function UsersPageView({
 
             <Pagination
                 pagination={data.pagination}
-                onPageChange={onPageChange}
-            />
+                onPageChange={onPageChange} />
+
         </section>
     );
 }

@@ -1,5 +1,5 @@
-import classes from "./users-summary-cards.module.css";
 import type { UsersSummary } from "../types/users.types";
+import SummaryCards from "../../../components/shared/summary-cards";
 
 type UsersSummaryCardsProps = {
     summary: UsersSummary;
@@ -8,6 +8,8 @@ type UsersSummaryCardsProps = {
 export default function UsersSummaryCards({
     summary,
 }: UsersSummaryCardsProps) {
+
+
     const items = [
         {
             title: "إجمالي المستخدمين",
@@ -28,13 +30,6 @@ export default function UsersSummaryCards({
     ];
 
     return (
-        <section className={classes.grid}>
-            {items.map((item) => (
-                <article key={item.title} className={classes.card}>
-                    <p className={classes.cardTitle}>{item.title}</p>
-                    <h2 className={classes.cardValue}>{item.value}</h2>
-                </article>
-            ))}
-        </section>
+        <SummaryCards items={items} />
     );
 }
