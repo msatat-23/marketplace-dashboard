@@ -1,6 +1,5 @@
-import type { RegularSkeletonType } from "../../app/types/skeletonTypes";
 import classes from "./skeleton.module.css";
-
+import type { RegularSkeletonType } from "../../app/types/skeletonTypes";
 
 
 
@@ -15,9 +14,9 @@ const Skeleton = ({
     return <div
         className={classes.container}
         style={{
-            width: width,
-            height: height,
-            borderRadius: radius
+            width: width ?? "100%",
+            height: height ?? "100%",
+            borderRadius: radius ?? "4px"
         }} >
         {children}
     </div>

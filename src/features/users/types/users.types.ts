@@ -46,3 +46,18 @@ export type UsersPageData = {
     users: UserListItem[];
     pagination: PaginationMeta;
 };
+
+export type UseUsersFiltersReturn = {
+    filters: UsersFilters;
+
+    updateSearch: (value: string) => void;
+    updateStatus: (value: UsersFilters["status"]) => void;
+    updateRole: (value: UsersFilters["role"]) => void;
+    updateCity: (value: string) => void;
+    updateSortBy: (value: UsersFilters["sortBy"]) => void;
+    updateSortOrder: (value: UsersFilters["sortOrder"]) => void;
+
+    clearFilters: () => void;
+    setFilters: React.Dispatch<React.SetStateAction<UsersFilters>>;
+};
+

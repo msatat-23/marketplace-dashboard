@@ -5,51 +5,40 @@ type UsersTableRowProps = {
     user: UserListItem;
 };
 
-const getInitials = (fullName: string) => {
-    const parts = fullName.trim().split(" ").filter(Boolean);
+const dateFormatter = new Intl.DateTimeFormat("en", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+});
 
-    if (parts.length === 0) return "U";
-    if (parts.length === 1) return parts[0][0].toUpperCase();
+const UsersTableRow = ({ user }: UsersTableRowProps) => {
 
-    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-};
 
-const formatDate = (value: string | null) => {
-    if (!value) return "--";
+    const formatDate = (value: string | null) => {
 
-    return new Intl.DateTimeFormat("ar-EG", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-    }).format(new Date(value));
-};
+        if (!value) return "--";
 
-export default function UsersTableRow({ user }: UsersTableRowProps) {
+        return dateFormatter.format(new Date(value));
+
+    };
+
+
     return (
         <tr>
+
             <td>
                 <div className={classes.userCell}>
-                    <div className={classes.avatar}>
-                        {user.avatarUrl ? (
-                            <img
-                                src={user.avatarUrl}
-                                alt={user.fullName}
-                                className={classes.avatarImage}
-                            />
-                        ) : (
-                            getInitials(user.fullName)
-                        )}
-                    </div>
-
-                    <div className={classes.userInfo}>
-                        <p className={classes.fullName}>{user.fullName}</p>
-                        <span className={classes.userId}>#{user.id.slice(0, 8)}</span>
-                    </div>
+                    <p className={classes.fullName}>{user.fullName}</p>
                 </div>
             </td>
 
-            <td>{user.phone}</td>
-            <td>{user.email || "--"}</td>
+            <td>
+                {user.phone}
+            </td>
+
+            <td>
+                {user.email || "--"}
+            </td>
 
             <td>
                 <span className={`${classes.badge} ${classes[user.status]}`}>
@@ -63,21 +52,30 @@ export default function UsersTableRow({ user }: UsersTableRowProps) {
                 </span>
             </td>
 
-            <td>{user.cityName || "--"}</td>
+            <td>
+                {user.cityName || "--"}
+            </td>
 
             <td>
                 <div className={classes.verificationCell}>
+
                     <span className={classes.verificationItem}>
                         هاتف: {user.phoneVerified ? "نعم" : "لا"}
                     </span>
+
                     <span className={classes.verificationItem}>
                         إيميل: {user.emailVerified ? "نعم" : "لا"}
                     </span>
+
                 </div>
             </td>
 
-            <td>{formatDate(user.createdAt)}</td>
-            <td>{formatDate(user.lastLoginAt)}</td>
+            <td>
+                {formatDate(user.createdAt)}
+            </td>
+            <td>
+                {formatDate(user.lastLoginAt)}
+            </td>
 
             <td>
                 <button type="button" className={classes.viewButton}>
@@ -86,4 +84,5 @@ export default function UsersTableRow({ user }: UsersTableRowProps) {
             </td>
         </tr>
     );
-}
+};
+export default UsersTableRow;

@@ -54,3 +54,17 @@ export type StoreApplicationsPageData = {
     applications: StoreApplicationListItem[];
     pagination: PaginationMeta;
 };
+
+
+export type useStoreApplicationsFilterReturn = {
+    filters: StoreApplicationsFilters;
+
+    updateSearch: (value: string) => void;
+    updateStatus: (value: StoreApplicationsFilters["status"]) => void;
+    updateCity: (value: string) => void;
+    updateSortBy: (value: StoreApplicationsFilters["sortBy"]) => void;
+    updateSortOrder: (value: StoreApplicationsFilters["sortOrder"]) => void;
+
+    clearFilters: () => void;
+    setFilters: React.Dispatch<React.SetStateAction<StoreApplicationsFilters>>;
+};

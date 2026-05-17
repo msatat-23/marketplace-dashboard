@@ -6,7 +6,10 @@ type UsersTableProps = {
     users: UserListItem[];
 };
 
-export default function UsersTable({ users }: UsersTableProps) {
+const UsersTable = ({ users }: UsersTableProps) => {
+
+
+
     return (
         <div className={classes.tableWrapper}>
             <table className={classes.table}>
@@ -26,11 +29,13 @@ export default function UsersTable({ users }: UsersTableProps) {
                 </thead>
 
                 <tbody>
-                    {users.map((user) => (
-                        <UsersTableRow key={user.id} user={user} />
-                    ))}
+                    {
+                        users.map((user) => (
+                            <UsersTableRow key={user.id} user={user} />))
+                    }
                 </tbody>
             </table>
         </div>
     );
-}
+};
+export default UsersTable;

@@ -5,40 +5,37 @@ import UsersFilterBar from "./users-filter-bar";
 import UsersTable from "./users-table";
 import UsersMobileList from "./users-mobile.list";
 import Pagination from "../../../components/pagination/pagination";
-import type { UsersFilters, UsersPageData } from "../types/users.types";
+import { useUsersFilters } from "../hooks/useUsersFilter";
+import { initialFilters } from "../constants/users-initial-filters";
+import { data } from "../constants/users-mock-data";
 
 
 
-type UsersPageViewProps = {
-    data: UsersPageData;
-    filters: UsersFilters;
-    onSearchChange: (value: string) => void;
-    onStatusChange: (value: UsersFilters["status"]) => void;
-    onRoleChange: (value: UsersFilters["role"]) => void;
-    onCityChange: (value: string) => void;
-    onSortByChange: (value: UsersFilters["sortBy"]) => void;
-    onSortOrderChange: (value: UsersFilters["sortOrder"]) => void;
-    onClearFilters: () => void;
-    onRefresh: () => void;
-    onPageChange: (page: number) => void;
-};
 
 
 
-export default function UsersPageView({
-    data,
-    filters,
-    onSearchChange,
-    onStatusChange,
-    onRoleChange,
-    onCityChange,
-    onSortByChange,
-    onSortOrderChange,
-    onClearFilters,
-    onRefresh,
-    onPageChange,
-}: UsersPageViewProps) {
+export default function UsersPageView() {
 
+
+    const {
+        filters,
+        updateSearch,
+        updateStatus,
+        updateRole,
+        updateCity,
+        updateSortBy,
+        updateSortOrder,
+        clearFilters,
+    } = useUsersFilters(initialFilters);
+
+
+    const onRefresh = () => {
+        console.log("refresh");
+    };
+
+    const onPageChange = () => {
+        console.log("page changed");
+    };
 
     return (
         <section className={classes.page}>
@@ -52,13 +49,13 @@ export default function UsersPageView({
 
             <UsersFilterBar
                 filters={filters}
-                onSearchChange={onSearchChange}
-                onStatusChange={onStatusChange}
-                onRoleChange={onRoleChange}
-                onCityChange={onCityChange}
-                onSortByChange={onSortByChange}
-                onSortOrderChange={onSortOrderChange}
-                onClearFilters={onClearFilters} />
+                onSearchChange={updateSearch}
+                onStatusChange={updateStatus}
+                onRoleChange={updateRole}
+                onCityChange={updateCity}
+                onSortByChange={updateSortBy}
+                onSortOrderChange={updateSortOrder}
+                onClearFilters={clearFilters} />
 
             <div className={classes.desktopOnly}>
                 <UsersTable users={data.users} />
@@ -74,4 +71,4 @@ export default function UsersPageView({
 
         </section>
     );
-}
+};

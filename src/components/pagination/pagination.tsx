@@ -7,15 +7,19 @@ type PaginationProps = {
     onPageChange: (page: number) => void;
 };
 
-export default function Pagination({
-    pagination,
-    onPageChange,
-}: PaginationProps) {
+const Pagination = (
+    {
+        pagination,
+        onPageChange,
+    }: PaginationProps) => {
+
+
     const { page, totalPages } = pagination;
 
     const pages = createPaginationRange(page, totalPages);
 
     if (totalPages <= 1) return null;
+
 
     return (
         <div className={classes.paginationWrapper}>
@@ -23,33 +27,31 @@ export default function Pagination({
                 type="button"
                 className={classes.paginationButton}
                 disabled={page === 1}
-                onClick={() => onPageChange(page - 1)}
-            >
+                onClick={() => onPageChange(page - 1)} >
                 السابق
             </button>
 
             <div className={classes.pages}>
-                {pages.map((pageNumber) => (
-                    <button
-                        key={pageNumber}
-                        type="button"
-                        className={`${classes.pageButton} ${page === pageNumber ? classes.pageButtonActive : ""
-                            }`}
-                        onClick={() => onPageChange(pageNumber)}
-                    >
-                        {pageNumber}
-                    </button>
-                ))}
+                {
+                    pages.map((pageNumber) => (
+                        <button
+                            key={pageNumber}
+                            type="button"
+                            className={`${classes.pageButton} ${page === pageNumber ? classes.pageButtonActive : ""}`}
+                            onClick={() => onPageChange(pageNumber)}>
+                            {pageNumber}
+                        </button>))
+                }
             </div>
 
             <button
                 type="button"
                 className={classes.paginationButton}
                 disabled={page === totalPages}
-                onClick={() => onPageChange(page + 1)}
-            >
+                onClick={() => onPageChange(page + 1)}>
                 التالي
             </button>
         </div>
     );
-}
+};
+export default Pagination;

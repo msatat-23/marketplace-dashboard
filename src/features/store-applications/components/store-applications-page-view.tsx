@@ -1,42 +1,38 @@
 import classes from "./store-applications-page-view.module.css";
 import Pagination from "../../../components/pagination/pagination";
-import type {
-    StoreApplicationsFilters,
-    StoreApplicationsPageData,
-} from "../types/store-applications.types";
 import StoreApplicationsPageHeader from "./store-applications-page-header";
 import StoreApplicationsSummaryCards from "./store-applications-summary-cards";
 import StoreApplicationsFilterBar from "./store-applications-filter-bar";
 import StoreApplicationsTable from "./store-applications-table";
 import StoreApplicationsMobileList from "./store-applications-mobile-list";
+import { data } from "../constants/store-applications-mock-data";
+import { useStoreApplicationsFilters } from "../hooks/useStoreApplicationsFilters";
+import { initialFilters } from "../constants/store-applications-initial-filters";
 
 
-type StoreApplicationsPageViewProps = {
-    data: StoreApplicationsPageData;
-    filters: StoreApplicationsFilters;
-    onSearchChange: (value: string) => void;
-    onStatusChange: (value: StoreApplicationsFilters["status"]) => void;
-    onCityChange: (value: string) => void;
-    onSortByChange: (value: StoreApplicationsFilters["sortBy"]) => void;
-    onSortOrderChange: (value: StoreApplicationsFilters["sortOrder"]) => void;
-    onClearFilters: () => void;
-    onRefresh: () => void;
-    onPageChange: (page: number) => void;
-};
 
-export default function StoreApplicationsPageView({
-    data,
-    filters,
-    onSearchChange,
-    onStatusChange,
-    onCityChange,
-    onSortByChange,
-    onSortOrderChange,
-    onClearFilters,
-    onRefresh,
-    onPageChange,
-}: StoreApplicationsPageViewProps) {
+const StoreApplicationsPageView = () => {
 
+
+    const {
+        filters,
+        updateSearch,
+        updateStatus,
+        updateCity,
+        updateSortBy,
+        updateSortOrder,
+        clearFilters,
+    } = useStoreApplicationsFilters(initialFilters);
+
+
+
+    const onRefresh = () => {
+        console.log("refresh");
+    };
+
+    const onPageChange = () => {
+        console.log("page changed");
+    };
 
 
     return (
@@ -51,13 +47,12 @@ export default function StoreApplicationsPageView({
 
             <StoreApplicationsFilterBar
                 filters={filters}
-                onSearchChange={onSearchChange}
-                onStatusChange={onStatusChange}
-                onCityChange={onCityChange}
-                onSortByChange={onSortByChange}
-                onSortOrderChange={onSortOrderChange}
-                onClearFilters={onClearFilters}
-            />
+                onSearchChange={updateSearch}
+                onStatusChange={updateStatus}
+                onCityChange={updateCity}
+                onSortByChange={updateSortBy}
+                onSortOrderChange={updateSortOrder}
+                onClearFilters={clearFilters} />
 
             <div className={classes.desktopOnly}>
                 <StoreApplicationsTable
@@ -75,4 +70,5 @@ export default function StoreApplicationsPageView({
 
         </section>
     );
-}
+};
+export default StoreApplicationsPageView;

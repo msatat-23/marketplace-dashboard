@@ -1,5 +1,19 @@
 import classes from "./users-filter-bar.module.css";
+
+import AppSelect from "../../../components/shared/app-select";
+
 import type { UsersFilters } from "../types/users.types";
+
+import {
+    userRoleOptions,
+    userSortByOptions,
+    userSortOrderOptions,
+    userStatusOptions
+} from "../constants/users-select-options";
+
+import FieldWrapper from "../../../components/shared/field-wrapper";
+
+
 
 type UsersFilterBarProps = {
     filters: UsersFilters;
@@ -12,113 +26,83 @@ type UsersFilterBarProps = {
     onClearFilters: () => void;
 };
 
-export default function UsersFilterBar({
-    filters,
-    onSearchChange,
-    onStatusChange,
-    onRoleChange,
-    onCityChange,
-    onSortByChange,
-    onSortOrderChange,
-    onClearFilters,
-}: UsersFilterBarProps) {
+const UsersFilterBar = (
+    {
+        filters,
+        onSearchChange,
+        onStatusChange,
+        onRoleChange,
+        onCityChange,
+        onSortByChange,
+        onSortOrderChange,
+        onClearFilters,
+    }: UsersFilterBarProps) => {
+
+
+
     return (
         <section className={classes.filterBar}>
+
             <div className={classes.grid}>
-                <div className={classes.field}>
-                    <label className={classes.label}>البحث</label>
+
+                <FieldWrapper label="البحث">
                     <input
                         type="text"
                         className={classes.input}
                         placeholder="ابحث بالاسم أو الهاتف أو الإيميل"
                         value={filters.search}
-                        onChange={(e) => onSearchChange(e.target.value)}
-                    />
-                </div>
+                        onChange={(e) => onSearchChange(e.target.value)} />
+                </FieldWrapper>
 
-                <div className={classes.field}>
-                    <label className={classes.label}>الحالة</label>
-                    <select
-                        className={classes.select}
+                <FieldWrapper label="الحالة">
+                    <AppSelect<UsersFilters["status"]>
+                        options={userStatusOptions}
                         value={filters.status}
-                        onChange={(e) =>
-                            onStatusChange(e.target.value as UsersFilters["status"])
-                        }
-                    >
-                        <option value="ALL">الكل</option>
-                        <option value="ACTIVE">نشط</option>
-                        <option value="PENDING">معلق</option>
-                        <option value="SUSPENDED">موقوف</option>
-                    </select>
-                </div>
+                        onChange={onStatusChange} />
+                </FieldWrapper>
 
-                <div className={classes.field}>
-                    <label className={classes.label}>الدور</label>
-                    <select
-                        className={classes.select}
+                <FieldWrapper label="الدور">
+                    <AppSelect<UsersFilters["role"]>
+                        options={userRoleOptions}
                         value={filters.role}
-                        onChange={(e) =>
-                            onRoleChange(e.target.value as UsersFilters["role"])
-                        }
-                    >
-                        <option value="ALL">الكل</option>
-                        <option value="USER">User</option>
-                        <option value="ADMIN">Admin</option>
-                        <option value="SUPERADMIN">Super Admin</option>
-                    </select>
-                </div>
+                        onChange={onRoleChange} />
+                </FieldWrapper>
 
-                <div className={classes.field}>
-                    <label className={classes.label}>المدينة</label>
+                <FieldWrapper label="المدينة">
                     <input
                         type="text"
                         className={classes.input}
                         placeholder="city id أو selector لاحقًا"
                         value={filters.cityId}
-                        onChange={(e) => onCityChange(e.target.value)}
-                    />
-                </div>
+                        onChange={(e) => onCityChange(e.target.value)} />
+                </FieldWrapper>
 
-                <div className={classes.field}>
-                    <label className={classes.label}>الترتيب حسب</label>
-                    <select
-                        className={classes.select}
+                <FieldWrapper label="الترتيب حسب">
+                    <AppSelect<UsersFilters["sortBy"]>
+                        options={userSortByOptions}
                         value={filters.sortBy}
-                        onChange={(e) =>
-                            onSortByChange(e.target.value as UsersFilters["sortBy"])
-                        }
-                    >
-                        <option value="createdAt">تاريخ الإنشاء</option>
-                        <option value="fullName">الاسم</option>
-                        <option value="lastLoginAt">آخر تسجيل دخول</option>
-                        <option value="status">الحالة</option>
-                    </select>
-                </div>
+                        onChange={onSortByChange} />
+                </FieldWrapper>
 
-                <div className={classes.field}>
-                    <label className={classes.label}>اتجاه الترتيب</label>
-                    <select
-                        className={classes.select}
+                <FieldWrapper label="اتجاه الترتيب">
+                    <AppSelect<UsersFilters["sortOrder"]>
+                        options={userSortOrderOptions}
                         value={filters.sortOrder}
-                        onChange={(e) =>
-                            onSortOrderChange(e.target.value as UsersFilters["sortOrder"])
-                        }
-                    >
-                        <option value="desc">تنازلي</option>
-                        <option value="asc">تصاعدي</option>
-                    </select>
-                </div>
+                        onChange={onSortOrderChange} />
+                </FieldWrapper>
+
             </div>
 
             <div className={classes.actions}>
                 <button
                     type="button"
                     className={classes.clearButton}
-                    onClick={onClearFilters}
-                >
+                    onClick={onClearFilters} >
                     مسح الفلاتر
                 </button>
             </div>
-        </section>
+
+        </section >
     );
-}
+};
+export default UsersFilterBar;
