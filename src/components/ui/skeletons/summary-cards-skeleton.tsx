@@ -12,7 +12,7 @@ const SummaryCardsSkeleton = () => {
         {
             items.map((_, index) => (
 
-                <article key={index} className={classes.card}>
+                <div key={index} className={classes.card}>
 
                     <Skeleton
                         width="120px"
@@ -24,7 +24,7 @@ const SummaryCardsSkeleton = () => {
                         height="40px"
                         radius="4px" />
 
-                </article>
+                </div>
             ))
         }
     </section>

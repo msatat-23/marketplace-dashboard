@@ -12,6 +12,8 @@ import {
 } from "../constants/users-select-options";
 
 import FieldWrapper from "../../../components/shared/field-wrapper";
+import { useEffect, useState } from "react";
+import { useDebounce } from "../../../app/hooks/useDebounce";
 
 
 
@@ -38,6 +40,15 @@ const UsersFilterBar = (
         onClearFilters,
     }: UsersFilterBarProps) => {
 
+    const [searchValue, setSearchValue] = useState(filters.search);
+
+    const debouncedValue = useDebounce(searchValue, 500);
+
+    useEffect(() => {
+
+        onSearchChange(debouncedValue);
+
+    }, [debouncedValue, onSearchChange]);
 
 
     return (
@@ -50,8 +61,8 @@ const UsersFilterBar = (
                         type="text"
                         className={classes.input}
                         placeholder="ابحث بالاسم أو الهاتف أو الإيميل"
-                        value={filters.search}
-                        onChange={(e) => onSearchChange(e.target.value)} />
+                        value={searchValue}
+                        onChange={(e) => setSearchValue(e.target.value)} />
                 </FieldWrapper>
 
                 <FieldWrapper label="الحالة">

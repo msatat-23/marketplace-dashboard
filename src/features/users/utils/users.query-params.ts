@@ -5,6 +5,7 @@ export const buildUsersQueryParams = ({
     limit,
     filters,
 }: GetUsersRequestParams) => {
+
     const params = new URLSearchParams();
 
     params.set("page", String(page));
@@ -30,4 +31,5 @@ export const buildUsersQueryParams = ({
     params.set("sortOrder", filters.sortOrder);
 
     return params.toString();
+    
 };

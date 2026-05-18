@@ -9,13 +9,20 @@
 
 .pages {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
-
-.paginationButton,
 .pageButton {
+  width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  outline: none;
+  border-radius: 12px;
+}
+.paginationButton {
   min-width: 42px;
   height: 42px;
   padding: 0 14px;

@@ -17,7 +17,7 @@ export default function DashboardHomeView() {
     if (!mainPageLoading && mainPageError) {
 
         return (
-            <Error mainPageError={mainPageError} refetch={refetch} />
+            <Error errorMessage={mainPageError} refetch={refetch} />
         );
 
     };

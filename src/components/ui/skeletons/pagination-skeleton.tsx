@@ -10,30 +10,27 @@ const PaginationSkeleton = () => {
 
     return <div className={classes.paginationWrapper}>
 
-        <div className={classes.paginationButton} >
-            <Skeleton
-                width="100px"
-                radius="12px" />
-        </div>
+        <Skeleton
+            width="100px"
+            height="42px"
+            radius="12px" />
 
         <div className={classes.pages}>
             {
                 pages.map((pageNumber) => (
-                    <Skeleton radius="12px">
-                        <div
-                            key={pageNumber}
-                            className={classes.pageButton}>
-                            {pageNumber}
-                        </div>
-                    </Skeleton>))
+                    <Skeleton
+                        key={pageNumber}
+                        width="42px"
+                        height="42px"
+                        radius="12px" />))
             }
         </div>
 
-        <div className={classes.paginationButton}>
-            <Skeleton
-                width="100px"
-                radius="12px" />
-        </div>
+        <Skeleton
+            width="100px"
+            height="42px"
+            radius="12px" />
+
     </div>
 
 };

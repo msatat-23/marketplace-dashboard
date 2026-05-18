@@ -10,8 +10,19 @@ type UsersMobileListProps = {
 
 const UsersMobileList = ({ users }: UsersMobileListProps) => {
 
+    if (users.length === 0) {
+        return (
+            <div className={classes.emptyState}>
+                <h3>لا توجد نتائج</h3>
 
+                <p>
+                    لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية.
+                </p>
+            </div>
+        );
+    }
 
+    
     return (
         <section className={classes.list}>
             {

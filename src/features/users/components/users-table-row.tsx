@@ -32,7 +32,7 @@ const UsersTableRow = ({ user }: UsersTableRowProps) => {
                 </div>
             </td>
 
-            <td>
+            <td dir="ltr">
                 {user.phone}
             </td>
 

@@ -32,9 +32,3 @@
 .table tbody tr:last-child td {
   border-bottom: none;
 }
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}

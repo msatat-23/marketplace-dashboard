@@ -8,7 +8,17 @@ type UsersTableProps = {
 
 const UsersTable = ({ users }: UsersTableProps) => {
 
+    if (users.length === 0) {
+        return (
+            <div className={classes.emptyState}>
+                <h3>لا توجد نتائج</h3>
 
+                <p>
+                    لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية.
+                </p>
+            </div>
+        );
+    }
 
     return (
         <div className={classes.tableWrapper}>

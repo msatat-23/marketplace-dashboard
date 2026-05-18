@@ -2,11 +2,12 @@ import classes from "./error.module.css";
 
 
 type ErrorType = {
-    mainPageError: string;
+    errorMessage: string;
+
     refetch: () => Promise<void>;
 };
 
-const Error = ({ mainPageError, refetch }: ErrorType) => {
+const Error = ({ errorMessage, refetch }: ErrorType) => {
 
 
     return (
@@ -14,11 +15,11 @@ const Error = ({ mainPageError, refetch }: ErrorType) => {
             <div className={classes.stateCard}>
                 <div className={classes.stateIcon}>!</div>
                 <h2 className={classes.stateTitle}>
-                    تعذر تحميل الصفحة الرئيسية
+                    تعذر تحميل الصفحة
                 </h2>
                 <p className={classes.stateText}>
                     {
-                        mainPageError ||
+                        errorMessage ||
                         "حدث خطأ أثناء تحميل الصفحة"
                     }
                 </p>

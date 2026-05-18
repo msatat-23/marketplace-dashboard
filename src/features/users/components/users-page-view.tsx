@@ -5,20 +5,25 @@ import UsersFilterBar from "./users-filter-bar";
 import UsersTable from "./users-table";
 import UsersMobileList from "./users-mobile.list";
 import Pagination from "../../../components/pagination/pagination";
-import { useUsersFilters } from "../hooks/useUsersFilter";
-import { initialFilters } from "../constants/users-initial-filters";
-import { data } from "../constants/users-mock-data";
-
-
+import { useUsersPage } from "../hooks/useUsersPage";
+import TableSkeleton from "../../../components/ui/skeletons/table-skeleton";
+import MobileListSkeleton from "../../../components/ui/skeletons/mobile-list-skeleton";
+import SkeletonPage from "../../../components/ui/skeletons/skeleton-page";
+import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skeleton";
+import Error from "../../../components/error/error";
 
 
 
 
 export default function UsersPageView() {
 
-
     const {
+        data,
         filters,
+        loadingUsers,
+        loadingSummary,
+        error,
+        setPage,
         updateSearch,
         updateStatus,
         updateRole,
@@ -26,23 +31,30 @@ export default function UsersPageView() {
         updateSortBy,
         updateSortOrder,
         clearFilters,
-    } = useUsersFilters(initialFilters);
+        refetch,
+    } = useUsersPage();
 
 
-    const onRefresh = () => {
-        console.log("refresh");
+    const onPageChange = (newPage: number) => {
+        setPage(newPage);
     };
 
-    const onPageChange = () => {
-        console.log("page changed");
+    if (loadingSummary && loadingUsers) {
+
+        return <SkeletonPage />
     };
+
+    if (error) {
+        return <Error errorMessage={error} refetch={refetch} />
+    }
+
 
     return (
         <section className={classes.page}>
 
             <UsersPageHeader
                 totalUsers={data.summary.totalUsers}
-                onRefresh={onRefresh} />
+                onRefresh={refetch} />
 
             <UsersSummaryCards
                 summary={data.summary} />
@@ -58,16 +70,29 @@ export default function UsersPageView() {
                 onClearFilters={clearFilters} />
 
             <div className={classes.desktopOnly}>
-                <UsersTable users={data.users} />
+                {
+                    loadingUsers
+                        ? <TableSkeleton />
+                        : <UsersTable users={data.users} />
+                }
             </div>
 
             <div className={classes.mobileOnly}>
-                <UsersMobileList users={data.users} />
+                {
+                    loadingUsers
+                        ? <MobileListSkeleton />
+                        : <UsersMobileList users={data.users} />
+                }
             </div>
 
-            <Pagination
-                pagination={data.pagination}
-                onPageChange={onPageChange} />
+            {
+                loadingUsers
+                    ? <PaginationSkeleton /> :
+                    <Pagination
+                        pagination={data.pagination}
+                        onPageChange={onPageChange}
+                    />
+            }
 
         </section>
     );

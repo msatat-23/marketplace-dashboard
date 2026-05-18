@@ -46,8 +46,9 @@ const UserCard = ({ user }: UserCardProps) => {
 
             <div className={classes.details}>
 
-                <p className={classes.detailItem}>
-                    الهاتف: {user.phone}
+                <p className={`${classes.detailItem} ${classes.phoneSyntax}`}>
+                    الهاتف:
+                    <span dir="ltr">{user.phone}</span>
                 </p>
 
                 <p className={classes.detailItem}>
