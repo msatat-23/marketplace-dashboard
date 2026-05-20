@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { handleBackendError } from "../../../app/utils/handleBackendError";
 import type { PaginationMeta } from "../../../app/types/paginationTypes";
 import { useUsersFilters } from "./useUsersFilter";
@@ -23,7 +23,7 @@ export const useUsersPage = () => {
 
     const [page, setPage] = useState(1);
 
-    const queryClient = useQueryClient();
+
 
     const {
         filters,
@@ -33,14 +33,15 @@ export const useUsersPage = () => {
         updateCity,
         updateSortBy,
         updateSortOrder,
-        clearFilters: clearUsersFilters,
+        clearFilters
     } = useUsersFilters({ initialFilters, setPage });
 
 
     const {
         data: usersData,
-        isLoading: loadingUsers,
+        isFetching: loadingUsers,
         error: usersError,
+        refetch: refetchUsers,
     } = useQuery({
 
         queryKey: ["users", page, filters],
@@ -58,8 +59,9 @@ export const useUsersPage = () => {
 
     const {
         data: summary,
-        isLoading: loadingSummary,
+        isFetching: loadingSummary,
         error: summaryError,
+        refetch: refetchSummary,
     } = useQuery({
 
         queryKey: ["users-summary"],
@@ -70,13 +72,15 @@ export const useUsersPage = () => {
 
     });
 
-    const refetch = async () => {
-        await queryClient.invalidateQueries({ queryKey: ["users"] });
-        await queryClient.invalidateQueries({ queryKey: ["users-summary"] });
+    const refetchPage = async () => {
+        await Promise.all([
+            refetchUsers(),
+            refetchSummary(),
+        ]);
     };
 
-    const clearFilters = () => {
-        clearUsersFilters();
+    const clearUsersFilters = () => {
+        clearFilters();
         setPage(1);
     };
 
@@ -106,8 +110,8 @@ export const useUsersPage = () => {
         updateSortBy,
         updateSortOrder,
 
-        clearFilters,
-        refetch,
+        clearUsersFilters,
+        refetchPage,
     };
 };
 

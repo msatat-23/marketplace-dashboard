@@ -10,7 +10,10 @@ export type UserListItem = {
     phone: string;
     email: string | null;
     avatarUrl: string | null;
-    cityName: string | null;
+    city: {
+        id: string;
+        name: string;
+    },
     status: UserStatus;
     role: UserRole;
     phoneVerified: boolean;

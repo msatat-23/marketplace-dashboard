@@ -1,10 +1,8 @@
-import classes from "./stores.module.css";
+import StoresPageView from "../../features/stores/components/stores-page-view";
 
 
 
 export default function Stores() {
 
-    return <div className={classes.stores}>
-
-    </div>
+    return <StoresPageView />
 };

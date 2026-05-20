@@ -18,8 +18,11 @@ export type StoreApplicationListItem = {
     createdAt: string;
     submittedAt: string | null;
     reviewedAt: string | null;
-    cityName: string;
-    applicant: {
+    city: {
+        id: string;
+        name: string;
+    },
+    user: {
         id: string;
         fullName: string;
         phone: string;

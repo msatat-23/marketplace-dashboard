@@ -12,8 +12,9 @@ import {
 } from "../constants/users-select-options";
 
 import FieldWrapper from "../../../components/shared/field-wrapper";
-import { useEffect, useState } from "react";
-import { useDebounce } from "../../../app/hooks/useDebounce";
+import CityAsyncSelect from "../../../components/shared/city-async-select";
+import SearchInput from "../../../components/shared/search-input";
+import ClearFiltersButton from "../../../components/shared/clear-filters-btn";
 
 
 
@@ -40,15 +41,7 @@ const UsersFilterBar = (
         onClearFilters,
     }: UsersFilterBarProps) => {
 
-    const [searchValue, setSearchValue] = useState(filters.search);
 
-    const debouncedValue = useDebounce(searchValue, 500);
-
-    useEffect(() => {
-
-        onSearchChange(debouncedValue);
-
-    }, [debouncedValue, onSearchChange]);
 
 
     return (
@@ -57,12 +50,10 @@ const UsersFilterBar = (
             <div className={classes.grid}>
 
                 <FieldWrapper label="البحث">
-                    <input
-                        type="text"
-                        className={classes.input}
-                        placeholder="ابحث بالاسم أو الهاتف أو الإيميل"
-                        value={searchValue}
-                        onChange={(e) => setSearchValue(e.target.value)} />
+                    <SearchInput
+                        value={filters.search}
+                        onChange={onSearchChange}
+                        placeholder="ابحث بالاسم أو الهاتف أو الإيميل" />
                 </FieldWrapper>
 
                 <FieldWrapper label="الحالة">
@@ -80,12 +71,9 @@ const UsersFilterBar = (
                 </FieldWrapper>
 
                 <FieldWrapper label="المدينة">
-                    <input
-                        type="text"
-                        className={classes.input}
-                        placeholder="city id أو selector لاحقًا"
+                    <CityAsyncSelect
                         value={filters.cityId}
-                        onChange={(e) => onCityChange(e.target.value)} />
+                        onChange={onCityChange} />
                 </FieldWrapper>
 
                 <FieldWrapper label="الترتيب حسب">
@@ -105,12 +93,8 @@ const UsersFilterBar = (
             </div>
 
             <div className={classes.actions}>
-                <button
-                    type="button"
-                    className={classes.clearButton}
-                    onClick={onClearFilters} >
-                    مسح الفلاتر
-                </button>
+                <ClearFiltersButton
+                    onClick={onClearFilters} />
             </div>
 
         </section >

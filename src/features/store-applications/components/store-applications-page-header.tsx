@@ -8,7 +8,8 @@ type StoreApplicationsPageHeaderProps = {
 export default function StoreApplicationsPageHeader(
     {
         totalApplications,
-        onRefresh, }: StoreApplicationsPageHeaderProps) {
+        onRefresh,
+    }: StoreApplicationsPageHeaderProps) {
 
     return (
         <PageHeader

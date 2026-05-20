@@ -5,34 +5,51 @@ import StoreApplicationsSummaryCards from "./store-applications-summary-cards";
 import StoreApplicationsFilterBar from "./store-applications-filter-bar";
 import StoreApplicationsTable from "./store-applications-table";
 import StoreApplicationsMobileList from "./store-applications-mobile-list";
-import { data } from "../constants/store-applications-mock-data";
-import { useStoreApplicationsFilters } from "../hooks/useStoreApplicationsFilters";
-import { initialFilters } from "../constants/store-applications-initial-filters";
+import { useStoreApplications } from "../hooks/useStoreApplications";
+import SkeletonPage from "../../../components/ui/skeletons/skeleton-page";
+import Error from "../../../components/error/error";
+import TableSkeleton from "../../../components/ui/skeletons/table-skeleton";
+import MobileListSkeleton from "../../../components/ui/skeletons/mobile-list-skeleton";
+import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skeleton";
 
 
 
 const StoreApplicationsPageView = () => {
 
-
     const {
+        data,
         filters,
+        loadingStoreApps,
+        loadingStoreAppsSummary,
+        error,
+        setPage,
         updateSearch,
         updateStatus,
         updateCity,
         updateSortBy,
         updateSortOrder,
-        clearFilters,
-    } = useStoreApplicationsFilters(initialFilters);
-
+        clearStoreApplicationsFilters,
+        refetchPage,
+    } = useStoreApplications();
 
 
     const onRefresh = () => {
-        console.log("refresh");
+        refetchPage();
     };
 
-    const onPageChange = () => {
-        console.log("page changed");
+    const onPageChange = (newPage: number) => {
+        setPage(newPage);
     };
+
+
+    if (loadingStoreAppsSummary && loadingStoreApps) {
+
+        return <SkeletonPage />
+    };
+
+    if (error) {
+        return <Error errorMessage={error} refetch={refetchPage} />
+    }
 
 
     return (
@@ -52,21 +69,33 @@ const StoreApplicationsPageView = () => {
                 onCityChange={updateCity}
                 onSortByChange={updateSortBy}
                 onSortOrderChange={updateSortOrder}
-                onClearFilters={clearFilters} />
+                onClearFilters={clearStoreApplicationsFilters} />
 
             <div className={classes.desktopOnly}>
-                <StoreApplicationsTable
-                    applications={data.applications} />
+                {
+                    loadingStoreApps ?
+                        <TableSkeleton /> :
+                        <StoreApplicationsTable
+                            applications={data.storeApplications} />
+                }
             </div>
 
             <div className={classes.mobileOnly}>
-                <StoreApplicationsMobileList
-                    applications={data.applications} />
+                {
+                    loadingStoreApps ?
+                        <MobileListSkeleton /> :
+                        <StoreApplicationsMobileList
+                            applications={data.storeApplications} />
+                }
             </div>
 
-            <Pagination
-                pagination={data.pagination}
-                onPageChange={onPageChange} />
+            {
+                loadingStoreApps ?
+                    <PaginationSkeleton /> :
+                    <Pagination
+                        pagination={data.pagination}
+                        onPageChange={onPageChange} />
+            }
 
         </section>
     );

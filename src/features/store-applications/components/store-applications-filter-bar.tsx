@@ -7,6 +7,10 @@ import {
     storeApplicationSortByOptions,
     storeApplicationSortOrderOptions,
 } from "../constants/store-applications-select-options";
+import CityAsyncSelect from "../../../components/shared/city-async-select";
+import SearchInput from "../../../components/shared/search-input";
+import ClearFiltersButton from "../../../components/shared/clear-filters-btn";
+
 
 
 type StoreApplicationsFilterBarProps = {
@@ -30,18 +34,17 @@ export default function StoreApplicationsFilterBar({
 }: StoreApplicationsFilterBarProps) {
 
 
+
     return (
         <section className={classes.filterBar}>
 
             <div className={classes.grid}>
 
                 <FieldWrapper label="البحث">
-                    <input
-                        type="text"
-                        className={classes.input}
-                        placeholder="ابحث باسم المتجر أو مقدم الطلب أو الإيميل"
+                    <SearchInput
                         value={filters.search}
-                        onChange={(e) => onSearchChange(e.target.value)} />
+                        onChange={onSearchChange}
+                        placeholder="ابحث باسم المتجر أو مقدم الطلب أو الإيميل" />
                 </FieldWrapper>
 
                 <FieldWrapper label="الحالة">
@@ -52,12 +55,9 @@ export default function StoreApplicationsFilterBar({
                 </FieldWrapper>
 
                 <FieldWrapper label="المدينة">
-                    <input
-                        type="text"
-                        className={classes.input}
-                        placeholder="city id أو selector لاحقًا"
+                    <CityAsyncSelect
                         value={filters.cityId}
-                        onChange={(e) => onCityChange(e.target.value)} />
+                        onChange={onCityChange} />
                 </FieldWrapper>
 
                 <FieldWrapper label="الترتيب حسب">
@@ -77,12 +77,8 @@ export default function StoreApplicationsFilterBar({
             </div>
 
             <div className={classes.actions}>
-                <button
-                    type="button"
-                    className={classes.clearButton}
-                    onClick={onClearFilters}>
-                    مسح الفلاتر
-                </button>
+                <ClearFiltersButton
+                    onClick={onClearFilters} />
             </div>
 
         </section>

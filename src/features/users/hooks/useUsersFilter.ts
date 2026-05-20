@@ -1,4 +1,4 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useCallback, useState, type Dispatch, type SetStateAction } from "react";
 import type {
     UsersFilters,
     UseUsersFiltersReturn
@@ -19,10 +19,10 @@ export const useUsersFilters =
             useState<UsersFilters>(initialFilters);
 
 
-        const updateSearch = (value: string) => {
+        const updateSearch = useCallback((value: string) => {
             setPage(1);
             setFilters(prev => ({ ...prev, search: value }));
-        };
+        }, [setPage]);
 
         const updateStatus = (value: UsersFilters["status"]) => {
             setPage(1);

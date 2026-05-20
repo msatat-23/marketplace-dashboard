@@ -1,7 +1,7 @@
 import classes from "./page-header.module.css";
 
 
-type PageType = "users" | "store-applications";
+type PageType = "users" | "store-applications" | "stores";
 
 type PageContentType = {
     title: string;
@@ -20,6 +20,11 @@ const pageContent = {
         title: "طلبات المتاجر",
         subtitle: "مراجعة وإدارة طلبات إنشاء المتاجر داخل المنصة",
         totalText: "إجمالي الطلبات",
+    },
+    "stores": {
+        title: "إدارة المتاجر",
+        subtitle: "عرض وإدارة حسابات المتاجر داخل المنصة",
+        totalText: "إجمالي المتاجر",
     }
 
 } satisfies Record<PageType, PageContentType>;

@@ -5,56 +5,81 @@ type StoreApplicationCardProps = {
     application: StoreApplicationListItem;
 };
 
-const formatDate = (value: string | null) => {
-    if (!value) return "--";
-
-    return new Intl.DateTimeFormat("ar-EG", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-    }).format(new Date(value));
-};
+const dateFormatter = new Intl.DateTimeFormat("en", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+});
 
 export default function StoreApplicationCard({
     application,
 }: StoreApplicationCardProps) {
+
+    const formatDate = (value: string | null) => {
+
+        if (!value) return "--";
+
+        return dateFormatter.format(new Date(value));
+
+    };
+
+
     return (
         <article className={classes.card}>
+
             <div className={classes.top}>
+
                 <div>
-                    <h3 className={classes.name}>{application.name}</h3>
+
+                    <h3 className={classes.name}>
+                        {application.name}
+                    </h3>
                     <p className={classes.meta}>
-                        {application.storeType} • #{application.id.slice(0, 8)}
+                        {application.storeType}
                     </p>
+
                 </div>
 
                 <span className={`${classes.badge} ${classes[application.status]}`}>
                     {application.status}
                 </span>
+
             </div>
 
             <div className={classes.details}>
+
                 <p className={classes.detailItem}>
-                    مقدم الطلب: {application.applicant.fullName}
+                    مقدم الطلب: {application.user.fullName}
                 </p>
+
                 <p className={classes.detailItem}>
-                    الهاتف: {application.applicant.phone}
+                    الهاتف: {application.user.phone}
                 </p>
+
                 <p className={classes.detailItem}>
-                    الإيميل: {application.applicant.email || "--"}
+                    الإيميل: {application.user.email || "--"}
                 </p>
-                <p className={classes.detailItem}>المدينة: {application.cityName}</p>
+
+                <p className={classes.detailItem}>
+                    المدينة: {application.city.name}
+                </p>
+
                 <p className={classes.detailItem}>
                     تاريخ الإنشاء: {formatDate(application.createdAt)}
                 </p>
                 <p className={classes.detailItem}>
                     تاريخ الإرسال: {formatDate(application.submittedAt)}
                 </p>
+                <p className={classes.detailItem}>
+                    تاريخ المراجعة: {formatDate(application.reviewedAt)}
+                </p>
+
             </div>
 
             <button type="button" className={classes.viewButton}>
                 عرض الطلب
             </button>
+
         </article>
     );
 }

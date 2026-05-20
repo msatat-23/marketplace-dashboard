@@ -1,6 +1,7 @@
 import classes from "./users-table.module.css";
 import type { UserListItem } from "../types/users.types";
 import UsersTableRow from "./users-table-row";
+import EmptyState from "../../../components/shared/empty-state";
 
 type UsersTableProps = {
     users: UserListItem[];
@@ -9,16 +10,13 @@ type UsersTableProps = {
 const UsersTable = ({ users }: UsersTableProps) => {
 
     if (users.length === 0) {
-        return (
-            <div className={classes.emptyState}>
-                <h3>لا توجد نتائج</h3>
 
-                <p>
-                    لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية.
-                </p>
-            </div>
-        );
+        return <EmptyState
+            title="لاتوجد نتائج"
+            description="لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية." />;
     }
+
+
 
     return (
         <div className={classes.tableWrapper}>

@@ -1,35 +1,46 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type {
     StoreApplicationsFilters,
     useStoreApplicationsFilterReturn
 } from "../types/store-applications.types";
 
 
+type UseStoreApplicationsFiltersProps = {
+    initialFilters: StoreApplicationsFilters;
+    setPage: (page: number) => void;
+}
+
+
 export const useStoreApplicationsFilters =
-    (initialFilters: StoreApplicationsFilters): useStoreApplicationsFilterReturn => {
+    ({ initialFilters, setPage }: UseStoreApplicationsFiltersProps): useStoreApplicationsFilterReturn => {
 
 
         const [filters, setFilters] =
             useState<StoreApplicationsFilters>(initialFilters);
 
 
-        const updateSearch = (value: string) => {
+        const updateSearch = useCallback((value: string) => {
+            setPage(1);
             setFilters(prev => ({ ...prev, search: value }));
-        };
+        }, [setPage]);
 
         const updateStatus = (value: StoreApplicationsFilters["status"]) => {
+            setPage(1);
             setFilters(prev => ({ ...prev, status: value }));
         };
 
         const updateCity = (value: string) => {
+            setPage(1);
             setFilters(prev => ({ ...prev, cityId: value }));
         };
 
         const updateSortBy = (value: StoreApplicationsFilters["sortBy"]) => {
+            setPage(1);
             setFilters(prev => ({ ...prev, sortBy: value }));
         };
 
         const updateSortOrder = (value: StoreApplicationsFilters["sortOrder"]) => {
+            setPage(1);
             setFilters(prev => ({ ...prev, sortOrder: value }));
         };
 

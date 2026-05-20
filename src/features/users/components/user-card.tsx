@@ -60,7 +60,7 @@ const UserCard = ({ user }: UserCardProps) => {
                 </p>
 
                 <p className={classes.detailItem}>
-                    المدينة: {user.cityName || "--"}
+                    المدينة: {user.city.name || "--"}
                 </p>
 
                 <p className={classes.detailItem}>

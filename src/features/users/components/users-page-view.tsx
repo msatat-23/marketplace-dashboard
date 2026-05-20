@@ -30,8 +30,8 @@ export default function UsersPageView() {
         updateCity,
         updateSortBy,
         updateSortOrder,
-        clearFilters,
-        refetch,
+        clearUsersFilters,
+        refetchPage,
     } = useUsersPage();
 
 
@@ -45,7 +45,7 @@ export default function UsersPageView() {
     };
 
     if (error) {
-        return <Error errorMessage={error} refetch={refetch} />
+        return <Error errorMessage={error} refetch={refetchPage} />
     }
 
 
@@ -54,7 +54,7 @@ export default function UsersPageView() {
 
             <UsersPageHeader
                 totalUsers={data.summary.totalUsers}
-                onRefresh={refetch} />
+                onRefresh={refetchPage} />
 
             <UsersSummaryCards
                 summary={data.summary} />
@@ -67,7 +67,7 @@ export default function UsersPageView() {
                 onCityChange={updateCity}
                 onSortByChange={updateSortBy}
                 onSortOrderChange={updateSortOrder}
-                onClearFilters={clearFilters} />
+                onClearFilters={clearUsersFilters} />
 
             <div className={classes.desktopOnly}>
                 {

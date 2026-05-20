@@ -53,7 +53,7 @@ const UsersTableRow = ({ user }: UsersTableRowProps) => {
             </td>
 
             <td>
-                {user.cityName || "--"}
+                {user.city.name || "--"}
             </td>
 
             <td>

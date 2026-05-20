@@ -1,6 +1,7 @@
 import classes from "./users-mobile.list.module.css";
 import type { UserListItem } from "../types/users.types";
 import UserCard from "./user-card";
+import EmptyState from "../../../components/shared/empty-state";
 
 
 type UsersMobileListProps = {
@@ -10,19 +11,17 @@ type UsersMobileListProps = {
 
 const UsersMobileList = ({ users }: UsersMobileListProps) => {
 
-    if (users.length === 0) {
-        return (
-            <div className={classes.emptyState}>
-                <h3>لا توجد نتائج</h3>
-
-                <p>
-                    لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية.
-                </p>
-            </div>
-        );
-    }
 
     
+    if (users.length === 0) {
+
+        return <EmptyState
+            title="لاتوجد نتائج"
+            description="  لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية." />;
+    }
+
+
+
     return (
         <section className={classes.list}>
             {
