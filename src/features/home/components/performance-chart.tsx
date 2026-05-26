@@ -17,9 +17,9 @@ type DashboardPerformanceChartProps = {
     monthlyPerformance?: DashboardMonthlyPerformanceResponse[];
 };
 
-export default function DashboardPerformanceChart(
-    { monthlyPerformance }: DashboardPerformanceChartProps
-) {
+const DashboardPerformanceChart = (
+    { monthlyPerformance }: DashboardPerformanceChartProps) => {
+
 
 
 
@@ -66,4 +66,5 @@ export default function DashboardPerformanceChart(
             </div>
         </DashboardSectionCard>
     );
-}
+};
+export default DashboardPerformanceChart;

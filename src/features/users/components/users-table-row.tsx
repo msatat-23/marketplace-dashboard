@@ -1,5 +1,6 @@
 import classes from "./users-table-row.module.css";
 import type { UserListItem } from "../types/users.types";
+import ViewBtn from "../../../components/btns/viewBtn";
 
 type UsersTableRowProps = {
     user: UserListItem;
@@ -78,9 +79,8 @@ const UsersTableRow = ({ user }: UsersTableRowProps) => {
             </td>
 
             <td>
-                <button type="button" className={classes.viewButton}>
-                    عرض
-                </button>
+                <ViewBtn
+                    title="عرض" />
             </td>
         </tr>
     );

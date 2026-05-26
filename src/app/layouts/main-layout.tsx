@@ -10,7 +10,7 @@ export default function MainLayout() {
     const [searchOpen, setSearchOpen] = useState(false);
 
 
-    
+
     return (
         <div className={classes.mainLayout}>
 
@@ -23,8 +23,7 @@ export default function MainLayout() {
                 <DashboardNavbar
                     onOpenSidebar={() => setSidebarOpen(true)}
                     searchOpen={searchOpen}
-                    toggleSearch={() => setSearchOpen(prev => !prev)}
-                />
+                    toggleSearch={() => setSearchOpen(prev => !prev)} />
 
                 <main className={classes.pageContent}>
                     <Outlet />
@@ -42,8 +41,7 @@ export default function MainLayout() {
                             setSidebarOpen(false);
                             setSearchOpen(false);
                         }
-                    }
-                />)
+                    } />)
             }
 
         </div>

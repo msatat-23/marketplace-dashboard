@@ -1,10 +1,10 @@
-import classes from "./categories.module.css";
+import CategoriesPageView from "../../features/categories/components/categories-page-view";
 
 
-export default function Categories() {
 
 
-    return <div className={classes.categories}>
-
-    </div>
+const CategoriesPage = () => {
+    return <CategoriesPageView />;
 };
+
+export default CategoriesPage;

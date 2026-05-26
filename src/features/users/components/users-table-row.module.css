@@ -56,24 +56,3 @@
   color: var(--text-secondary);
   font-size: 12px;
 }
-
-.viewButton {
-  min-width: 82px;
-  height: 38px;
-  border: none;
-  outline: none;
-  border-radius: 10px;
-  background: var(--main-color);
-  color: var(--text-inverse);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.3s ease,
-    transform 0.2s ease;
-}
-
-.viewButton:hover {
-  background: var(--main-color-hover);
-  transform: translateY(-1px);
-}

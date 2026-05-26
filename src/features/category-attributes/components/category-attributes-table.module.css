@@ -1,0 +1,50 @@
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.table {
+  width: 100%;
+  min-width: 1300px;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: var(--table-head-bg);
+}
+
+.table th,
+.table td {
+  padding: 16px;
+  text-align: right;
+  border-bottom: 1px solid var(--table-border);
+  white-space: nowrap;
+}
+
+.table th {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.table td {
+  color: var(--text-primary);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--table-row-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}

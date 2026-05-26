@@ -1,13 +1,16 @@
 import classes from "./notes.module.css";
 import DashboardSectionCard from "./section-card";
 
-export default function DashboardNotes() {
+const DashboardNotes = () => {
+
+
     return (
         <DashboardSectionCard
             title="ملاحظات سريعة"
-            subtitle="قسم بسيط لعرض تنبيهات أو ملاحظات إدارية"
-        >
+            subtitle="قسم بسيط لعرض تنبيهات أو ملاحظات إدارية"   >
+
             <div className={classes.notesBox}>
+
                 <div className={classes.noteItem}>
                     <h4 className={classes.noteTitle}>رفع جودة المراجعة</h4>
                     <p className={classes.noteText}>
@@ -28,7 +31,10 @@ export default function DashboardNotes() {
                         قد يكون من المفيد ترتيب التصنيفات الأكثر استخدامًا في الواجهة.
                     </p>
                 </div>
+
             </div>
+
         </DashboardSectionCard>
     );
-}
+};
+export default DashboardNotes;

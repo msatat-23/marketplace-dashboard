@@ -4,7 +4,7 @@
   background: var(--bg-main-color);
   display: flex;
   position: relative;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .mainContent {

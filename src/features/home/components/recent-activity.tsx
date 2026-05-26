@@ -7,20 +7,24 @@ type DashboardRecentActivityProps = {
     recentActivity?: DashboardRecentActivityResponse[];
 }
 
-export default function DashboardRecentActivity(
+const DashboardRecentActivity = (
     { recentActivity }: DashboardRecentActivityProps
-) {
+) => {
 
 
     return (
         <DashboardSectionCard
             title="آخر النشاطات"
             subtitle="متابعة آخر الأحداث داخل المنصة" >
+
             <div className={classes.activityList}>
+
                 {
                     recentActivity &&
                     recentActivity.map((activity) => (
+
                         <div key={activity.title} className={classes.activityItem}>
+
                             <span className={`${classes.activityDot} ${classes[activity.type]}`} />
 
                             <div className={classes.activityContent}>
@@ -38,7 +42,10 @@ export default function DashboardRecentActivity(
 
                         </div>))
                 }
+
             </div>
+
         </DashboardSectionCard>
     );
-}
+};
+export default DashboardRecentActivity;

@@ -1,4 +1,3 @@
-import classes from "./home-view.module.css";
 import DashboardHeroSection from "./hero-section";
 import DashboardStatsGrid from "./stats-grid";
 import DashboardChartsSection from "./charts-section";
@@ -6,15 +5,28 @@ import DashboardSecondarySection from "./secondary-section";
 import DashboardBottomSection from "./bottom-section";
 import { useDashboardHome } from "../hooks/useDashboardHome";
 import Error from "../../../components/error/error";
+import HomeSkeleton from "../ui/home-skeleton";
+import EmptyState from "../../../components/shared/empty-state";
+import PageViewCard from "../../../components/shared/page-view-card";
 
-export default function DashboardHomeView() {
+const DashboardHomeView = () => {
 
-    const { data, mainPageError, mainPageLoading, refetch } =
-        useDashboardHome();
+    const {
+        data,
+        mainPageError,
+        mainPageLoading,
+        refetch
+    } = useDashboardHome();
 
-    console.log(data);
 
-    if (!mainPageLoading && mainPageError) {
+    if (mainPageLoading) {
+
+        return <HomeSkeleton />
+
+    }
+
+
+    if (mainPageError) {
 
         return (
             <Error errorMessage={mainPageError} refetch={refetch} />
@@ -22,18 +34,33 @@ export default function DashboardHomeView() {
 
     };
 
+    if (!data) {
+        return <EmptyState
+            title="حدث شي خاطئ"
+            description="لايوجد بيانات." />;
+    }
+
 
     return (
-        <section className={classes.homePage}>
+        <PageViewCard>
+
             <DashboardHeroSection />
-            <DashboardStatsGrid stats={data?.stats} />
+
+            <DashboardStatsGrid
+                stats={data.stats} />
+
             <DashboardChartsSection
-                monthlyPerformance={data?.monthlyPerformance}
-                listingsStatus={data?.listingsStatus} />
+                monthlyPerformance={data.monthlyPerformance}
+                listingsStatus={data.listingsStatus} />
+
             <DashboardSecondarySection
-                weeklyStoreApplications={data?.weeklyStoreApplications}
-                attention={data?.attention} />
-            <DashboardBottomSection recentActivity={data?.recentActivity} />
-        </section>
+                weeklyStoreApplications={data.weeklyStoreApplications}
+                attention={data.attention} />
+
+            <DashboardBottomSection
+                recentActivity={data.recentActivity} />
+
+        </PageViewCard>
     );
-}
+};
+export default DashboardHomeView;

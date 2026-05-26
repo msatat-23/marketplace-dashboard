@@ -5,11 +5,12 @@ type StoreApplicationsPageHeaderProps = {
     onRefresh: () => void;
 };
 
-export default function StoreApplicationsPageHeader(
+const StoreApplicationsPageHeader = (
     {
         totalApplications,
         onRefresh,
-    }: StoreApplicationsPageHeaderProps) {
+    }: StoreApplicationsPageHeaderProps) => {
+
 
     return (
         <PageHeader
@@ -17,4 +18,5 @@ export default function StoreApplicationsPageHeader(
             total={totalApplications}
             onRefresh={onRefresh} />
     );
-}
+};
+export default StoreApplicationsPageHeader;

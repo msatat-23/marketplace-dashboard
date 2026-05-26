@@ -6,8 +6,8 @@ type DashboardPendingListProps = {
     attention?: DashboardAttentionResponse
 };
 
-export default function DashboardPendingList(
-    { attention }: DashboardPendingListProps) {
+const DashboardPendingList = (
+    { attention }: DashboardPendingListProps) => {
 
     const items = [
         {
@@ -45,4 +45,5 @@ export default function DashboardPendingList(
             </div>
         </DashboardSectionCard>
     );
-}
+};
+export default DashboardPendingList;

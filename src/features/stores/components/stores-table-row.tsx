@@ -1,6 +1,7 @@
 import classes from "./stores-table-row.module.css";
 import type { StoreListItem } from "../types/stores.types";
 import { formatDate } from "../../../app/utils/formatDate";
+import ViewBtn from "../../../components/btns/viewBtn";
 
 type StoresTableRowProps = {
     store: StoreListItem;
@@ -82,9 +83,8 @@ const StoresTableRow = ({ store }: StoresTableRowProps) => {
             <td>{formatDate(store.createdAt)}</td>
 
             <td>
-                <button type="button" className={classes.viewButton}>
-                    عرض
-                </button>
+                <ViewBtn
+                    title="عرض" />
             </td>
         </tr>
     );

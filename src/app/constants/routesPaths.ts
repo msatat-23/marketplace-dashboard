@@ -10,6 +10,8 @@ export const ROUTES = {
     STOREAPPLICATIONS: "/store-applications",
     STORES: "/stores",
     CATEGORIES: "/categories",
+    CATEGORYATTRIBUTES: "/categories/:categoryId/attributes",
+    CATEGORYATTRIBUTEOPTIONS: "/category-attributes/:attributeId/options",
     LISTINGS: "/listings",
 };
 

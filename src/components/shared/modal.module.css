@@ -1,0 +1,11 @@
+.modal {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  box-shadow: var(--shadow-xl);
+  animation: zeroPointThreeOpacity 0.3s;
+}

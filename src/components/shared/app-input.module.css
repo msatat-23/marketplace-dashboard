@@ -1,0 +1,17 @@
+.input {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  outline: none;
+  border-radius: 12px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 14px;
+  height: 46px;
+  padding: 0 12px;
+}
+
+.input:focus {
+  background: var(--bg-input-focus);
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}

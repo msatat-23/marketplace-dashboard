@@ -1,28 +1,19 @@
 import classes from "./store-applications-table-row.module.css";
 import type { StoreApplicationListItem } from "../types/store-applications.types";
+import { formatDate } from "../../../app/utils/formatDate";
+import ViewBtn from "../../../components/btns/viewBtn";
 
 type StoreApplicationsTableRowProps = {
     application: StoreApplicationListItem;
 };
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-});
 
 export default function StoreApplicationsTableRow(
     {
         application,
     }: StoreApplicationsTableRowProps) {
 
-    const formatDate = (value: string | null) => {
 
-        if (!value) return "--";
-
-        return dateFormatter.format(new Date(value));
-
-    };
 
     return (
         <tr>
@@ -81,9 +72,8 @@ export default function StoreApplicationsTableRow(
             </td>
 
             <td>
-                <button type="button" className={classes.viewButton}>
-                    عرض
-                </button>
+                <ViewBtn
+                    title="عرض" />
             </td>
 
         </tr>

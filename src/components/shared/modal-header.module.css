@@ -1,0 +1,38 @@
+.header {
+  padding: 20px 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.iconButton {
+  color: var(--icon-color);
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.iconButton:hover {
+  color: var(--danger-color);
+  transform: scale(1.1);
+}
+
+.iconButton:active {
+  transform: scale(0.95);
+}

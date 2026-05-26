@@ -1,12 +1,15 @@
+import type { zindexTypes } from "../../app/types/stylesTypes";
 import classes from "./backdrop.module.css";
 import type { ReactNode } from "react";
 
 
 interface BackdropProps {
     children: ReactNode;
-    zindexClass: string;
+    zindexClass: zindexTypes;
     onClick: () => void;
 };
+
+
 
 const Backdrop = ({ children, zindexClass, onClick }: BackdropProps) => {
 

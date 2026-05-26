@@ -16,8 +16,8 @@ type DashboardApplicationsChartType = {
     weeklyStoreApplications?: DashboardWeeklyStoreApplicationsResponse[]
 };
 
-export default function DashboardApplicationsChart(
-    { weeklyStoreApplications }: DashboardApplicationsChartType) {
+const DashboardApplicationsChart = (
+    { weeklyStoreApplications }: DashboardApplicationsChartType) => {
 
 
 
@@ -45,4 +45,5 @@ export default function DashboardApplicationsChart(
 
         </DashboardSectionCard>
     );
-}
+};
+export default DashboardApplicationsChart;

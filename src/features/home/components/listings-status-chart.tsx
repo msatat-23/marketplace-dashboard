@@ -10,8 +10,8 @@ type DashboardListingsStatusChartProps = {
 
 const COLORS = ["#38bdf8", "#f59e0b", "#dc2626", "#16a34a"];
 
-export default function DashboardListingsStatusChart(
-    { listingsStatus }: DashboardListingsStatusChartProps) {
+const DashboardListingsStatusChart = (
+    { listingsStatus }: DashboardListingsStatusChartProps) => {
     return (
         <DashboardSectionCard
             title="حالة الإعلانات"
@@ -54,4 +54,5 @@ export default function DashboardListingsStatusChart(
             </div>
         </DashboardSectionCard>
     );
-}
+};
+export default DashboardListingsStatusChart;

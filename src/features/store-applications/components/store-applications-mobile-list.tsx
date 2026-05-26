@@ -1,7 +1,8 @@
-import classes from "./store-applications-mobile-list.module.css";
 import type { StoreApplicationListItem } from "../types/store-applications.types";
 import StoreApplicationCard from "./store-application-card";
 import EmptyState from "../../../components/shared/empty-state";
+import MobileList from "../../../components/shared/mobile-list";
+import MobileOnlyCard from "../../../components/shared/mobile-only-card";
 
 type StoreApplicationsMobileListProps = {
     applications: StoreApplicationListItem[];
@@ -20,13 +21,17 @@ export default function StoreApplicationsMobileList(
     }
 
     return (
-        <section className={classes.list}>
-            {
-                applications.map((application) => (
-                    <StoreApplicationCard
-                        key={application.id}
-                        application={application} />))
-            }
-        </section>
+        <MobileOnlyCard>
+
+            <MobileList>
+                {
+                    applications.map((application) => (
+                        <StoreApplicationCard
+                            key={application.id}
+                            application={application} />))
+                }
+            </MobileList>
+
+        </MobileOnlyCard>
     );
 };

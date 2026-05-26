@@ -3,9 +3,10 @@ import { quickActions } from "../data/home.data";
 import { useNavigate } from "react-router";
 
 
-export default function DashboardHeroSection() {
+const DashboardHeroSection = () => {
 
     const navigate = useNavigate();
+
 
     return (
         <section className={classes.heroSection}>
@@ -33,4 +34,5 @@ export default function DashboardHeroSection() {
             </div>
         </section>
     );
-}
+};
+export default DashboardHeroSection;

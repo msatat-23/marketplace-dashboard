@@ -57,3 +57,12 @@ body {
     opacity: 1;
   }
 }
+
+@keyframes zeroPointThreeOpacity {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}

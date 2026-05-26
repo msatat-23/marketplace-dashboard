@@ -1,7 +1,8 @@
-import classes from "./users-table.module.css";
 import type { UserListItem } from "../types/users.types";
 import UsersTableRow from "./users-table-row";
 import EmptyState from "../../../components/shared/empty-state";
+import AppTable from "../../../components/shared/table-card";
+import DesktopOnlyCard from "../../../components/shared/desktop-only-card";
 
 type UsersTableProps = {
     users: UserListItem[];
@@ -19,31 +20,32 @@ const UsersTable = ({ users }: UsersTableProps) => {
 
 
     return (
-        <div className={classes.tableWrapper}>
-            <table className={classes.table}>
-                <thead>
-                    <tr>
-                        <th>المستخدم</th>
-                        <th>الهاتف</th>
-                        <th>الإيميل</th>
-                        <th>الحالة</th>
-                        <th>الدور</th>
-                        <th>المدينة</th>
-                        <th>التحقق</th>
-                        <th>تاريخ الإنشاء</th>
-                        <th>آخر دخول</th>
-                        <th>الإجراءات</th>
-                    </tr>
-                </thead>
+        <DesktopOnlyCard>
 
-                <tbody>
-                    {
-                        users.map((user) => (
-                            <UsersTableRow key={user.id} user={user} />))
-                    }
-                </tbody>
-            </table>
-        </div>
+            <AppTable headers={[
+                "المستخدم",
+                "الهاتف",
+                "الإيميل",
+                "الحالة",
+                "الدور",
+                "المدينة",
+                "التحقق",
+                "تاريخ الإنشاء",
+                "آخر دخول",
+                "الإجراءات",
+            ]}
+                isEmpty={users.length === 0}
+                emptyTitle="لاتوجد نتائج"
+                emptyDescription="لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية.">
+
+                {
+                    users.map((user) => (
+                        <UsersTableRow key={user.id} user={user} />))
+                }
+
+            </AppTable>
+
+        </DesktopOnlyCard>
     );
 };
 export default UsersTable;

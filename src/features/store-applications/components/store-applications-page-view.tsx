@@ -1,4 +1,3 @@
-import classes from "./store-applications-page-view.module.css";
 import Pagination from "../../../components/pagination/pagination";
 import StoreApplicationsPageHeader from "./store-applications-page-header";
 import StoreApplicationsSummaryCards from "./store-applications-summary-cards";
@@ -11,6 +10,7 @@ import Error from "../../../components/error/error";
 import TableSkeleton from "../../../components/ui/skeletons/table-skeleton";
 import MobileListSkeleton from "../../../components/ui/skeletons/mobile-list-skeleton";
 import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skeleton";
+import PageViewCard from "../../../components/shared/page-view-card";
 
 
 
@@ -53,7 +53,7 @@ const StoreApplicationsPageView = () => {
 
 
     return (
-        <section className={classes.page}>
+        <PageViewCard>
 
             <StoreApplicationsPageHeader
                 totalApplications={data.summary.totalApplications}
@@ -71,23 +71,19 @@ const StoreApplicationsPageView = () => {
                 onSortOrderChange={updateSortOrder}
                 onClearFilters={clearStoreApplicationsFilters} />
 
-            <div className={classes.desktopOnly}>
-                {
-                    loadingStoreApps ?
-                        <TableSkeleton /> :
-                        <StoreApplicationsTable
-                            applications={data.storeApplications} />
-                }
-            </div>
+            {
+                loadingStoreApps ?
+                    <TableSkeleton /> :
+                    <StoreApplicationsTable
+                        applications={data.storeApplications} />
+            }
 
-            <div className={classes.mobileOnly}>
-                {
-                    loadingStoreApps ?
-                        <MobileListSkeleton /> :
-                        <StoreApplicationsMobileList
-                            applications={data.storeApplications} />
-                }
-            </div>
+            {
+                loadingStoreApps ?
+                    <MobileListSkeleton /> :
+                    <StoreApplicationsMobileList
+                        applications={data.storeApplications} />
+            }
 
             {
                 loadingStoreApps ?
@@ -97,7 +93,7 @@ const StoreApplicationsPageView = () => {
                         onPageChange={onPageChange} />
             }
 
-        </section>
+        </PageViewCard>
     );
 };
 export default StoreApplicationsPageView;

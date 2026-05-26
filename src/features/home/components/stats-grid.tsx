@@ -1,19 +1,15 @@
 import classes from "./stats-grid.module.css";
 import DashboardStatCard from "./stat-card";
-import StatSkeletonContainer from "../ui/stat-skeleton";
-import { useAppStore } from "../../../app/contexts/app-context/useAppStore";
 import type { DashboardStatsResponse } from "../types/home.api.types";
 
 type DashboardStatsGridProps = {
-    stats?: DashboardStatsResponse;
+    stats: DashboardStatsResponse;
 };
 
-const statsNum = Array.from({ length: 4 }, (_, index) => index);
 
-export default function DashboardStatsGrid(
-    { stats }: DashboardStatsGridProps) {
+const DashboardStatsGrid = (
+    { stats }: DashboardStatsGridProps) => {
 
-    const { mainPageLoading, mainPageError } = useAppStore();
 
     const items = [
         {
@@ -43,24 +39,6 @@ export default function DashboardStatsGrid(
     ];
 
 
-
-    if (mainPageLoading)
-        return (<section className={classes.statsGrid}>
-            {
-                statsNum.map((stat) =>
-                    <StatSkeletonContainer key={stat} />)
-            }
-        </section>);
-
-
-    if (mainPageError)
-        return null;
-
-
-    if (!stats)
-        return null;
-
-
     return (<section className={classes.statsGrid}>
         {
             items.map((item) => (
@@ -68,3 +46,4 @@ export default function DashboardStatsGrid(
         }
     </section>);
 };
+export default DashboardStatsGrid;

@@ -1,4 +1,3 @@
-import classes from "./users-page-view.module.css";
 import UsersPageHeader from "./users-page-header";
 import UsersSummaryCards from "./users-summary-cards";
 import UsersFilterBar from "./users-filter-bar";
@@ -11,6 +10,7 @@ import MobileListSkeleton from "../../../components/ui/skeletons/mobile-list-ske
 import SkeletonPage from "../../../components/ui/skeletons/skeleton-page";
 import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skeleton";
 import Error from "../../../components/error/error";
+import PageViewCard from "../../../components/shared/page-view-card";
 
 
 
@@ -50,7 +50,7 @@ export default function UsersPageView() {
 
 
     return (
-        <section className={classes.page}>
+        <PageViewCard>
 
             <UsersPageHeader
                 totalUsers={data.summary.totalUsers}
@@ -69,31 +69,27 @@ export default function UsersPageView() {
                 onSortOrderChange={updateSortOrder}
                 onClearFilters={clearUsersFilters} />
 
-            <div className={classes.desktopOnly}>
-                {
-                    loadingUsers
-                        ? <TableSkeleton />
-                        : <UsersTable users={data.users} />
-                }
-            </div>
+            {
+                loadingUsers
+                    ? <TableSkeleton />
+                    : <UsersTable users={data.users} />
+            }
 
-            <div className={classes.mobileOnly}>
-                {
-                    loadingUsers
-                        ? <MobileListSkeleton />
-                        : <UsersMobileList users={data.users} />
-                }
-            </div>
+            {
+                loadingUsers
+                    ? <MobileListSkeleton />
+                    : <UsersMobileList users={data.users} />
+            }
 
             {
                 loadingUsers
                     ? <PaginationSkeleton /> :
                     <Pagination
                         pagination={data.pagination}
-                        onPageChange={onPageChange}
-                    />
+                        onPageChange={onPageChange} />
             }
 
-        </section>
+        </PageViewCard>
+
     );
 };

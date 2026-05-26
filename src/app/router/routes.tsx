@@ -13,6 +13,8 @@ import StoreApplications from "../../pages/store-applications/store-applications
 import Stores from "../../pages/stores/stores";
 import Categories from "../../pages/categories/categories";
 import Listings from "../../pages/listings/listings";
+import CategoryAttributes from "../../pages/category-attributes/category-attributes";
+import CategoryAttributeOptions from "../../pages/category-attribute-options/category-attribute-options";
 
 
 export default function AppRoutes() {
@@ -33,6 +35,8 @@ export default function AppRoutes() {
                     <Route path={ROUTES.STOREAPPLICATIONS} element={<StoreApplications />} />
                     <Route path={ROUTES.STORES} element={<Stores />} />
                     <Route path={ROUTES.CATEGORIES} element={<Categories />} />
+                    <Route path={ROUTES.CATEGORYATTRIBUTES} element={<CategoryAttributes />} />
+                    <Route path={ROUTES.CATEGORYATTRIBUTEOPTIONS} element={<CategoryAttributeOptions />} />
                     <Route path={ROUTES.LISTINGS} element={<Listings />} />
                 </Route>
             </Route>

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { getDashboardHomeRequest } from "../api/home.api";
 import type { DashboardHomeApiResponseData } from "../types/home.api.types";
 import { handleBackendError } from "../../../app/utils/handleBackendError";
-import { useAppStore } from "../../../app/contexts/app-context/useAppStore";
 
 
 type UseDashboardHomeReturn = {
@@ -17,12 +16,13 @@ export const useDashboardHome = (): UseDashboardHomeReturn => {
     const [data, setData] =
         useState<DashboardHomeApiResponseData | null>(null);
 
-    const {
-        mainPageLoading,
-        mainPageError,
-        setMainPageLoading,
-        setMainPageError
-    } = useAppStore();
+    const [mainPageLoading, setMainPageLoading] =
+        useState<boolean>(false);
+
+    const [mainPageError, setMainPageError] =
+        useState<string | null>(null);
+
+
 
     const fetchDashboardHome = async () => {
         const result = await getDashboardHomeRequest();

@@ -1,3 +1,10 @@
+.sidebarWrapper {
+  position: sticky;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  z-index: var(--z-sidebar);
+}
 .sidebar {
   width: 290px;
   max-width: 86vw;

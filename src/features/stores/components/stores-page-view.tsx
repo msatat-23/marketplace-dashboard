@@ -1,4 +1,3 @@
-import classes from "./stores-page-view.module.css";
 import Pagination from "../../../components/pagination/pagination";
 import StoresPageHeader from "./stores-page-header";
 import StoresSummaryCards from "./stores-summary-cards";
@@ -11,6 +10,7 @@ import Error from "../../../components/error/error";
 import TableSkeleton from "../../../components/ui/skeletons/table-skeleton";
 import MobileListSkeleton from "../../../components/ui/skeletons/mobile-list-skeleton";
 import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skeleton";
+import PageViewCard from "../../../components/shared/page-view-card";
 
 const StoresPageView = () => {
     const {
@@ -41,13 +41,14 @@ const StoresPageView = () => {
 
 
     return (
-        <section className={classes.page}>
+        <PageViewCard>
 
             <StoresPageHeader
                 totalStores={data.summary.totalStores}
                 onRefresh={() => void refetch()} />
 
-            <StoresSummaryCards summary={data.summary} />
+            <StoresSummaryCards
+                summary={data.summary} />
 
             <StoresFilterBar
                 filters={filters}
@@ -59,21 +60,17 @@ const StoresPageView = () => {
                 onSortOrderChange={updateSortOrder}
                 onClearFilters={clearFilters} />
 
-            <div className={classes.desktopOnly}>
-                {
-                    loadingStores ?
-                        <TableSkeleton /> :
-                        <StoresTable stores={data.stores} />
-                }
-            </div>
+            {
+                loadingStores ?
+                    <TableSkeleton /> :
+                    <StoresTable stores={data.stores} />
+            }
 
-            <div className={classes.mobileOnly}>
-                {
-                    loadingStores ?
-                        <MobileListSkeleton /> :
-                        <StoresMobileList stores={data.stores} />
-                }
-            </div>
+            {
+                loadingStores ?
+                    <MobileListSkeleton /> :
+                    <StoresMobileList stores={data.stores} />
+            }
 
             {
                 loadingStores ?
@@ -83,7 +80,7 @@ const StoresPageView = () => {
                         onPageChange={setPage} />
             }
 
-        </section>
+        </PageViewCard>
     );
 };
 

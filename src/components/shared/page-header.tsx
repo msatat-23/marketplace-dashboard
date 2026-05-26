@@ -1,7 +1,8 @@
 import classes from "./page-header.module.css";
 
 
-type PageType = "users" | "store-applications" | "stores";
+type PageType =
+    "users" | "store-applications" | "stores" | "categories";
 
 type PageContentType = {
     title: string;
@@ -25,6 +26,11 @@ const pageContent = {
         title: "إدارة المتاجر",
         subtitle: "عرض وإدارة حسابات المتاجر داخل المنصة",
         totalText: "إجمالي المتاجر",
+    },
+    "categories": {
+        title: "إدارة التصنيفات",
+        subtitle: "إدارة التصنيفات الرئيسية والفرعية وربطها بإعدادات الكتالوج",
+        totalText: " إجمالي التصنيفات",
     }
 
 } satisfies Record<PageType, PageContentType>;
@@ -33,6 +39,8 @@ type PageHeaderProps = {
     page: PageType;
     total: number;
     onRefresh: () => void;
+    addActionTitle?: string;
+    onAdd?: () => void
 };
 
 
@@ -40,7 +48,9 @@ const PageHeader = (
     {
         page,
         total,
-        onRefresh
+        onRefresh,
+        addActionTitle,
+        onAdd
     }: PageHeaderProps) => {
 
 
@@ -51,22 +61,36 @@ const PageHeader = (
         <section className={classes.header}>
 
             <div>
-                <h1 className={classes.title}>{content.title}</h1>
+
+                <h1 className={classes.title}>
+                    {content.title}
+                </h1>
+
                 <p className={classes.subtitle}>
                     {content.subtitle}
                 </p>
+
             </div>
 
             <div className={classes.actions}>
+
                 <span className={classes.countBadge}>
                     {content.totalText}: {total}
                 </span>
+
                 <button
                     type="button"
                     className={classes.refreshButton}
                     onClick={onRefresh}>
                     تحديث
                 </button>
+
+                {
+                    addActionTitle &&
+                    <button className={classes.primaryButton} onClick={onAdd}>
+                        {addActionTitle}
+                    </button>
+                }
             </div>
 
         </section>

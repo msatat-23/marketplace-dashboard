@@ -1,0 +1,48 @@
+.valueCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.valueText {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.valueMeta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.badge {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.activeBadge {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.inactiveBadge {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.editButton {
+  min-width: 82px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}

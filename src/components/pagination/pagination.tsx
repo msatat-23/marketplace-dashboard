@@ -23,6 +23,7 @@ const Pagination = (
 
     return (
         <div className={classes.paginationWrapper}>
+
             <button
                 type="button"
                 className={classes.paginationButton}
@@ -51,6 +52,7 @@ const Pagination = (
                 onClick={() => onPageChange(page + 1)}>
                 التالي
             </button>
+
         </div>
     );
 };

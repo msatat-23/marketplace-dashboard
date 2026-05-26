@@ -1,5 +1,7 @@
 import classes from "./user-card.module.css";
 import type { UserListItem } from "../types/users.types";
+import { formatDate } from "../../../app/utils/formatDate";
+import ViewBtn from "../../../components/btns/viewBtn";
 
 
 type UserCardProps = {
@@ -8,22 +10,12 @@ type UserCardProps = {
 
 
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-});
+
 
 const UserCard = ({ user }: UserCardProps) => {
 
 
-    const formatDate = (value: string | null) => {
 
-        if (!value) return "--";
-
-        return dateFormatter.format(new Date(value));
-
-    };
 
 
 
@@ -73,9 +65,8 @@ const UserCard = ({ user }: UserCardProps) => {
 
             </div>
 
-            <button type="button" className={classes.viewButton}>
-                عرض المستخدم
-            </button>
+            <ViewBtn
+                title="عرض المستخدم" />
 
         </article>
     );
