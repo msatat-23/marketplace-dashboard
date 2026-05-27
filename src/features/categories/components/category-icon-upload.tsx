@@ -1,12 +1,15 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import classes from "./category-icon-upload.module.css";
 import { useCategoryIconUpload } from "../hooks/useCategoryIconUpload";
 import AppInputError from "../../../components/shared/app-input-error";
+import SubmitBtn from "../../../components/btns/submit-btn";
+import AppHiddenImageInput from "../../../components/shared/app-hidden-image-input";
+import IconPreviewBox from "../../../components/shared/preview-icon";
 
 type CategoryIconUploadProps = {
     categoryId: string;
     currentIconUrl?: string | null;
-    onUploadSuccess?: () => Promise<void> | void;
+    onUploadSuccess: () => Promise<void> | void;
 };
 
 const CategoryIconUpload = ({
@@ -16,65 +19,92 @@ const CategoryIconUpload = ({
 }: CategoryIconUploadProps) => {
 
 
-    const inputRef = useRef<HTMLInputElement | null>(null);
+    const inputRef =
+        useRef<HTMLInputElement | null>(null);
+
+
+    const [previewUrl, setPreviewUrl] =
+        useState<string | null>(currentIconUrl ?? null);
+
 
     const {
         uploading,
         uploadError,
         uploadIcon,
-    } = useCategoryIconUpload({
-        categoryId,
-        onUploadSuccess,
-    });
+    } = useCategoryIconUpload(
+        {
+            categoryId,
+            onUploadSuccess,
+        });
 
-    const handleSelectFile = async (
-        event: React.ChangeEvent<HTMLInputElement>
-    ) => {
+    useEffect(() => {
+
+        return () => {
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+            }
+        };
+
+    }, [previewUrl]);
+
+    const handleSelectFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+
+
         const file = event.target.files?.[0];
         if (!file) return;
+
+        const objectUrl = URL.createObjectURL(file);
+
+        setPreviewUrl((prev) => {
+            if (prev) {
+                URL.revokeObjectURL(prev);
+            }
+
+            return objectUrl;
+        });
 
         await uploadIcon(file);
 
         if (inputRef.current) {
             inputRef.current.value = "";
         }
+
+
+        onUploadSuccess();
+
     };
+
+
+    const submitBtnText = uploading
+        ? "جاري الرفع..."
+        : "رفع أيقونة";
+
+
+
 
     return (
         <div className={classes.wrapper}>
 
-            <div className={classes.previewBox}>
-                {
-                    currentIconUrl
-                        ? (<img
-                            src={currentIconUrl}
-                            alt="Category icon"
-                            className={classes.previewImage} />)
-                        : (
-                            <div className={classes.placeholder}>لا توجد أيقونة</div>)
-                }
-            </div>
+            <IconPreviewBox
+                iconUrl={previewUrl || currentIconUrl} />
+
 
             <div className={classes.actions}>
 
-                <input
-                    ref={inputRef}
-                    type="file"
-                    accept="image/*"
-                    className={classes.hiddenInput}
+                <AppHiddenImageInput
+                    inputRef={inputRef}
                     onChange={handleSelectFile} />
 
-                <button
+                <SubmitBtn
                     type="button"
-                    className={classes.uploadButton}
                     onClick={() => inputRef.current?.click()}
-                    disabled={uploading}>
-                    {uploading ? "جاري الرفع..." : "رفع أيقونة"}
-                </button>
+                    loading={uploading}
+                    text={submitBtnText} />
 
             </div>
 
             <AppInputError error={uploadError} />
+
         </div>
     );
 };

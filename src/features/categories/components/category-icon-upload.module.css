@@ -1,6 +1,6 @@
 .wrapper {
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   gap: 12px;
   padding: 30px;
 }
@@ -33,6 +33,7 @@
 .actions {
   display: flex;
   gap: 10px;
+  align-self: flex-end;
 }
 
 .hiddenInput {

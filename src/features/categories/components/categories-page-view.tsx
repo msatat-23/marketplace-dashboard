@@ -1,15 +1,15 @@
-import Pagination from "../../../components/pagination/pagination";
+import PageViewCard from "../../../components/shared/page-view-card";
 import CategoriesPageHeader from "./categories-page-header";
 import CategoriesSummaryCards from "./categories-summary-cards";
 import CategoriesFilterBar from "./categories-filter-bar";
 import CategoriesTable from "./categories-table";
 import CategoriesMobileList from "./categories-mobile-list";
-import { useCategoriesPage } from "../hooks/useCategoriesPage";
-import Error from "../../../components/error/error";
-import SkeletonPage from "../../../components/ui/skeletons/skeleton-page";
-import { useCategoryModal } from "../hooks/useCategoryModal";
+import Pagination from "../../../components/pagination/pagination";
 import CategoryModalPortal from "./category-modal-portal";
-import PageViewCard from "../../../components/shared/page-view-card";
+import Error from "../../../components/error/error";
+import { useCategoriesPage } from "../hooks/useCategoriesPage";
+import { useCategoryModal } from "../hooks/useCategoryModal";
+import SkeletonPage from "../../../components/ui/skeletons/skeleton-page";
 import TableSkeleton from "../../../components/ui/skeletons/table-skeleton";
 import MobileListSkeleton from "../../../components/ui/skeletons/mobile-list-skeleton";
 import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skeleton";
@@ -75,7 +75,6 @@ const CategoriesPageView = () => {
                     onSortByChange={updateSortBy}
                     onSortOrderChange={updateSortOrder}
                     onClearFilters={clearCategoriesFilters} />
-
 
                 {
                     loadingCategories

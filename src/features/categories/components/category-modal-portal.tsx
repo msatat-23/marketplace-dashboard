@@ -34,7 +34,8 @@ const CategoryModalPortal = ({
             loading={modal.loading}
             onClose={actions.close}
             onSubmit={actions.submit}
-            error={modal.error} />,
+            error={modal.error}
+            onRefreshAfterUpload={actions.refetchPage} />,
         parentElement);
 
 };

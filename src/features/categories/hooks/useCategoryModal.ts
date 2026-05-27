@@ -28,6 +28,7 @@ export type UseCategoryModalReturn = {
         openEdit: (category: CategoryListItem) => void;
         close: () => void;
         submit: (values: CategoryFormValues) => Promise<void>;
+        refetchPage: () => Promise<void>;
     };
 
 };
@@ -125,6 +126,7 @@ export const useCategoryModal =
                 openEdit,
                 close,
                 submit,
+                refetchPage
             },
         };
     };

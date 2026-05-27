@@ -15,11 +15,19 @@ export const useCategoryIconUpload = ({
     categoryId,
     onUploadSuccess,
 }: UseCategoryIconUploadParams) => {
+
+
     const [uploading, setUploading] = useState(false);
-    const [uploadError, setUploadError] = useState<string | null>(null);
+
+    const [uploadError, setUploadError] =
+        useState<string | null>(null);
+
+
 
     const uploadIcon = async (file: File) => {
+
         try {
+
             setUploading(true);
             setUploadError(null);
 
@@ -52,9 +60,11 @@ export const useCategoryIconUpload = ({
             });
 
             await onUploadSuccess?.();
+
         } catch (error) {
+
             setUploadError(handleBackendError(error));
-            throw error;
+
         } finally {
             setUploading(false);
         }

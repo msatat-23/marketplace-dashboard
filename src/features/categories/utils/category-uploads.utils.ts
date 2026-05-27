@@ -14,15 +14,17 @@ type UploadToCloudinaryResult = {
     resource_type: string;
 };
 
-export const uploadFileToCloudinary = async ({
-    uploadUrl,
-    file,
-    apiKey,
-    timestamp,
-    signature,
-    folder,
-    publicId,
-}: UploadToCloudinaryParams): Promise<UploadToCloudinaryResult> => {
+export const uploadFileToCloudinary = async (
+    {
+        uploadUrl,
+        file,
+        apiKey,
+        timestamp,
+        signature,
+        folder,
+        publicId,
+    }: UploadToCloudinaryParams):
+    Promise<UploadToCloudinaryResult> => {
     const formData = new FormData();
 
     formData.append("file", file);

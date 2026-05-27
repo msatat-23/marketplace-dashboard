@@ -8,6 +8,8 @@
   font-size: 14px;
   height: 46px;
   padding: 0 12px;
+  text-align: right;
+  direction: rtl;
 }
 
 .input:focus {

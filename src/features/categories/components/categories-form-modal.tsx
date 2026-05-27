@@ -36,7 +36,7 @@ type CategoryFormModalProps = {
     onClose: () => void;
     onSubmit: (values: CategoryFormValues) => void;
     error: string | null;
-    onRefreshAfterUpload?: () => Promise<void> | void;
+    onRefreshAfterUpload: () => Promise<void> | void;
 };
 
 const CategoryFormModal = ({
@@ -177,7 +177,7 @@ const CategoryFormModal = ({
                         <FieldWrapper label="الترتيب">
                             <AppInput
                                 type="number"
-                                value={String(values.sortOrder)}
+                                value={values.sortOrder}
                                 onChange={(value) => handleChange("sortOrder", Number(value))}
                                 placeholder="الترتيب" />
                             <AppInputError error={errors.sortOrder} />
@@ -186,7 +186,7 @@ const CategoryFormModal = ({
                         <FieldWrapper label="ترتيب الرئيسية">
                             <AppInput
                                 type="number"
-                                value={String(values.homeSortOrder)}
+                                value={values.homeSortOrder}
                                 onChange={(value) => handleChange("homeSortOrder", Number(value))}
                                 placeholder="ترتيب الرئيسية" />
                             <AppInputError error={errors.homeSortOrder} />

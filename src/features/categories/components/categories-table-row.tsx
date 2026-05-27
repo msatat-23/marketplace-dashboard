@@ -21,6 +21,8 @@ const CategoriesTableRow = (
     const navigate = useNavigate();
     const isRoot = !category.parentId;
 
+
+
     return (
         <tr>
             <td>
