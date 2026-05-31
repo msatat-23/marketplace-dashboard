@@ -2,6 +2,9 @@ import classes from "./stores-table-row.module.css";
 import type { StoreListItem } from "../types/stores.types";
 import { formatDate } from "../../../app/utils/formatDate";
 import ViewBtn from "../../../components/btns/viewBtn";
+import { useNavigate } from "react-router";
+
+
 
 type StoresTableRowProps = {
     store: StoreListItem;
@@ -11,6 +14,9 @@ type StoresTableRowProps = {
 
 
 const StoresTableRow = ({ store }: StoresTableRowProps) => {
+
+    const navigate = useNavigate();
+
     return (
         <tr>
             <td>
@@ -84,7 +90,8 @@ const StoresTableRow = ({ store }: StoresTableRowProps) => {
 
             <td>
                 <ViewBtn
-                    title="عرض" />
+                    title="عرض"
+                    onClick={() => navigate(`/stores/${store.id}`)} />
             </td>
         </tr>
     );

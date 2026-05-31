@@ -1,0 +1,76 @@
+.card {
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.listingInfo {
+  display: grid;
+  gap: 4px;
+}
+
+.title {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.category {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.PENDING {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.PUBLISHED {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.REJECTED {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.SOLDOUT {
+  background: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+}
+
+.detailItem {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+}

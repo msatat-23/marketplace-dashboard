@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import type { CategoryAttributesFilters } from "../types/category-attributes.types";
 
 type UseCategoryAttributesFiltersParams = {
@@ -13,13 +13,13 @@ export const useCategoryAttributesFilters = ({
     const [filters, setFilters] =
         useState<CategoryAttributesFilters>(initialFilters);
 
-    const updateSearch = useCallback((value: string) => {
+    const updateSearch = (value: string) => {
         setFilters((prev) => ({
             ...prev,
             search: value,
         }));
         setPage(1);
-    }, [setPage])
+    };
 
     const updateDataType = (value: CategoryAttributesFilters["dataType"]) => {
         setFilters((prev) => ({
@@ -37,7 +37,9 @@ export const useCategoryAttributesFilters = ({
         setPage(1);
     };
 
-    const updateIsRequired = (value: CategoryAttributesFilters["isRequired"]) => {
+    const updateIsRequired = (
+        value: CategoryAttributesFilters["isRequired"]
+    ) => {
         setFilters((prev) => ({
             ...prev,
             isRequired: value,
@@ -55,7 +57,9 @@ export const useCategoryAttributesFilters = ({
         setPage(1);
     };
 
-    const updateIsSortable = (value: CategoryAttributesFilters["isSortable"]) => {
+    const updateIsSortable = (
+        value: CategoryAttributesFilters["isSortable"]
+    ) => {
         setFilters((prev) => ({
             ...prev,
             isSortable: value,
@@ -63,7 +67,9 @@ export const useCategoryAttributesFilters = ({
         setPage(1);
     };
 
-    const updateShowInCard = (value: CategoryAttributesFilters["showInCard"]) => {
+    const updateShowInCard = (
+        value: CategoryAttributesFilters["showInCard"]
+    ) => {
         setFilters((prev) => ({
             ...prev,
             showInCard: value,
@@ -79,7 +85,9 @@ export const useCategoryAttributesFilters = ({
         setPage(1);
     };
 
-    const updateSortOrder = (value: CategoryAttributesFilters["sortOrder"]) => {
+    const updateSortOrder = (
+        value: CategoryAttributesFilters["sortOrder"]
+    ) => {
         setFilters((prev) => ({
             ...prev,
             sortOrder: value,
@@ -94,7 +102,6 @@ export const useCategoryAttributesFilters = ({
 
     return {
         filters,
-        setFilters,
         updateSearch,
         updateDataType,
         updateIsActive,

@@ -5,10 +5,6 @@ import type {
     CategoryAttributesFilters,
     CategoryAttributesSummary,
 } from "./category-attributes.types";
-import type {
-    CreateCategoryAttributePayload,
-    UpdateCategoryAttributePayload,
-} from "./category-attributes.form.types";
 
 export type GetCategoryAttributesListRequestParams = {
     categoryId: string;
@@ -36,24 +32,4 @@ export type GetCategoryAttributesSummaryApiResponse = {
         category: CategoryAttributesCategoryInfo;
         summary: CategoryAttributesSummary;
     };
-};
-
-export type CreateCategoryAttributeApiResponse = {
-    success: boolean;
-    message: string;
-    data: CategoryAttributeListItem;
-};
-
-export type UpdateCategoryAttributeApiResponse = {
-    success: boolean;
-    message: string;
-    data: CategoryAttributeListItem;
-};
-
-export type CreateCategoryAttributeRequestParams =
-    CreateCategoryAttributePayload;
-
-export type UpdateCategoryAttributeRequestParams = {
-    id: string;
-    payload: UpdateCategoryAttributePayload;
 };

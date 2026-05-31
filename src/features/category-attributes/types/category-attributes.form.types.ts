@@ -17,6 +17,8 @@ export type CategoryAttributeFormValues = {
     isActive: boolean;
 };
 
+export type CategoryAttributeFormProperties = keyof CategoryAttributeFormValues;
+
 export type CreateCategoryAttributePayload = {
     categoryId: string;
     name: string;

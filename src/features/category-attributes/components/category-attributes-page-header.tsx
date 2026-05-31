@@ -8,13 +8,17 @@ type CategoryAttributesPageHeaderProps = {
     onAddAttribute: () => void;
 };
 
-const CategoryAttributesPageHeader = ({
-    categoryName,
-    categoryIsActive,
-    totalAttributes,
-    onRefresh,
-    onAddAttribute,
-}: CategoryAttributesPageHeaderProps) => {
+const CategoryAttributesPageHeader = (
+    {
+        categoryName,
+        categoryIsActive,
+        totalAttributes,
+        onRefresh,
+        onAddAttribute,
+    }: CategoryAttributesPageHeaderProps) => {
+
+
+
     return (
         <section className={classes.header}>
             <div>

@@ -6,6 +6,8 @@
   background: var(--bg-input);
   color: var(--text-primary);
   font-size: 14px;
+  text-align: right;
+  direction: rtl;
 }
 
 .textarea {

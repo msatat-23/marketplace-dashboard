@@ -2,6 +2,8 @@ import classes from "./user-card.module.css";
 import type { UserListItem } from "../types/users.types";
 import { formatDate } from "../../../app/utils/formatDate";
 import ViewBtn from "../../../components/btns/viewBtn";
+import { useNavigate } from "react-router";
+
 
 
 type UserCardProps = {
@@ -15,9 +17,9 @@ type UserCardProps = {
 const UserCard = ({ user }: UserCardProps) => {
 
 
+    const navigate = useNavigate();
 
-
-
+    const userCity = user.city ? user.city.name : "--";
 
     return (
         <article className={classes.card}>
@@ -52,7 +54,7 @@ const UserCard = ({ user }: UserCardProps) => {
                 </p>
 
                 <p className={classes.detailItem}>
-                    المدينة: {user.city.name || "--"}
+                    المدينة: {userCity}
                 </p>
 
                 <p className={classes.detailItem}>
@@ -66,7 +68,8 @@ const UserCard = ({ user }: UserCardProps) => {
             </div>
 
             <ViewBtn
-                title="عرض المستخدم" />
+                title="عرض المستخدم"
+                onClick={() => navigate(`/users/${user.id}`)} />
 
         </article>
     );

@@ -1,0 +1,34 @@
+.wrapper {
+  width: 100%;
+}
+
+.image,
+.empty {
+  width: 100%;
+  min-height: 280px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 16px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .image,
+  .empty {
+    min-height: 200px;
+  }
+}

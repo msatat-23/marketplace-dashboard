@@ -15,6 +15,10 @@ import Categories from "../../pages/categories/categories";
 import Listings from "../../pages/listings/listings";
 import CategoryAttributes from "../../pages/category-attributes/category-attributes";
 import CategoryAttributeOptions from "../../pages/category-attribute-options/category-attribute-options";
+import UserDetails from "../../pages/user-details/user-details";
+import StoreDetails from "../../pages/store-details/store-details";
+import StoreApplicationDetails from "../../pages/store-application-details/store-application-details";
+import ListingDetails from "../../pages/listing-details/listing-details";
 
 
 export default function AppRoutes() {
@@ -32,12 +36,16 @@ export default function AppRoutes() {
                 <Route element={<MainLayout />}>
                     <Route path={ROUTES.HOME} element={<Home />} />
                     <Route path={ROUTES.USERS} element={<Users />} />
+                    <Route path={ROUTES.USER} element={<UserDetails />} />
                     <Route path={ROUTES.STOREAPPLICATIONS} element={<StoreApplications />} />
+                    <Route path={ROUTES.STOREAPPLICATIONDETAILS} element={<StoreApplicationDetails />} />
                     <Route path={ROUTES.STORES} element={<Stores />} />
+                    <Route path={ROUTES.STOREDETAILS} element={<StoreDetails />} />
                     <Route path={ROUTES.CATEGORIES} element={<Categories />} />
                     <Route path={ROUTES.CATEGORYATTRIBUTES} element={<CategoryAttributes />} />
                     <Route path={ROUTES.CATEGORYATTRIBUTEOPTIONS} element={<CategoryAttributeOptions />} />
                     <Route path={ROUTES.LISTINGS} element={<Listings />} />
+                    <Route path={ROUTES.LISTINGDETAILS} element={<ListingDetails />} />
                 </Route>
             </Route>
         </Routes>

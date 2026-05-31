@@ -13,6 +13,10 @@ const CategoryAttributesCard = ({
 }: CategoryAttributesCardProps) => {
     const navigate = useNavigate();
 
+    const isOptionType =
+        attribute.dataType === "SELECT" ||
+        attribute.dataType === "MULTI_SELECT";
+
     return (
         <article className={classes.card}>
             <div className={classes.top}>
@@ -85,12 +89,7 @@ const CategoryAttributesCard = ({
                 <button
                     type="button"
                     className={classes.primaryButton}
-                    disabled={
-                        !(
-                            attribute.dataType === "SELECT" ||
-                            attribute.dataType === "MULTI_SELECT"
-                        )
-                    }
+                    disabled={!isOptionType}
                     onClick={() =>
                         navigate(`/category-attributes/${attribute.id}/options`)
                     }

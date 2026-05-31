@@ -1,9 +1,7 @@
-import classes from "./listings.module.css";
+import ListingsPageView from "../../features/listings/components/listings-page-view";
+
 
 
 export default function Listings() {
-
-    return <div className={classes.listings}>
-
-    </div>
+    return <ListingsPageView />
 };

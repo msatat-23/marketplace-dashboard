@@ -1,13 +1,16 @@
-import classes from "./category-attributes-summary-cards.module.css";
+import SummaryCards from "../../../components/shared/summary-cards";
 import type { CategoryAttributesSummary } from "../types/category-attributes.types";
 
 type CategoryAttributesSummaryCardsProps = {
     summary: CategoryAttributesSummary;
 };
 
-const CategoryAttributesSummaryCards = ({
-    summary,
-}: CategoryAttributesSummaryCardsProps) => {
+const CategoryAttributesSummaryCards = (
+    {
+        summary,
+    }: CategoryAttributesSummaryCardsProps) => {
+
+
     const items = [
         {
             title: "إجمالي الخصائص",
@@ -27,16 +30,8 @@ const CategoryAttributesSummaryCards = ({
         },
     ];
 
-    return (
-        <section className={classes.grid}>
-            {items.map((item) => (
-                <article key={item.title} className={classes.card}>
-                    <p className={classes.cardTitle}>{item.title}</p>
-                    <h2 className={classes.cardValue}>{item.value}</h2>
-                </article>
-            ))}
-        </section>
-    );
+
+    return <SummaryCards items={items} />;
 };
 
 export default CategoryAttributesSummaryCards;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { PaginationMeta } from "../../../app/types/paginationTypes";
 import { handleBackendError } from "../../../app/utils/handleBackendError";
 import { initialFilters } from "../constants/stores-initial-filters";
@@ -55,7 +55,7 @@ export const useStoresPage = () => {
         return result.data;
     };
 
-    const fetchStores = async () => {
+    const fetchStores = useCallback(async () => {
         const result = await getStoresListRequest({
             page,
             limit: pagination.limit,
@@ -63,76 +63,59 @@ export const useStoresPage = () => {
         });
 
         return result.data;
-    };
+    }, [filters, page, pagination.limit]);
 
     useEffect(() => {
-        let isMounted = true;
 
         const runSummary = async () => {
             try {
-                if (isMounted) {
-                    setLoadingSummary(true);
-                }
+
+                setLoadingSummary(true);
 
                 const summaryResult = await fetchSummary();
 
-                if (isMounted) {
-                    setSummary(summaryResult);
-                }
-            } catch (err) {
-                const message = handleBackendError(err);
+                setSummary(summaryResult);
 
-                if (isMounted) {
-                    setError(message);
-                }
+            } catch (err) {
+
+                const message = handleBackendError(err);
+                setError(message);
+
             } finally {
-                if (isMounted) {
-                    setLoadingSummary(false);
-                }
+                setLoadingSummary(false);
             }
         };
 
-        void runSummary();
+        runSummary();
 
-        return () => {
-            isMounted = false;
-        };
     }, []);
 
     useEffect(() => {
-        let isMounted = true;
 
         const runStores = async () => {
             try {
-                if (isMounted) {
-                    setLoadingStores(true);
-                    setError(null);
-                }
+
+                setLoadingStores(true);
+                setError(null);
+
 
                 const storesResult = await fetchStores();
 
-                if (isMounted) {
-                    setStores(storesResult.items);
-                    setPagination(storesResult.pagination);
-                }
-            } catch (err) {
-                const message = handleBackendError(err);
+                setStores(storesResult.items);
+                setPagination(storesResult.pagination);
 
-                if (isMounted) {
-                    setError(message);
-                }
+            } catch (err) {
+
+                const message = handleBackendError(err);
+                setError(message);
+
             } finally {
-                if (isMounted) {
-                    setLoadingStores(false);
-                }
+                setLoadingStores(false);
             }
         };
 
-        void runStores();
+        runStores();
 
-        return () => {
-            isMounted = false;
-        };
     }, [
         page,
         filters.search,
@@ -141,10 +124,13 @@ export const useStoresPage = () => {
         filters.isVerified,
         filters.sortBy,
         filters.sortOrder,
+        fetchStores
     ]);
 
     const refetch = async () => {
+
         try {
+
             setLoadingSummary(true);
             setLoadingStores(true);
             setError(null);
@@ -157,18 +143,25 @@ export const useStoresPage = () => {
             setSummary(summaryResult);
             setStores(storesResult.items);
             setPagination(storesResult.pagination);
+
         } catch (err) {
+
             const message = handleBackendError(err);
             setError(message);
+
         } finally {
+
             setLoadingSummary(false);
             setLoadingStores(false);
+
         }
     };
 
     const clearFilters = () => {
+
         clearStoresFilters();
         setPage(1);
+
     };
 
     const data = useMemo(

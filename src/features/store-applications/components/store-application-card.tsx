@@ -2,6 +2,7 @@ import classes from "./store-application-card.module.css";
 import type { StoreApplicationListItem } from "../types/store-applications.types";
 import { formatDate } from "../../../app/utils/formatDate";
 import ViewBtn from "../../../components/btns/viewBtn";
+import { useNavigate } from "react-router";
 
 type StoreApplicationCardProps = {
     application: StoreApplicationListItem;
@@ -14,6 +15,7 @@ export default function StoreApplicationCard({
 }: StoreApplicationCardProps) {
 
 
+    const navigate = useNavigate();
 
 
     return (
@@ -69,7 +71,8 @@ export default function StoreApplicationCard({
             </div>
 
             <ViewBtn
-                title="عرض الطلب" />
+                title="عرض الطلب"
+                onClick={() => navigate(`/store-applications/${application.id}`)} />
 
         </article>
     );

@@ -13,14 +13,17 @@ const CategoryAttributesTableRow = ({
 }: CategoryAttributesTableRowProps) => {
     const navigate = useNavigate();
 
+    const isOptionType =
+        attribute.dataType === "SELECT" ||
+        attribute.dataType === "MULTI_SELECT";
+
     return (
         <tr>
             <td>
-                <div className={classes.attributeInfo}>
-                    <p className={classes.attributeName}>{attribute.name}</p>
-                    <span className={classes.attributeMeta}>
-                        #{attribute.id.slice(0, 8)}
-                    </span>
+                <div className={classes.attributeCell}>
+                    <div className={classes.attributeInfo}>
+                        <p className={classes.attributeName}>{attribute.name}</p>
+                    </div>
                 </div>
             </td>
 
@@ -31,7 +34,7 @@ const CategoryAttributesTableRow = ({
             </td>
 
             <td>
-                <div className={classes.flagList}>
+                <div className={classes.flags}>
                     {attribute.isRequired ? (
                         <span className={`${classes.badge} ${classes.requiredBadge}`}>
                             إجباري
@@ -93,12 +96,7 @@ const CategoryAttributesTableRow = ({
                     <button
                         type="button"
                         className={classes.primaryButton}
-                        disabled={
-                            !(
-                                attribute.dataType === "SELECT" ||
-                                attribute.dataType === "MULTI_SELECT"
-                            )
-                        }
+                        disabled={!isOptionType}
                         onClick={() =>
                             navigate(`/category-attributes/${attribute.id}/options`)
                         }

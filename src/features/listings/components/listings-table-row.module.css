@@ -1,0 +1,49 @@
+.listingCell {
+  display: grid;
+  gap: 4px;
+}
+
+.title {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.category {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.PENDING {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.PUBLISHED {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.REJECTED {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.SOLDOUT {
+  background: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+}

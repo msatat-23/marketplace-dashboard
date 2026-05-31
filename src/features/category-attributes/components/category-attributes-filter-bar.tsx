@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import classes from "./category-attributes-filter-bar.module.css";
-import type { CategoryAttributesFilters } from "../types/category-attributes.types";
 import FieldWrapper from "../../../components/shared/field-wrapper";
 import AppSelect from "../../../components/shared/app-select";
+import AppInput from "../../../components/shared/app-input";
+import FilterBarCard from "../../../components/shared/filter-bar-card";
 import { useDebounce } from "../../../app/hooks/useDebounce";
+import type { CategoryAttributesFilters } from "../types/category-attributes.types";
 import {
     categoryAttributeActiveOptions,
     categoryAttributeDataTypeOptions,
@@ -14,6 +15,7 @@ import {
     categoryAttributeSortByOptions,
     categoryAttributeSortOrderOptions,
 } from "../constants/category-attributes-select-options";
+
 
 type CategoryAttributesFilterBarProps = {
     filters: CategoryAttributesFilters;
@@ -31,119 +33,115 @@ type CategoryAttributesFilterBarProps = {
         value: CategoryAttributesFilters["showInCard"]
     ) => void;
     onSortByChange: (value: CategoryAttributesFilters["sortBy"]) => void;
-    onSortOrderChange: (value: CategoryAttributesFilters["sortOrder"]) => void;
+    onSortOrderChange: (
+        value: CategoryAttributesFilters["sortOrder"]
+    ) => void;
     onClearFilters: () => void;
 };
 
-const CategoryAttributesFilterBar = ({
-    filters,
-    onSearchChange,
-    onDataTypeChange,
-    onIsActiveChange,
-    onIsRequiredChange,
-    onIsFilterableChange,
-    onIsSortableChange,
-    onShowInCardChange,
-    onSortByChange,
-    onSortOrderChange,
-    onClearFilters,
-}: CategoryAttributesFilterBarProps) => {
+
+const CategoryAttributesFilterBar = (
+    {
+        filters,
+        onSearchChange,
+        onDataTypeChange,
+        onIsActiveChange,
+        onIsRequiredChange,
+        onIsFilterableChange,
+        onIsSortableChange,
+        onShowInCardChange,
+        onSortByChange,
+        onSortOrderChange,
+        onClearFilters,
+    }: CategoryAttributesFilterBarProps) => {
+
+
     const [searchValue, setSearchValue] = useState(filters.search);
 
     const debouncedValue = useDebounce(searchValue, 500);
 
     useEffect(() => {
+
         onSearchChange(debouncedValue);
+
     }, [debouncedValue, onSearchChange]);
 
     return (
-        <section className={classes.filterBar}>
-            <div className={classes.grid}>
-                <FieldWrapper label="البحث">
-                    <input
-                        type="text"
-                        className={classes.input}
-                        placeholder="ابحث باسم الخاصية"
-                        value={searchValue}
-                        onChange={(e) => setSearchValue(e.target.value)}
-                    />
-                </FieldWrapper>
+        <FilterBarCard onClearFilters={onClearFilters}>
 
-                <FieldWrapper label="نوع البيانات">
-                    <AppSelect<CategoryAttributesFilters["dataType"]>
-                        options={categoryAttributeDataTypeOptions}
-                        value={filters.dataType}
-                        onChange={onDataTypeChange}
-                    />
-                </FieldWrapper>
+            <FieldWrapper label="البحث">
+                <AppInput
+                    type="text"
+                    value={searchValue}
+                    placeholder="ابحث باسم الخاصية"
+                    onChange={setSearchValue} />
+            </FieldWrapper>
 
-                <FieldWrapper label="الحالة">
-                    <AppSelect<CategoryAttributesFilters["isActive"]>
-                        options={categoryAttributeActiveOptions}
-                        value={filters.isActive}
-                        onChange={onIsActiveChange}
-                    />
-                </FieldWrapper>
+            <FieldWrapper label="نوع البيانات">
+                <AppSelect<CategoryAttributesFilters["dataType"]>
+                    value={filters.dataType}
+                    options={categoryAttributeDataTypeOptions}
+                    onChange={onDataTypeChange}
+                    placeholder="نوع البيانات" />
+            </FieldWrapper>
 
-                <FieldWrapper label="الإلزامية">
-                    <AppSelect<CategoryAttributesFilters["isRequired"]>
-                        options={categoryAttributeRequiredOptions}
-                        value={filters.isRequired}
-                        onChange={onIsRequiredChange}
-                    />
-                </FieldWrapper>
+            <FieldWrapper label="الحالة">
+                <AppSelect<CategoryAttributesFilters["isActive"]>
+                    value={filters.isActive}
+                    options={categoryAttributeActiveOptions}
+                    onChange={onIsActiveChange}
+                    placeholder="الحالة" />
+            </FieldWrapper>
 
-                <FieldWrapper label="قابلية التصفية">
-                    <AppSelect<CategoryAttributesFilters["isFilterable"]>
-                        options={categoryAttributeFilterableOptions}
-                        value={filters.isFilterable}
-                        onChange={onIsFilterableChange}
-                    />
-                </FieldWrapper>
+            <FieldWrapper label="الإلزامية">
+                <AppSelect<CategoryAttributesFilters["isRequired"]>
+                    value={filters.isRequired}
+                    options={categoryAttributeRequiredOptions}
+                    onChange={onIsRequiredChange}
+                    placeholder="الإلزامية" />
+            </FieldWrapper>
 
-                <FieldWrapper label="قابلية الترتيب">
-                    <AppSelect<CategoryAttributesFilters["isSortable"]>
-                        options={categoryAttributeSortableOptions}
-                        value={filters.isSortable}
-                        onChange={onIsSortableChange}
-                    />
-                </FieldWrapper>
+            <FieldWrapper label="قابلية التصفية">
+                <AppSelect<CategoryAttributesFilters["isFilterable"]>
+                    value={filters.isFilterable}
+                    options={categoryAttributeFilterableOptions}
+                    onChange={onIsFilterableChange}
+                    placeholder="قابلية التصفية" />
+            </FieldWrapper>
 
-                <FieldWrapper label="الظهور في البطاقة">
-                    <AppSelect<CategoryAttributesFilters["showInCard"]>
-                        options={categoryAttributeShowInCardOptions}
-                        value={filters.showInCard}
-                        onChange={onShowInCardChange}
-                    />
-                </FieldWrapper>
+            <FieldWrapper label="قابلية الترتيب">
+                <AppSelect<CategoryAttributesFilters["isSortable"]>
+                    value={filters.isSortable}
+                    options={categoryAttributeSortableOptions}
+                    onChange={onIsSortableChange}
+                    placeholder="قابلية الترتيب" />
+            </FieldWrapper>
 
-                <FieldWrapper label="الترتيب حسب">
-                    <AppSelect<CategoryAttributesFilters["sortBy"]>
-                        options={categoryAttributeSortByOptions}
-                        value={filters.sortBy}
-                        onChange={onSortByChange}
-                    />
-                </FieldWrapper>
+            <FieldWrapper label="الظهور في البطاقة">
+                <AppSelect<CategoryAttributesFilters["showInCard"]>
+                    value={filters.showInCard}
+                    options={categoryAttributeShowInCardOptions}
+                    onChange={onShowInCardChange}
+                    placeholder="الظهور في البطاقة" />
+            </FieldWrapper>
 
-                <FieldWrapper label="اتجاه الترتيب">
-                    <AppSelect<CategoryAttributesFilters["sortOrder"]>
-                        options={categoryAttributeSortOrderOptions}
-                        value={filters.sortOrder}
-                        onChange={onSortOrderChange}
-                    />
-                </FieldWrapper>
-            </div>
+            <FieldWrapper label="الترتيب حسب">
+                <AppSelect<CategoryAttributesFilters["sortBy"]>
+                    value={filters.sortBy}
+                    options={categoryAttributeSortByOptions}
+                    onChange={onSortByChange}
+                    placeholder="الترتيب حسب" />
+            </FieldWrapper>
 
-            <div className={classes.actions}>
-                <button
-                    type="button"
-                    className={classes.clearButton}
-                    onClick={onClearFilters}
-                >
-                    مسح الفلاتر
-                </button>
-            </div>
-        </section>
+            <FieldWrapper label="اتجاه الترتيب">
+                <AppSelect<CategoryAttributesFilters["sortOrder"]>
+                    value={filters.sortOrder}
+                    options={categoryAttributeSortOrderOptions}
+                    onChange={onSortOrderChange}
+                    placeholder="اتجاه الترتيب" />
+            </FieldWrapper>
+
+        </FilterBarCard>
     );
 };
 

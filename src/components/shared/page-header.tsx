@@ -2,7 +2,7 @@ import classes from "./page-header.module.css";
 
 
 type PageType =
-    "users" | "store-applications" | "stores" | "categories";
+    "users" | "store-applications" | "stores" | "categories" | "listings";
 
 type PageContentType = {
     title: string;
@@ -31,6 +31,11 @@ const pageContent = {
         title: "إدارة التصنيفات",
         subtitle: "إدارة التصنيفات الرئيسية والفرعية وربطها بإعدادات الكتالوج",
         totalText: " إجمالي التصنيفات",
+    },
+    "listings": {
+        title: "إدارة الإعلانات",
+        subtitle: "عرض وإدارة الإعلانات داخل المنصة",
+        totalText: "إجمالي الإعلانات"
     }
 
 } satisfies Record<PageType, PageContentType>;

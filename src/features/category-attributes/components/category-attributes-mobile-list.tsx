@@ -1,6 +1,6 @@
-import classes from "./category-attributes-mobile-list.module.css";
 import type { CategoryAttributeListItem } from "../types/category-attributes.types";
 import CategoryAttributesCard from "./category-attributes-card";
+import MobileOnlyCard from "../../../components/shared/mobile-only-card";
 
 type CategoryAttributesMobileListProps = {
     attributes: CategoryAttributeListItem[];
@@ -12,7 +12,7 @@ const CategoryAttributesMobileList = ({
     onEditAttribute,
 }: CategoryAttributesMobileListProps) => {
     return (
-        <section className={classes.list}>
+        <MobileOnlyCard>
             {attributes.map((attribute) => (
                 <CategoryAttributesCard
                     key={attribute.id}
@@ -20,7 +20,7 @@ const CategoryAttributesMobileList = ({
                     onEditAttribute={onEditAttribute}
                 />
             ))}
-        </section>
+        </MobileOnlyCard>
     );
 };
 

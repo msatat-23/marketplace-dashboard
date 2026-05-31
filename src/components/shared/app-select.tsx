@@ -45,7 +45,8 @@ const AppSelect = <T extends string>(
             isDisabled={isDisabled}
             isClearable={isClearable}
             classNamePrefix="app-select"
-            styles={customStyles} />
+            styles={customStyles}
+            menuPlacement="auto" />
     );
 
 };

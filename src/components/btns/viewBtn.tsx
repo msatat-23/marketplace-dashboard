@@ -3,16 +3,21 @@ import classes from "./viewBtn.module.css";
 
 type ViewBtnProps = {
     title: string;
+    onClick?: () => void
 };
 
 const ViewBtn = (
     {
-        title
+        title,
+        onClick
     }: ViewBtnProps) => {
 
 
     return (
-        <button type="button" className={classes.viewButton}>
+        <button
+            type="button"
+            className={classes.viewButton}
+            onClick={onClick}>
             {title}
         </button>
     );

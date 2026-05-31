@@ -2,6 +2,7 @@ import classes from "./stores-card.module.css";
 import type { StoreListItem } from "../types/stores.types";
 import { formatDate } from "../../../app/utils/formatDate";
 import ViewBtn from "../../../components/btns/viewBtn";
+import { useNavigate } from "react-router";
 
 type StoresCardProps = {
     store: StoreListItem;
@@ -12,6 +13,7 @@ type StoresCardProps = {
 
 const StoresCard = ({ store }: StoresCardProps) => {
 
+    const navigate = useNavigate();
 
     return (
         <article className={classes.card}>
@@ -49,7 +51,8 @@ const StoresCard = ({ store }: StoresCardProps) => {
             </div>
 
             <ViewBtn
-                title="عرض المتجر" />
+                title="عرض المتجر"
+                onClick={() => navigate(`/stores/${store.id}`)} />
 
         </article>
     );

@@ -2,6 +2,7 @@ import classes from "./store-applications-table-row.module.css";
 import type { StoreApplicationListItem } from "../types/store-applications.types";
 import { formatDate } from "../../../app/utils/formatDate";
 import ViewBtn from "../../../components/btns/viewBtn";
+import { useNavigate } from "react-router";
 
 type StoreApplicationsTableRowProps = {
     application: StoreApplicationListItem;
@@ -13,7 +14,7 @@ export default function StoreApplicationsTableRow(
         application,
     }: StoreApplicationsTableRowProps) {
 
-
+    const navigate = useNavigate();
 
     return (
         <tr>
@@ -73,7 +74,8 @@ export default function StoreApplicationsTableRow(
 
             <td>
                 <ViewBtn
-                    title="عرض" />
+                    title="عرض"
+                    onClick={() => navigate(`/store-applications/${application.id}`)} />
             </td>
 
         </tr>

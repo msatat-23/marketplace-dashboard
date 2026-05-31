@@ -60,17 +60,6 @@ export default function DashboardNavbar({
 
             <div className={classes.leftSection}>
 
-                <div className={classes.searchWrapper}>
-                    <button
-                        type="button"
-                        className={classes.searchToggle}
-                        onClick={toggleSearch}
-                        aria-label="فتح البحث">
-                        <span className={classes.searchIcon}>⌕</span>
-                    </button>
-
-                </div>
-
                 <div className={classes.adminInfo}>
                     <div className={classes.avatar}>{avatarLetters}</div>
 

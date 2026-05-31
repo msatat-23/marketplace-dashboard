@@ -1,44 +1,47 @@
-import classes from "./category-attributes-table.module.css";
 import type { CategoryAttributeListItem } from "../types/category-attributes.types";
 import CategoryAttributesTableRow from "./category-attributes-table-row";
+import DesktopOnlyCard from "../../../components/shared/desktop-only-card";
+import AppTable from "../../../components/shared/table-card";
+
 
 type CategoryAttributesTableProps = {
     attributes: CategoryAttributeListItem[];
     onEditAttribute?: (attribute: CategoryAttributeListItem) => void;
 };
 
+
 const CategoryAttributesTable = ({
     attributes,
     onEditAttribute,
 }: CategoryAttributesTableProps) => {
-    return (
-        <div className={classes.tableWrapper}>
-            <table className={classes.table}>
-                <thead>
-                    <tr>
-                        <th>الخاصية</th>
-                        <th>نوع البيانات</th>
-                        <th>الإعدادات</th>
-                        <th>يعتمد على</th>
-                        <th>المرجع / الوحدة</th>
-                        <th>الخيارات</th>
-                        <th>الحالة</th>
-                        <th>الترتيب</th>
-                        <th>الإجراءات</th>
-                    </tr>
-                </thead>
 
-                <tbody>
-                    {attributes.map((attribute) => (
+
+    return (
+        <DesktopOnlyCard>
+            <AppTable
+                headers={[
+                    "الخاصية",
+                    "نوع البيانات",
+                    "الإعدادات",
+                    "يعتمد على",
+                    "المرجع / الوحدة",
+                    "الخيارات",
+                    "الحالة",
+                    "الترتيب",
+                    "الإجراءات",
+                ]}
+                isEmpty={attributes.length === 0}
+                emptyTitle="لا توجد نتائج"
+                emptyDescription="لم يتم العثور على خصائص مطابقة للفلاتر الحالية." >
+                {
+                    attributes.map((attribute) => (
                         <CategoryAttributesTableRow
                             key={attribute.id}
                             attribute={attribute}
-                            onEditAttribute={onEditAttribute}
-                        />
-                    ))}
-                </tbody>
-            </table>
-        </div>
+                            onEditAttribute={onEditAttribute} />))
+                }
+            </AppTable>
+        </DesktopOnlyCard>
     );
 };
 

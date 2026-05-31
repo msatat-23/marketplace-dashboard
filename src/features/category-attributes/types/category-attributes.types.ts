@@ -64,6 +64,16 @@ export type CategoryAttributesFilters = {
     sortOrder: SortOrder;
 };
 
+export type CategoryAttributeModalTypes = "create" | "edit";
+
+export type CategoryAttributeFormProperties =
+    | "name"
+    | "dataType"
+    | "referenceSource"
+    | "dependsOnAttrId"
+    | "unit"
+    | "sortOrder";
+
 export type CategoryAttributesPageData = {
     category: CategoryAttributesCategoryInfo | null;
     summary: CategoryAttributesSummary;
