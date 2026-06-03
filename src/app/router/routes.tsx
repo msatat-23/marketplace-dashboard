@@ -19,6 +19,7 @@ import UserDetails from "../../pages/user-details/user-details";
 import StoreDetails from "../../pages/store-details/store-details";
 import StoreApplicationDetails from "../../pages/store-application-details/store-application-details";
 import ListingDetails from "../../pages/listing-details/listing-details";
+import AddAdminPage from "../../pages/admins/add-admin";
 
 
 export default function AppRoutes() {
@@ -46,6 +47,7 @@ export default function AppRoutes() {
                     <Route path={ROUTES.CATEGORYATTRIBUTEOPTIONS} element={<CategoryAttributeOptions />} />
                     <Route path={ROUTES.LISTINGS} element={<Listings />} />
                     <Route path={ROUTES.LISTINGDETAILS} element={<ListingDetails />} />
+                    <Route path={ROUTES.ADDADMIN} element={<AddAdminPage />} />
                 </Route>
             </Route>
         </Routes>

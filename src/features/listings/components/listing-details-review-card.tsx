@@ -6,9 +6,12 @@ type ListingDetailsReviewCardProps = {
     listing: ListingDetails;
 };
 
-const ListingDetailsReviewCard = ({
-    listing,
-}: ListingDetailsReviewCardProps) => {
+const ListingDetailsReviewCard = (
+    {
+        listing,
+    }: ListingDetailsReviewCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="بيانات المراجعة"
@@ -35,8 +38,7 @@ const ListingDetailsReviewCard = ({
                     value: listing.adminNotes || "--",
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

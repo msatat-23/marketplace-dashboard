@@ -5,9 +5,13 @@ type ListingDetailsStoreCardProps = {
     listing: ListingDetails;
 };
 
-const ListingDetailsStoreCard = ({
-    listing,
-}: ListingDetailsStoreCardProps) => {
+const ListingDetailsStoreCard = (
+    {
+        listing,
+    }: ListingDetailsStoreCardProps) => {
+
+
+
     if (!listing.store) {
         return null;
     }
@@ -34,8 +38,7 @@ const ListingDetailsStoreCard = ({
                     value: <span dir="ltr">{listing.store.id}</span>,
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

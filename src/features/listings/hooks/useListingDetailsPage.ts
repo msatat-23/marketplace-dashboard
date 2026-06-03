@@ -5,6 +5,7 @@ import { getListingDetailsRequest } from "../api/listing-details.api";
 export const useListingDetailsPage = (id: string) => {
 
 
+
     const {
         data,
         isFetching,
@@ -20,9 +21,11 @@ export const useListingDetailsPage = (id: string) => {
     });
 
 
+
     const refetchListing = async () => {
         await refetch();
     };
+
 
     return {
         listing: data ?? null,

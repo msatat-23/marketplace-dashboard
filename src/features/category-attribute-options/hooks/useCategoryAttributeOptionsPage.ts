@@ -1,21 +1,20 @@
-import { useEffect, useMemo, useState } from "react";
-import type { PaginationMeta } from "../../../app/types/paginationTypes";
+// hooks/useCategoryAttributeOptionsPage.ts
+
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { handleBackendError } from "../../../app/utils/handleBackendError";
+import { useCategoryAttributeOptionsFilters } from "./useCategoryAttributeOptionsFilters";
 import { initialFilters } from "../constants/category-attribute-options-initial-filters";
 import {
     getCategoryAttributeOptionsListRequest,
     getCategoryAttributeOptionsSummaryRequest,
 } from "../api/category-attribute-options.api";
-import { useCategoryAttributeOptionsFilters } from "./useCategoryAttributeOptionsFilters";
-import type {
-    CategoryAttributeOptionListItem,
-    CategoryAttributeOptionsAttributeInfo,
-    CategoryAttributeOptionsSummary,
-} from "../types/category-attribute-options.types";
+import type { CategoryAttributeOptionsSummary } from "../types/category-attribute-options.types";
+import type { PaginationMeta } from "../../../app/types/paginationTypes";
 
 const DEFAULT_LIMIT = 10;
 
-const initialSummary: CategoryAttributeOptionsSummary = {
+const emptySummary: CategoryAttributeOptionsSummary = {
     totalOptions: 0,
     activeOptions: 0,
 };
@@ -37,133 +36,43 @@ export const useCategoryAttributeOptionsPage = (attributeId: string) => {
         updateSortBy,
         updateSortOrder,
         clearFilters: clearOptionFilters,
-    } = useCategoryAttributeOptionsFilters({
-        initialFilters,
-        setPage,
+    } = useCategoryAttributeOptionsFilters({ initialFilters, setPage });
+
+    const {
+        data: optionsData,
+        isFetching: loadingOptions,
+        error: optionsError,
+        refetch: refetchOptions,
+    } = useQuery({
+        queryKey: ["category-attribute-options", attributeId, page, filters],
+        queryFn: async () => {
+            const res = await getCategoryAttributeOptionsListRequest({
+                attributeId,
+                page,
+                limit: DEFAULT_LIMIT,
+                filters,
+            });
+            return res.data;
+        },
+        enabled: Boolean(attributeId),
     });
 
-    const [attribute, setAttribute] =
-        useState<CategoryAttributeOptionsAttributeInfo | null>(null);
-    const [options, setOptions] = useState<CategoryAttributeOptionListItem[]>([]);
-    const [summary, setSummary] =
-        useState<CategoryAttributeOptionsSummary>(initialSummary);
-    const [pagination, setPagination] =
-        useState<PaginationMeta>(initialPagination);
+    const {
+        data: summaryData,
+        isFetching: loadingSummary,
+        error: summaryError,
+        refetch: refetchSummary,
+    } = useQuery({
+        queryKey: ["category-attribute-options-summary", attributeId],
+        queryFn: async () => {
+            const res = await getCategoryAttributeOptionsSummaryRequest({ attributeId });
+            return res.data;
+        },
+        enabled: Boolean(attributeId),
+    });
 
-    const [loadingOptions, setLoadingOptions] = useState(true);
-    const [loadingSummary, setLoadingSummary] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    const fetchSummary = async () => {
-        const result = await getCategoryAttributeOptionsSummaryRequest({
-            attributeId,
-        });
-
-        return result.data;
-    };
-
-    const fetchOptions = async () => {
-        const result = await getCategoryAttributeOptionsListRequest({
-            attributeId,
-            page,
-            limit: pagination.limit,
-            filters,
-        });
-
-        return result.data;
-    };
-
-    useEffect(() => {
-        if (!attributeId) return;
-
-        let isMounted = true;
-
-        const runSummary = async () => {
-            try {
-                if (isMounted) setLoadingSummary(true);
-
-                const summaryResult = await fetchSummary();
-
-                if (isMounted) {
-                    setAttribute(summaryResult.attribute);
-                    setSummary(summaryResult.summary);
-                }
-            } catch (err) {
-                if (isMounted) {
-                    setError(handleBackendError(err));
-                }
-            } finally {
-                if (isMounted) setLoadingSummary(false);
-            }
-        };
-
-        void runSummary();
-
-        return () => {
-            isMounted = false;
-        };
-    }, [attributeId]);
-
-    useEffect(() => {
-        if (!attributeId) return;
-
-
-        const runOptions = async () => {
-            try {
-
-                setLoadingOptions(true);
-                setError(null);
-
-
-                const optionsResult = await fetchOptions();
-
-
-                setAttribute(optionsResult.attribute);
-                setOptions(optionsResult.items);
-                setPagination(optionsResult.pagination);
-
-            } catch (err) {
-
-                setError(handleBackendError(err));
-
-            } finally {
-                setLoadingOptions(false);
-            }
-        };
-
-        void runOptions();
-
-
-    }, [
-        attributeId,
-        page,
-        filters.search,
-        filters.isActive,
-        filters.sortBy,
-        filters.sortOrder,
-    ]);
-
-    const refetch = async () => {
-        try {
-            setLoadingSummary(true);
-            setLoadingOptions(true);
-            setError(null);
-
-            const [summaryResult, optionsResult] = await Promise.all([
-                fetchSummary(),
-                fetchOptions(),
-            ]);
-
-            setAttribute(summaryResult.attribute);
-            setSummary(summaryResult.summary);
-            setOptions(optionsResult.items);
-            setPagination(optionsResult.pagination);
-        } catch (err) {
-            setError(handleBackendError(err));
-        } finally {
-            setLoadingSummary(false);
-            setLoadingOptions(false);
-        }
+    const refetchPage = async () => {
+        await Promise.all([refetchOptions(), refetchSummary()]);
     };
 
     const clearFilters = () => {
@@ -171,28 +80,27 @@ export const useCategoryAttributeOptionsPage = (attributeId: string) => {
         setPage(1);
     };
 
-    const data = useMemo(
-        () => ({
-            attribute,
-            options,
-            summary,
-            pagination,
-        }),
-        [attribute, options, summary, pagination]
-    );
-
     return {
-        data,
+        data: {
+            attribute: optionsData?.attribute ?? summaryData?.attribute ?? null,
+            options: optionsData?.items ?? [],
+            pagination: optionsData?.pagination ?? initialPagination,
+            summary: summaryData?.summary ?? emptySummary,
+        },
         filters,
         loadingOptions,
         loadingSummary,
-        error,
+        error:
+            optionsError || summaryError
+                ? handleBackendError(optionsError || summaryError)
+                : null,
+        page,
         setPage,
         updateSearch,
         updateIsActive,
         updateSortBy,
         updateSortOrder,
         clearFilters,
-        refetch,
+        refetchPage,
     };
 };

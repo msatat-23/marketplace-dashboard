@@ -31,8 +31,7 @@ const CategoryAttributeOptionsCard = ({
             <button
                 type="button"
                 className={classes.editButton}
-                onClick={() => onEditOption?.(option)}
-            >
+                onClick={() => onEditOption?.(option)} >
                 تعديل
             </button>
         </article>

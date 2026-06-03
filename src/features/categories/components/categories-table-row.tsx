@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import classes from "./categories-table-row.module.css";
 import type { CategoryListItem } from "../types/categories.types";
+import TableActionBtn from "../../../components/btns/table-action-btn";
 
 
 
@@ -83,19 +84,14 @@ const CategoriesTableRow = (
 
                 <div className={classes.actions}>
 
-                    <button
-                        type="button"
-                        className={classes.secondaryButton}
-                        onClick={() => onEditCategory?.(category)} >
-                        تعديل
-                    </button>
+                    <TableActionBtn
+                        text="تعديل"
+                        variant="secondary"
+                        onClick={() => onEditCategory?.(category)} />
 
-                    <button
-                        type="button"
-                        className={classes.primaryButton}
-                        onClick={() => navigate(`/categories/${category.id}/attributes`)} >
-                        الخصائص
-                    </button>
+                    <TableActionBtn
+                        text="الخصائص"
+                        onClick={() => navigate(`/categories/${category.id}/attributes`)} />
 
                 </div>
 

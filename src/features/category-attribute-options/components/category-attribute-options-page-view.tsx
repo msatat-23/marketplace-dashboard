@@ -1,26 +1,20 @@
-import { useState } from "react";
 import { useParams } from "react-router";
-import classes from "./category-attribute-options-page-view.module.css";
 import Pagination from "../../../components/pagination/pagination";
-import { handleBackendError } from "../../../app/utils/handleBackendError";
-import {
-    createCategoryAttributeOptionRequest,
-    updateCategoryAttributeOptionRequest,
-} from "../api/category-attribute-options.api";
+import Error from "../../../components/error/error";
+import SkeletonPage from "../../../components/ui/skeletons/skeleton-page";
+import TableSkeleton from "../../../components/ui/skeletons/table-skeleton";
+import MobileListSkeleton from "../../../components/ui/skeletons/mobile-list-skeleton";
+import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skeleton";
+import PageViewCard from "../../../components/shared/page-view-card";
+import { useCategoryAttributeOptionsPage } from "../hooks/useCategoryAttributeOptionsPage";
+import { useCategoryAttributeOptionModal } from "../hooks/useCategoryAttributeOptionModal";
 import CategoryAttributeOptionsPageHeader from "./category-attribute-options-page-header";
 import CategoryAttributeOptionsSummaryCards from "./category-attribute-options-summary-cards";
 import CategoryAttributeOptionsFilterBar from "./category-attribute-options-filter-bar";
 import CategoryAttributeOptionsTable from "./category-attribute-options-table";
 import CategoryAttributeOptionsMobileList from "./category-attribute-options-mobile-list";
-import CategoryAttributeOptionsEmptyState from "./category-attribute-options-empty-state";
-import CategoryAttributeOptionFormModal from "./category-attribute-option-form-modal";
-import { useCategoryAttributeOptionsPage } from "../hooks/useCategoryAttributeOptionsPage";
-import type { CategoryAttributeOptionListItem } from "../types/category-attribute-options.types";
-import type { CategoryAttributeOptionFormValues } from "../types/category-attribute-options.form.types";
-import {
-    mapFormValuesToCreatePayload,
-    mapFormValuesToUpdatePayload,
-} from "../utils/category-attribute-options.form";
+import CategoryAttributeOptionModalPortal from "./category-attribute-option-modal-portal";
+import GetBackBtn from "../../../components/btns/get-back-btn";
 
 const CategoryAttributeOptionsPageView = () => {
     const { attributeId = "" } = useParams();
@@ -29,120 +23,56 @@ const CategoryAttributeOptionsPageView = () => {
         data,
         filters,
         loadingOptions,
+        loadingSummary,
         error,
-        setPage,
         updateSearch,
         updateIsActive,
         updateSortBy,
         updateSortOrder,
         clearFilters,
-        refetch,
+        refetchPage,
+        setPage,
     } = useCategoryAttributeOptionsPage(attributeId);
 
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [modalMode, setModalMode] = useState<"create" | "edit">("create");
-    const [selectedOption, setSelectedOption] =
-        useState<CategoryAttributeOptionListItem | null>(null);
-    const [submitLoading, setSubmitLoading] = useState(false);
-    const [submitError, setSubmitError] = useState<string | null>(null);
-
-    const openCreateModal = () => {
-        setModalMode("create");
-        setSelectedOption(null);
-        setSubmitError(null);
-        setIsModalOpen(true);
-    };
-
-    const openEditModal = (option: CategoryAttributeOptionListItem) => {
-        setModalMode("edit");
-        setSelectedOption(option);
-        setSubmitError(null);
-        setIsModalOpen(true);
-    };
-
-    const closeModal = () => {
-        if (submitLoading) return;
-        setIsModalOpen(false);
-        setSelectedOption(null);
-        setSubmitError(null);
-    };
-
-    const handleSubmit = async (values: CategoryAttributeOptionFormValues) => {
-        try {
-            setSubmitLoading(true);
-            setSubmitError(null);
-
-            if (modalMode === "create") {
-                await createCategoryAttributeOptionRequest(
-                    mapFormValuesToCreatePayload(attributeId, values)
-                );
-            } else if (selectedOption) {
-                await updateCategoryAttributeOptionRequest({
-                    id: selectedOption.id,
-                    payload: mapFormValuesToUpdatePayload(values),
-                });
-            }
-
-            closeModal();
-            await refetch();
-        } catch (err) {
-            setSubmitError(handleBackendError(err));
-        } finally {
-            setSubmitLoading(false);
-        }
-    };
+    const { modal, actions } =
+        useCategoryAttributeOptionModal(
+            attributeId,
+            refetchPage
+        );
 
     if (!attributeId) {
         return (
-            <section className={classes.stateWrapper}>
-                <div className={classes.stateCard}>
-                    <div className={classes.stateIcon}>!</div>
-                    <h2 className={classes.stateTitle}>لم يتم تحديد الخاصية</h2>
-                    <p className={classes.stateText}>
-                        لا يمكن عرض الخيارات بدون attributeId صالح في الرابط.
-                    </p>
-                </div>
-            </section>
+            <Error
+                errorMessage="لم يتم تحديد الخاصية الحالية."
+                refetch={refetchPage} />
         );
     }
 
-    if (loadingOptions) {
-        return <div>Loading...</div>;
+    if (loadingOptions && loadingSummary) {
+        return <SkeletonPage />;
     }
 
     if (error) {
-        return (
-            <section className={classes.stateWrapper}>
-                <div className={classes.stateCard}>
-                    <div className={classes.stateIcon}>!</div>
-                    <h2 className={classes.stateTitle}>تعذر تحميل الخيارات</h2>
-                    <p className={classes.stateText}>{error}</p>
-                    <button
-                        type="button"
-                        className={classes.retryButton}
-                        onClick={() => void refetch()}
-                    >
-                        إعادة المحاولة
-                    </button>
-                </div>
-            </section>
-        );
+        return <Error
+            errorMessage={error}
+            refetch={refetchPage} />;
     }
-
-    const hasNoData = data.options.length === 0;
 
     return (
         <>
-            <section className={classes.page}>
-                <CategoryAttributeOptionsPageHeader
-                    attributeName={data.attribute?.name || "--"}
-                    dataType={data.attribute?.dataType || "--"}
-                    totalOptions={data.summary.totalOptions}
-                    onRefresh={() => void refetch()}
-                    onAddOption={openCreateModal}
-                />
+            <PageViewCard>
 
-                <CategoryAttributeOptionsSummaryCards summary={data.summary} />
+                <GetBackBtn />
+
+                <CategoryAttributeOptionsPageHeader
+                    attributeName={data.attribute?.name ?? "--"}
+                    dataType={data.attribute?.dataType ?? "--"}
+                    totalOptions={data.summary.totalOptions}
+                    onRefresh={() => void refetchPage()}
+                    onAddOption={actions.openCreate} />
+
+                <CategoryAttributeOptionsSummaryCards
+                    summary={data.summary} />
 
                 <CategoryAttributeOptionsFilterBar
                     filters={filters}
@@ -150,47 +80,38 @@ const CategoryAttributeOptionsPageView = () => {
                     onIsActiveChange={updateIsActive}
                     onSortByChange={updateSortBy}
                     onSortOrderChange={updateSortOrder}
-                    onClearFilters={clearFilters}
-                />
+                    onClearFilters={clearFilters} />
 
-                {hasNoData ? (
-                    <CategoryAttributeOptionsEmptyState />
-                ) : (
-                    <>
-                        <div className={classes.desktopOnly}>
-                            <CategoryAttributeOptionsTable
-                                options={data.options}
-                                onEditOption={openEditModal}
-                            />
-                        </div>
+                {
+                    loadingOptions
+                        ? <TableSkeleton />
+                        : <CategoryAttributeOptionsTable
+                            options={data.options}
+                            onEditOption={actions.openEdit} />
+                }
 
-                        <div className={classes.mobileOnly}>
-                            <CategoryAttributeOptionsMobileList
-                                options={data.options}
-                                onEditOption={openEditModal}
-                            />
-                        </div>
+                {
+                    loadingOptions
+                        ? <MobileListSkeleton />
+                        : <CategoryAttributeOptionsMobileList
+                            options={data.options}
+                            onEditOption={actions.openEdit} />
+                }
 
-                        <Pagination
+                {
+                    loadingOptions
+                        ? <PaginationSkeleton />
+                        : <Pagination
                             pagination={data.pagination}
-                            onPageChange={setPage}
-                        />
-                    </>
-                )}
-            </section>
+                            onPageChange={setPage} />
+                }
 
-            <CategoryAttributeOptionFormModal
-                isOpen={isModalOpen}
-                mode={modalMode}
-                initialOption={selectedOption}
-                loading={submitLoading}
-                onClose={closeModal}
-                onSubmit={handleSubmit}
-            />
+            </PageViewCard>
 
-            {submitError ? (
-                <div className={classes.submitErrorBox}>{submitError}</div>
-            ) : null}
+            <CategoryAttributeOptionModalPortal
+                modal={modal}
+                actions={actions} />
+
         </>
     );
 };

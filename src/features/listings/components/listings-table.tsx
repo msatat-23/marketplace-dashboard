@@ -8,18 +8,23 @@ type ListingsTableProps = {
     listings: ListingListItem[];
 };
 
-const ListingsTable = ({ listings }: ListingsTableProps) => {
+const ListingsTable = (
+    {
+        listings
+    }: ListingsTableProps) => {
+
+
     if (listings.length === 0) {
         return (
             <EmptyState
                 title="لاتوجد نتائج"
-                description="لم يتم العثور على إعلانات مطابقة للفلاتر الحالية."
-            />
+                description="لم يتم العثور على إعلانات مطابقة للفلاتر الحالية." />
         );
     }
 
     return (
         <DesktopOnlyCard>
+
             <AppTable
                 headers={[
                     "الإعلان",
@@ -33,15 +38,16 @@ const ListingsTable = ({ listings }: ListingsTableProps) => {
                 ]}
                 isEmpty={listings.length === 0}
                 emptyTitle="لاتوجد نتائج"
-                emptyDescription="لم يتم العثور على إعلانات مطابقة للفلاتر الحالية."
-            >
-                {listings.map((listing) => (
-                    <ListingsTableRow
-                        key={listing.id}
-                        listing={listing}
-                    />
-                ))}
+                emptyDescription="لم يتم العثور على إعلانات مطابقة للفلاتر الحالية.">
+                {
+                    listings.map((listing) => (
+                        <ListingsTableRow
+                            key={listing.id}
+                            listing={listing}
+                        />))
+                }
             </AppTable>
+
         </DesktopOnlyCard>
     );
 };

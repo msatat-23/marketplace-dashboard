@@ -6,14 +6,13 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  position: sticky;
+  position: absolute;
   top: 0;
   z-index: var(--z-navbar);
   background: var(--bg-navbar);
   border-bottom: 1px solid var(--border-soft);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  
 }
 
 .rightSection {

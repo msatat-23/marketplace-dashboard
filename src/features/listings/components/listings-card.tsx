@@ -1,4 +1,3 @@
-
 import classes from "./listings-card.module.css";
 import type { ListingListItem } from "../types/listings.types";
 import { formatDate } from "../../../app/utils/formatDate";
@@ -13,14 +12,21 @@ type ListingsCardProps = {
     listing: ListingListItem;
 };
 
-const ListingsCard = ({ listing }: ListingsCardProps) => {
+const ListingsCard = (
+    {
+        listing
+    }: ListingsCardProps) => {
+
+
     const navigate = useNavigate();
 
     const storeName = listing.store ? listing.store.name : "--";
 
     return (
         <article className={classes.card}>
+
             <div className={classes.top}>
+
                 <div className={classes.listingInfo}>
                     <h3 className={classes.title}>
                         {listing.title}
@@ -34,9 +40,11 @@ const ListingsCard = ({ listing }: ListingsCardProps) => {
                 <span className={`${classes.badge} ${classes[listing.status]}`}>
                     {getListingStatusLabel(listing.status)}
                 </span>
+
             </div>
 
             <div className={classes.details}>
+
                 <p className={classes.detailItem}>
                     المعلن: {listing.user.fullName}
                 </p>
@@ -56,12 +64,12 @@ const ListingsCard = ({ listing }: ListingsCardProps) => {
                 <p className={classes.detailItem}>
                     تاريخ الإنشاء: {formatDate(listing.createdAt)}
                 </p>
+
             </div>
 
             <ViewBtn
                 title="عرض الإعلان"
-                onClick={() => navigate(`/listings/${listing.id}`)}
-            />
+                onClick={() => navigate(`/listings/${listing.id}`)} />
         </article>
     );
 };

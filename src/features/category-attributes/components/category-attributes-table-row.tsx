@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import classes from "./category-attributes-table-row.module.css";
 import type { CategoryAttributeListItem } from "../types/category-attributes.types";
+import TableActionBtn from "../../../components/btns/table-action-btn";
 
 type CategoryAttributesTableRowProps = {
     attribute: CategoryAttributeListItem;
@@ -85,24 +86,17 @@ const CategoryAttributesTableRow = ({
 
             <td>
                 <div className={classes.actions}>
-                    <button
-                        type="button"
-                        className={classes.secondaryButton}
-                        onClick={() => onEditAttribute?.(attribute)}
-                    >
-                        تعديل
-                    </button>
 
-                    <button
-                        type="button"
-                        className={classes.primaryButton}
+                    <TableActionBtn
+                        text="تعديل"
+                        variant="secondary"
+                        onClick={() => onEditAttribute?.(attribute)} />
+
+                    <TableActionBtn
+                        text="الخيارات"
                         disabled={!isOptionType}
-                        onClick={() =>
-                            navigate(`/category-attributes/${attribute.id}/options`)
-                        }
-                    >
-                        الخيارات
-                    </button>
+                        onClick={() => navigate(`/category-attributes/${attribute.id}/options`)} />
+
                 </div>
             </td>
         </tr>

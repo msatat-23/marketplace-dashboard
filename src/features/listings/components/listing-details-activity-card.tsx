@@ -6,9 +6,12 @@ type ListingDetailsActivityCardProps = {
     listing: ListingDetails;
 };
 
-const ListingDetailsActivityCard = ({
-    listing,
-}: ListingDetailsActivityCardProps) => {
+const ListingDetailsActivityCard = (
+    {
+        listing,
+    }: ListingDetailsActivityCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="النشاط"
@@ -30,8 +33,7 @@ const ListingDetailsActivityCard = ({
                     label: "تاريخ الموافقة",
                     value: formatDate(listing.approvedAt),
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { CategoryAttributesFilters } from "../types/category-attributes.types";
 
 type UseCategoryAttributesFiltersParams = {
@@ -13,13 +13,13 @@ export const useCategoryAttributesFilters = ({
     const [filters, setFilters] =
         useState<CategoryAttributesFilters>(initialFilters);
 
-    const updateSearch = (value: string) => {
+    const updateSearch = useCallback((value: string) => {
         setFilters((prev) => ({
             ...prev,
             search: value,
         }));
         setPage(1);
-    };
+    }, [setPage]);
 
     const updateDataType = (value: CategoryAttributesFilters["dataType"]) => {
         setFilters((prev) => ({

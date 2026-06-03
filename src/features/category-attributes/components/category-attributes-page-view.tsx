@@ -14,6 +14,7 @@ import CategoryAttributesFilterBar from "./category-attributes-filter-bar";
 import CategoryAttributesTable from "./category-attributes-table";
 import CategoryAttributesMobileList from "./category-attributes-mobile-list";
 import CategoryAttributeModalPortal from "./category-attribute-modal.portal";
+import GetBackBtn from "../../../components/btns/get-back-btn";
 
 const CategoryAttributesPageView = () => {
     const { categoryId = "" } = useParams();
@@ -66,6 +67,8 @@ const CategoryAttributesPageView = () => {
         <>
 
             <PageViewCard>
+
+                <GetBackBtn />
 
                 <CategoryAttributesPageHeader
                     categoryName={data.category?.name ?? "--"}

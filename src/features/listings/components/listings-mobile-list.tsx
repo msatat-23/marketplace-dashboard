@@ -8,26 +8,30 @@ type ListingsMobileListProps = {
     listings: ListingListItem[];
 };
 
-const ListingsMobileList = ({ listings }: ListingsMobileListProps) => {
+const ListingsMobileList = (
+    {
+        listings
+    }: ListingsMobileListProps) => {
     if (listings.length === 0) {
         return (
             <EmptyState
                 title="لاتوجد نتائج"
-                description="لم يتم العثور على إعلانات مطابقة للفلاتر الحالية."
-            />
+                description="لم يتم العثور على إعلانات مطابقة للفلاتر الحالية." />
         );
     }
 
     return (
         <MobileOnlyCard>
+
             <MobileList>
-                {listings.map((listing) => (
-                    <ListingsCard
-                        key={listing.id}
-                        listing={listing}
-                    />
-                ))}
+                {
+                    listings.map((listing) => (
+                        <ListingsCard
+                            key={listing.id}
+                            listing={listing} />))
+                }
             </MobileList>
+
         </MobileOnlyCard>
     );
 };

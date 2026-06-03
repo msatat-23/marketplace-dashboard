@@ -12,6 +12,9 @@ const ListingsSummaryCards = (
     {
         summary,
     }: ListingsSummaryCardsProps) => {
+
+
+
     const items = [
         {
             title: "إجمالي الإعلانات",
@@ -38,6 +41,7 @@ const ListingsSummaryCards = (
             value: summary.storeListings,
         },
     ];
+
 
     return <SummaryCards items={items} />;
 };

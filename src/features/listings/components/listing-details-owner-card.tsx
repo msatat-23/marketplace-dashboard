@@ -5,9 +5,12 @@ type ListingDetailsOwnerCardProps = {
     listing: ListingDetails;
 };
 
-const ListingDetailsOwnerCard = ({
-    listing,
-}: ListingDetailsOwnerCardProps) => {
+const ListingDetailsOwnerCard = (
+    {
+        listing,
+    }: ListingDetailsOwnerCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="بيانات المعلن"
@@ -30,8 +33,7 @@ const ListingDetailsOwnerCard = ({
                     value: <span dir="ltr">{listing.user.id}</span>,
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

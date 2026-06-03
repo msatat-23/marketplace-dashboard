@@ -6,6 +6,7 @@ import {
     getSellerTypeLabel,
 } from "../utils/listings.utils";
 
+
 type ListingDetailsHeaderProps = {
     title: string;
     sellerType: SellerType;
@@ -15,14 +16,18 @@ type ListingDetailsHeaderProps = {
     onRefresh: () => void;
 };
 
-const ListingDetailsHeader = ({
-    title,
-    sellerType,
-    status,
-    categoryName,
-    onBack,
-    onRefresh,
-}: ListingDetailsHeaderProps) => {
+
+const ListingDetailsHeader = (
+    {
+        title,
+        sellerType,
+        status,
+        categoryName,
+        onBack,
+        onRefresh,
+    }: ListingDetailsHeaderProps) => {
+
+
     return (
         <DetailsPageHeader
             title={title}
@@ -33,8 +38,7 @@ const ListingDetailsHeader = ({
                 { label: "التصنيف", value: categoryName },
             ]}
             onBack={onBack}
-            onRefresh={onRefresh}
-        />
+            onRefresh={onRefresh} />
     );
 };
 

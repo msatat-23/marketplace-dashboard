@@ -16,8 +16,11 @@ import { useListingDetailsPage } from "../hooks/useListingDetailsPage";
 import { useListingManagement } from "../hooks/useListingManagement";
 
 const ListingDetailsPageView = () => {
+
+
     const { id = "" } = useParams();
     const backNavigation = useBackNavigation();
+
 
     const {
         listing,
@@ -25,6 +28,7 @@ const ListingDetailsPageView = () => {
         error,
         refetchListing,
     } = useListingDetailsPage(id);
+
 
     const {
         loadingApprove,
@@ -37,12 +41,13 @@ const ListingDetailsPageView = () => {
         onSuccess: refetchListing,
     });
 
+
+
     if (!id) {
         return (
             <Error
                 errorMessage="لم يتم تحديد الإعلان المطلوب."
-                refetch={refetchListing}
-            />
+                refetch={refetchListing} />
         );
     }
 
@@ -54,21 +59,20 @@ const ListingDetailsPageView = () => {
         return (
             <Error
                 errorMessage={error || "تعذر تحميل بيانات الإعلان."}
-                refetch={refetchListing}
-            />
+                refetch={refetchListing} />
         );
     }
 
     return (
         <PageViewCard>
+
             <ListingDetailsHeader
                 title={listing.title}
                 sellerType={listing.sellerType}
                 status={listing.status}
                 categoryName={listing.category.name}
                 onRefresh={() => void refetchListing()}
-                onBack={() => backNavigation("/listings")}
-            />
+                onBack={() => backNavigation("/listings")} />
 
             <ListingDetailsOverviewCard listing={listing} />
 
@@ -90,8 +94,8 @@ const ListingDetailsPageView = () => {
                 loadingReject={loadingReject}
                 error={managementError}
                 onApprove={approveListing}
-                onReject={rejectListing}
-            />
+                onReject={rejectListing} />
+
         </PageViewCard>
     );
 };

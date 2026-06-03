@@ -5,9 +5,12 @@ type ListingDetailsOverviewCardProps = {
     listing: ListingDetails;
 };
 
-const ListingDetailsOverviewCard = ({
-    listing,
-}: ListingDetailsOverviewCardProps) => {
+const ListingDetailsOverviewCard = (
+    {
+        listing,
+    }: ListingDetailsOverviewCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="البيانات الأساسية"
@@ -55,8 +58,7 @@ const ListingDetailsOverviewCard = ({
                     value: listing.description,
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

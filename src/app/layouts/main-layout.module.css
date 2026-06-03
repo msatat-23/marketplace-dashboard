@@ -4,7 +4,6 @@
   background: var(--bg-main-color);
   display: flex;
   position: relative;
-  /* overflow: hidden; */
 }
 
 .mainContent {
@@ -24,6 +23,7 @@
   padding: 16px;
   position: relative;
   z-index: 2;
+  margin-top: 78px;
 }
 
 .backdrop {

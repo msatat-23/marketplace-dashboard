@@ -1,3 +1,4 @@
+import classes from "./listings-table-row.module.css";
 import { useNavigate } from "react-router";
 import { formatDate } from "../../../app/utils/formatDate";
 import ViewBtn from "../../../components/btns/viewBtn";
@@ -6,17 +7,23 @@ import {
     getListingStatusLabel,
     getSellerTypeLabel,
 } from "../utils/listings.utils";
-import classes from "./listings-table-row.module.css";
+
 
 type ListingsTableRowProps = {
     listing: ListingListItem;
 };
 
-const ListingsTableRow = ({ listing }: ListingsTableRowProps) => {
+const ListingsTableRow = (
+    {
+        listing
+    }: ListingsTableRowProps) => {
+
     const navigate = useNavigate();
+
 
     return (
         <tr>
+
             <td>
                 <div className={classes.listingCell}>
                     <strong className={classes.title}>{listing.title}</strong>
@@ -45,9 +52,9 @@ const ListingsTableRow = ({ listing }: ListingsTableRowProps) => {
             <td>
                 <ViewBtn
                     title="عرض الإعلان"
-                    onClick={() => navigate(`/listings/${listing.id}`)}
-                />
+                    onClick={() => navigate(`/listings/${listing.id}`)} />
             </td>
+
         </tr>
     );
 };

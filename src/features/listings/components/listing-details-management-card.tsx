@@ -26,26 +26,32 @@ type ListingDetailsManagementCardProps = {
     onReject: (payload: RejectPayload) => Promise<void>;
 };
 
-const ListingDetailsManagementCard = ({
-    listing,
-    loadingApprove,
-    loadingReject,
-    error,
-    onApprove,
-    onReject,
-}: ListingDetailsManagementCardProps) => {
+const ListingDetailsManagementCard = (
+    {
+        listing,
+        loadingApprove,
+        loadingReject,
+        error,
+        onApprove,
+        onReject,
+    }: ListingDetailsManagementCardProps) => {
+
+
     const [approveAdminNotes, setApproveAdminNotes] = useState("");
     const [rejectionReason, setRejectionReason] = useState("");
     const [rejectAdminNotes, setRejectAdminNotes] = useState("");
+
 
     const canManage =
         listing.sellerType === "USER" &&
         listing.status === "PENDING";
 
+
     const disableAllActions = useMemo(
         () => !canManage || loadingApprove || loadingReject,
         [canManage, loadingApprove, loadingReject]
     );
+
 
     const managementMessage = useMemo(() => {
         if (listing.sellerType !== "USER") {
@@ -59,19 +65,24 @@ const ListingDetailsManagementCard = ({
         return null;
     }, [listing.sellerType, listing.status]);
 
+
     const handleApprove = async () => {
         if (!canManage) {
             return;
         }
 
+
         const trimmedNotes = approveAdminNotes.trim();
+
 
         await onApprove({
             adminNotes: trimmedNotes || undefined,
         });
 
+
         setApproveAdminNotes("");
     };
+
 
     const handleReject = async () => {
         if (!canManage) {
@@ -85,10 +96,12 @@ const ListingDetailsManagementCard = ({
             return;
         }
 
+
         await onReject({
             rejectionReason: trimmedReason,
             adminNotes: trimmedNotes || undefined,
         });
+
 
         setRejectionReason("");
         setRejectAdminNotes("");
@@ -96,77 +109,94 @@ const ListingDetailsManagementCard = ({
 
     return (
         <DetailsSectionCard title="إجراءات الإدارة">
-            {managementMessage ? (
-                <AppInputError error={managementMessage} />
-            ) : null}
 
-            {error ? <AppInputError error={error} /> : null}
+            {
+                managementMessage
+                    ? <AppInputError error={managementMessage} />
+                    : null
+            }
+
+            {
+                error
+                    ? <AppInputError error={error} />
+                    : null
+            }
 
             <div className={classes.sections}>
+
                 <section className={classes.actionCard}>
+
                     <div className={classes.actionHeader}>
-                        <h3 className={classes.actionTitle}>الموافقة على الإعلان</h3>
+
+                        <h3 className={classes.actionTitle}>
+                            الموافقة على الإعلان
+                        </h3>
                         <p className={classes.actionDescription}>
                             ستؤدي الموافقة إلى نشر الإعلان واعتماده رسميًا داخل المنصة.
                         </p>
+
                     </div>
 
                     <FieldWrapper label="ملاحظات الإدارة">
                         <AppTextArea
                             value={approveAdminNotes}
                             onChange={setApproveAdminNotes}
-                            placeholder="أضف ملاحظة داخلية عند الموافقة (اختياري)..."
-                        />
+                            placeholder="أضف ملاحظة داخلية عند الموافقة (اختياري)..." />
                     </FieldWrapper>
 
                     <div className={classes.actionsRow}>
                         <ApproveBtn
-                            onClick={() => void handleApprove()}
+                            onClick={() => handleApprove()}
                             loading={loadingApprove}
                             disabled={disableAllActions}
-                            text="موافقة على الإعلان"
-                        />
+                            text="موافقة على الإعلان" />
                     </div>
+
                 </section>
 
                 <section className={classes.actionCard}>
+
                     <div className={classes.actionHeader}>
+
                         <h3 className={classes.actionTitle}>رفض الإعلان</h3>
                         <p className={classes.actionDescription}>
                             يجب كتابة سبب واضح للرفض، ويمكن إضافة ملاحظات إدارية إضافية.
                         </p>
+
                     </div>
 
                     <div className={classes.fields}>
+
                         <FieldWrapper label="سبب الرفض">
                             <AppTextArea
                                 value={rejectionReason}
                                 onChange={setRejectionReason}
-                                placeholder="اكتب سبب الرفض..."
-                            />
+                                placeholder="اكتب سبب الرفض..." />
                         </FieldWrapper>
 
                         <FieldWrapper label="ملاحظات الإدارة">
                             <AppTextArea
                                 value={rejectAdminNotes}
                                 onChange={setRejectAdminNotes}
-                                placeholder="ملاحظات إضافية للإدارة (اختياري)..."
-                            />
+                                placeholder="ملاحظات إضافية للإدارة (اختياري)..." />
                         </FieldWrapper>
+
                     </div>
 
                     <div className={classes.actionsRow}>
+
                         <RejectBtn
-                            onClick={() => void handleReject()}
+                            onClick={() => handleReject()}
                             loading={loadingReject}
-                            disabled={
-                                disableAllActions || rejectionReason.trim().length < 3
-                            }
-                            text="رفض الإعلان"
-                        />
+                            disabled={disableAllActions || rejectionReason.trim().length < 3}
+                            text="رفض الإعلان" />
+
                     </div>
+
                 </section>
+
             </div>
+
         </DetailsSectionCard>
     );
 };

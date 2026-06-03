@@ -16,6 +16,7 @@ export const ROUTES = {
     CATEGORYATTRIBUTES: "/categories/:categoryId/attributes",
     CATEGORYATTRIBUTEOPTIONS: "/category-attributes/:attributeId/options",
     LISTINGS: "/listings",
-    LISTINGDETAILS: "listings/:id"
+    LISTINGDETAILS: "listings/:id",
+    ADDADMIN: "/add-admin"
 };
 

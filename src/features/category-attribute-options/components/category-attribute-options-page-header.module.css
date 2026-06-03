@@ -73,6 +73,9 @@
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
 }
 
 .primaryButton {
@@ -80,10 +83,20 @@
   color: var(--text-inverse);
 }
 
+.primaryButton:hover {
+  background: var(--main-color-hover);
+  transform: translateY(-1px);
+}
+
 .secondaryButton {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
+}
+
+.secondaryButton:hover {
+  background: var(--bg-surface-secondary);
+  transform: translateY(-1px);
 }
 
 @media (min-width: 768px) {

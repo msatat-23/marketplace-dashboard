@@ -1,5 +1,6 @@
 import classes from "./category-attribute-options-table-row.module.css";
 import type { CategoryAttributeOptionListItem } from "../types/category-attribute-options.types";
+import TableActionBtn from "../../../components/btns/table-action-btn";
 
 type CategoryAttributeOptionsTableRowProps = {
     option: CategoryAttributeOptionListItem;
@@ -31,13 +32,11 @@ const CategoryAttributeOptionsTableRow = ({
             <td>{option.sortOrder}</td>
 
             <td>
-                <button
-                    type="button"
-                    className={classes.editButton}
+                <TableActionBtn
+                    text="تعديل"
+                    variant="secondary"
                     onClick={() => onEditOption?.(option)}
-                >
-                    تعديل
-                </button>
+                />
             </td>
         </tr>
     );

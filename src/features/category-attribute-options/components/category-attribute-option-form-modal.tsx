@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react";
 import classes from "./category-attribute-option-form-modal.module.css";
 import FieldWrapper from "../../../components/shared/field-wrapper";
+import Backdrop from "../../../components/ui/backdrop";
+import Modal from "../../../components/shared/modal";
+import ModalHeader from "../../../components/shared/modal-header";
+import ModalBody from "../../../components/shared/modal-body";
+import ModalGrid from "../../../components/shared/modal-grid";
+import ModalSection from "../../../components/shared/modal-section";
+import ModalFooter from "../../../components/shared/modal-footer";
+import AppInput from "../../../components/shared/app-input";
+import AppInputError from "../../../components/shared/app-input-error";
+import AppCheckbox from "../../../components/shared/app-checkbox";
+import CancelBtn from "../../../components/btns/cancelBtn";
+import SubmitBtn from "../../../components/btns/submit-btn";
 import type { CategoryAttributeOptionListItem } from "../types/category-attribute-options.types";
 import type { CategoryAttributeOptionFormValues } from "../types/category-attribute-options.form.types";
 import {
@@ -8,11 +20,25 @@ import {
     mapCategoryAttributeOptionToFormValues,
 } from "../utils/category-attribute-options.form";
 
+const modalContent = {
+    create: {
+        title: "إضافة خيار",
+        instructions: "أدخل قيمة الخيار الجديد لهذه الخاصية.",
+        submitBtn: "إضافة الخيار",
+    },
+    edit: {
+        title: "تعديل الخيار",
+        instructions: "حدّث قيمة الخيار الحالية واحفظ التعديلات.",
+        submitBtn: "حفظ التعديلات",
+    },
+};
+
 type CategoryAttributeOptionFormModalProps = {
     isOpen: boolean;
     mode: "create" | "edit";
     initialOption?: CategoryAttributeOptionListItem | null;
     loading?: boolean;
+    error: string | null;
     onClose: () => void;
     onSubmit: (values: CategoryAttributeOptionFormValues) => void;
 };
@@ -22,6 +48,7 @@ const CategoryAttributeOptionFormModal = ({
     mode,
     initialOption,
     loading = false,
+    error,
     onClose,
     onSubmit,
 }: CategoryAttributeOptionFormModalProps) => {
@@ -36,7 +63,7 @@ const CategoryAttributeOptionFormModal = ({
     useEffect(() => {
         if (!isOpen) return;
 
-        const updateValues = () => {
+        const initiatValuesAndErrors = () => {
             setValues(
                 initialOption
                     ? mapCategoryAttributeOptionToFormValues(initialOption)
@@ -45,7 +72,7 @@ const CategoryAttributeOptionFormModal = ({
             setErrors({});
         };
 
-        updateValues();
+        initiatValuesAndErrors();
 
     }, [isOpen, initialOption]);
 
@@ -66,108 +93,80 @@ const CategoryAttributeOptionFormModal = ({
         return Object.keys(nextErrors).length === 0;
     };
 
+    const handleChange = <K extends keyof CategoryAttributeOptionFormValues>(
+        key: K,
+        value: CategoryAttributeOptionFormValues[K]
+    ) => {
+        setValues((prev) => ({ ...prev, [key]: value }));
+    };
+
     const handleSubmit = () => {
         if (!validate()) return;
         onSubmit(values);
     };
 
+    const submitText = loading ? "جاري الحفظ..." : modalContent[mode].submitBtn;
+
     return (
-        <div className={classes.overlay}>
-            <div className={classes.modal}>
-                <div className={classes.header}>
-                    <div>
-                        <h2 className={classes.title}>
-                            {mode === "create" ? "إضافة خيار" : "تعديل الخيار"}
-                        </h2>
-                        <p className={classes.subtitle}>
-                            {mode === "create"
-                                ? "أدخل قيمة الخيار الجديد"
-                                : "حدّث قيمة الخيار الحالية"}
-                        </p>
-                    </div>
+        <Backdrop zindexClass="overlay" onClick={onClose}>
+            <Modal>
+                <ModalHeader
+                    title={modalContent[mode].title}
+                    instructions={modalContent[mode].instructions}
+                    onClose={onClose}
+                />
 
-                    <button
-                        type="button"
-                        className={classes.closeButton}
-                        onClick={onClose}
-                    >
-                        ×
-                    </button>
-                </div>
+                <ModalBody>
+                    <ModalGrid>
+                        <FieldWrapper label="قيمة الخيار">
+                            <AppInput
+                                type="text"
+                                value={values.value}
+                                placeholder="مثال: أحمر"
+                                onChange={(value) => handleChange("value", value)}
+                            />
+                            <AppInputError error={errors.value} />
+                        </FieldWrapper>
 
-                <div className={classes.body}>
-                    <FieldWrapper label="قيمة الخيار">
-                        <input
-                            type="text"
-                            className={classes.input}
-                            value={values.value}
-                            onChange={(e) =>
-                                setValues((prev) => ({ ...prev, value: e.target.value }))
-                            }
-                            placeholder="مثال: أحمر"
-                        />
-                        {errors.value ? (
-                            <span className={classes.errorText}>{errors.value}</span>
-                        ) : null}
-                    </FieldWrapper>
+                        <FieldWrapper label="الترتيب">
+                            <AppInput
+                                type="number"
+                                value={values.sortOrder}
+                                placeholder="الترتيب"
+                                onChange={(value) =>
+                                    handleChange("sortOrder", Number(value))
+                                }
+                            />
+                            <AppInputError error={errors.sortOrder} />
+                        </FieldWrapper>
+                    </ModalGrid>
 
-                    <FieldWrapper label="الترتيب">
-                        <input
-                            type="number"
-                            className={classes.input}
-                            value={values.sortOrder}
-                            onChange={(e) =>
-                                setValues((prev) => ({
-                                    ...prev,
-                                    sortOrder: Number(e.target.value),
-                                }))
-                            }
-                        />
-                        {errors.sortOrder ? (
-                            <span className={classes.errorText}>{errors.sortOrder}</span>
-                        ) : null}
-                    </FieldWrapper>
-
-                    <label className={classes.toggleItem}>
-                        <input
-                            type="checkbox"
+                    <ModalSection>
+                        <AppCheckbox
+                            label="نشط"
                             checked={values.isActive}
-                            onChange={(e) =>
-                                setValues((prev) => ({
-                                    ...prev,
-                                    isActive: e.target.checked,
-                                }))
-                            }
+                            onChange={(checked) => handleChange("isActive", checked)}
                         />
-                        <span>نشط</span>
-                    </label>
-                </div>
+                    </ModalSection>
 
-                <div className={classes.footer}>
-                    <button
-                        type="button"
-                        className={classes.cancelButton}
-                        onClick={onClose}
-                        disabled={loading}
-                    >
-                        إلغاء
-                    </button>
+                    {error && (
+                        <ModalSection>
+                            <div className={classes.errorBox}>{error}</div>
+                        </ModalSection>
+                    )}
+                </ModalBody>
 
-                    <button
+                <ModalFooter>
+                    <CancelBtn onClose={onClose} loading={loading} />
+                    <SubmitBtn
                         type="button"
-                        className={classes.submitButton}
                         onClick={handleSubmit}
-                        disabled={loading}
-                    >
-                        {loading
-                            ? "جاري الحفظ..."
-                            : mode === "create"
-                                ? "إضافة الخيار"
-                                : "حفظ التعديلات"}
-                    </button>
-                </div>
-            </div>
-        </div>
+                        loading={loading}
+                        text={submitText}
+                    />
+                </ModalFooter>
+            </Modal>
+        </Backdrop>
     );
 };
 

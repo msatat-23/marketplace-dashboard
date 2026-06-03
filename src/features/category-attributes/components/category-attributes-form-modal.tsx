@@ -42,16 +42,21 @@ type CategoryAttributesFormModalProps = {
     onSubmit: (values: CategoryAttributeFormValues) => void;
 };
 
-const CategoryAttributesFormModal = ({
-    isOpen,
-    mode,
-    initialAttribute,
-    attributes,
-    loading = false,
-    error,
-    onClose,
-    onSubmit,
-}: CategoryAttributesFormModalProps) => {
+
+
+const CategoryAttributesFormModal = (
+    {
+        isOpen,
+        mode,
+        initialAttribute,
+        attributes,
+        loading = false,
+        error,
+        onClose,
+        onSubmit,
+    }: CategoryAttributesFormModalProps) => {
+
+
     const [values, setValues] = useState<CategoryAttributeFormValues>(
         initialAttribute
             ? mapCategoryAttributeToFormValues(initialAttribute)
@@ -79,6 +84,7 @@ const CategoryAttributesFormModal = ({
 
     if (!isOpen) return null;
 
+    
     const isReferenceType = values.dataType === "REFERENCE";
     const isNumberType = values.dataType === "NUMBER";
     const isOptionType =
@@ -130,12 +136,14 @@ const CategoryAttributesFormModal = ({
 
     return (
         <Backdrop zindexClass="overlay" onClick={onClose}>
+
             <Modal>
+                
                 <ModalHeader
                     title={categoryAttributeModalContent[mode].title}
                     instructions={categoryAttributeModalContent[mode].instructions}
-                    onClose={onClose}
-                />
+                    onClose={onClose}/>
+                
 
                 <ModalBody>
                     <ModalGrid>

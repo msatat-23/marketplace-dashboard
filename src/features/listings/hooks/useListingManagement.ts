@@ -19,50 +19,55 @@ type ApproveListingPayload = {
     adminNotes?: string;
 };
 
-export const useListingManagement = ({
-    listingId,
-    onSuccess,
-}: UseListingManagementParams) => {
+
+export const useListingManagement = (
+    {
+        listingId,
+        onSuccess,
+    }: UseListingManagementParams) => {
+
     const queryClient = useQueryClient();
 
-    const approveMutation = useMutation({
-        mutationFn: async (payload: ApproveListingPayload) => {
-            const res = await approveListingRequest({
-                id: listingId,
-                adminNotes: payload.adminNotes,
-            });
-            return res.data;
-        },
-        onSuccess: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: ["admin-listing-details", listingId],
-            });
+    const approveMutation = useMutation(
+        {
+            mutationFn: async (payload: ApproveListingPayload) => {
+                const res = await approveListingRequest({
+                    id: listingId,
+                    adminNotes: payload.adminNotes,
+                });
+                return res.data;
+            },
+            onSuccess: async () => {
+                await queryClient.invalidateQueries({
+                    queryKey: ["admin-listing-details", listingId],
+                });
 
-            if (onSuccess) {
-                await onSuccess();
-            }
-        },
-    });
+                if (onSuccess) {
+                    await onSuccess();
+                }
+            },
+        });
 
-    const rejectMutation = useMutation({
-        mutationFn: async (payload: RejectListingPayload) => {
-            const res = await rejectListingRequest({
-                id: listingId,
-                rejectionReason: payload.rejectionReason,
-                adminNotes: payload.adminNotes,
-            });
-            return res.data;
-        },
-        onSuccess: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: ["admin-listing-details", listingId],
-            });
+    const rejectMutation = useMutation(
+        {
+            mutationFn: async (payload: RejectListingPayload) => {
+                const res = await rejectListingRequest({
+                    id: listingId,
+                    rejectionReason: payload.rejectionReason,
+                    adminNotes: payload.adminNotes,
+                });
+                return res.data;
+            },
+            onSuccess: async () => {
+                await queryClient.invalidateQueries({
+                    queryKey: ["admin-listing-details", listingId],
+                });
 
-            if (onSuccess) {
-                await onSuccess();
-            }
-        },
-    });
+                if (onSuccess) {
+                    await onSuccess();
+                }
+            },
+        });
 
     return {
         loadingApprove: approveMutation.isPending,
