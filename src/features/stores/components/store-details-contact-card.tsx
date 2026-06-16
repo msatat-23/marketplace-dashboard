@@ -5,9 +5,12 @@ type StoreDetailsContactCardProps = {
     store: StoreDetails;
 };
 
-const StoreDetailsContactCard = ({
-    store,
-}: StoreDetailsContactCardProps) => {
+const StoreDetailsContactCard = (
+    {
+        store,
+    }: StoreDetailsContactCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="بيانات التواصل"
@@ -15,15 +18,16 @@ const StoreDetailsContactCard = ({
             items={[
                 {
                     label: "رقم هاتف المتجر",
-                    value: store.phone ? <span dir="ltr">{store.phone}</span> : "--",
+                    value: store.phone
+                        ? <span dir="ltr">{store.phone}</span>
+                        : "--",
                 },
                 {
                     label: "واتساب",
-                    value: store.whatsapp ? (
-                        <span dir="ltr">{store.whatsapp}</span>
-                    ) : (
-                        "--"
-                    ),
+                    value: store.whatsapp
+                        ? <span dir="ltr">{store.whatsapp}</span>
+                        : "--"
+                    ,
                 },
                 {
                     label: "البريد الإلكتروني",
@@ -34,8 +38,7 @@ const StoreDetailsContactCard = ({
                     value: store.address || "--",
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

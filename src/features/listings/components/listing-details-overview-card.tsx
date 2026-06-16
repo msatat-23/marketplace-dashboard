@@ -42,11 +42,15 @@ const ListingDetailsOverviewCard = (
                 },
                 {
                     label: "الهاتف",
-                    value: listing.phone || "--",
+                    value: listing.phone
+                        ? <span dir="ltr">{listing.phone}</span>
+                        : "--",
                 },
                 {
                     label: "واتساب",
-                    value: listing.whatsapp || "--",
+                    value: listing.whatsapp
+                        ? <span dir="ltr">{listing.whatsapp}</span>
+                        : "--",
                 },
                 {
                     label: "رابط الفيديو",

@@ -54,8 +54,7 @@ export default function StoreApplicationDetailsPageView() {
         return (
             <Error
                 errorMessage={error || "تعذر تحميل بيانات طلب المتجر."}
-                refetch={refetchApplication}
-            />
+                refetch={refetchApplication} />
         );
     }
 

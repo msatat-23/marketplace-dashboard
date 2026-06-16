@@ -16,7 +16,8 @@ export type CategoryAttributeReferenceSource =
     | "CITY"
     | "REGION"
     | "CATEGORY"
-    | "STORE_CATEGORY";
+    | "STORE_CATEGORY"
+    | "CAR_MODEL";
 
 export type CategoryAttributeListItem = {
     id: string;

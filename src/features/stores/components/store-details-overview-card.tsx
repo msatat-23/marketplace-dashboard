@@ -5,9 +5,12 @@ type StoreDetailsOverviewCardProps = {
     store: StoreDetails;
 };
 
-const StoreDetailsOverviewCard = ({
-    store,
-}: StoreDetailsOverviewCardProps) => {
+const StoreDetailsOverviewCard = (
+    {
+        store,
+    }: StoreDetailsOverviewCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="البيانات الأساسية"
@@ -31,7 +34,9 @@ const StoreDetailsOverviewCard = ({
                 },
                 {
                     label: "حالة التوثيق",
-                    value: store.isVerified ? "موثق" : "غير موثق",
+                    value: store.isVerified
+                        ? "موثق"
+                        : "غير موثق",
                 },
                 {
                     label: "العنوان",
@@ -42,8 +47,7 @@ const StoreDetailsOverviewCard = ({
                     value: store.description || "--",
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

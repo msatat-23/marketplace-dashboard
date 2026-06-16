@@ -1,5 +1,8 @@
+import { useNavigate } from "react-router";
+import ViewBtn from "../../../components/btns/viewBtn";
 import DetailsInfoCard from "../../../components/shared/details-info-card";
 import type { ListingDetails } from "../types/listing-details.types";
+
 
 type ListingDetailsOwnerCardProps = {
     listing: ListingDetails;
@@ -9,6 +12,8 @@ const ListingDetailsOwnerCard = (
     {
         listing,
     }: ListingDetailsOwnerCardProps) => {
+
+    const navigate = useNavigate();
 
 
     return (
@@ -32,6 +37,12 @@ const ListingDetailsOwnerCard = (
                     label: "معرّف المستخدم",
                     value: <span dir="ltr">{listing.user.id}</span>,
                     fullWidth: true,
+                },
+                {
+                    label: "عرض المستخدم",
+                    value: <ViewBtn
+                        title="عرض المستخدم"
+                        onClick={() => navigate(`/users/${listing.user.id}`)} />,
                 },
             ]} />
     );

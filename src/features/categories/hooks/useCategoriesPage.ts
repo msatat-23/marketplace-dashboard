@@ -12,7 +12,7 @@ import type {
     CategoriesSummary,
 } from "../types/categories.types";
 
-const DEFAULT_LIMIT = 10;
+const DEFAULT_LIMIT = 20;
 
 const initialPagination: PaginationMeta = {
     page: 1,
@@ -46,6 +46,7 @@ export const useCategoriesPage = () => {
         initialFilters,
         setPage,
     });
+
 
     const {
         data: categoriesData,

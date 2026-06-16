@@ -22,10 +22,6 @@ const DashboardPendingList = (
             label: "مستخدمون بحاجة مراجعة",
             value: attention?.pendingUsers,
         },
-        {
-            label: "إشعارات غير مقروءة",
-            value: attention?.unreadNotifications,
-        },
     ];
 
     return (

@@ -29,46 +29,55 @@ const verificationOptions: { value: VerificationValue; label: string }[] = [
     },
 ];
 
-const StoreDetailsManagementCard = ({
-    store,
-    loadingStatus,
-    loadingVerification,
-    error,
-    onUpdateStatus,
-    onUpdateVerification,
-}: StoreDetailsManagementCardProps) => {
+const StoreDetailsManagementCard = (
+    {
+        store,
+        loadingStatus,
+        loadingVerification,
+        error,
+        onUpdateStatus,
+        onUpdateVerification,
+    }: StoreDetailsManagementCardProps) => {
+
+
     const statusOptions = storeStatusOptions.filter(
         (item) => item.value !== "ALL"
     ) as { value: StoreStatus; label: string }[];
 
+
     const verificationValue: VerificationValue =
         store.isVerified ? "VERIFIED" : "UNVERIFIED";
 
+
     return (
         <DetailsSectionCard title="إجراءات الإدارة">
+
             <div className={classes.grid}>
+
                 <FieldWrapper label="تغيير الحالة">
                     <AppSelect<StoreStatus>
                         value={store.status}
                         options={statusOptions}
                         onChange={(value) => void onUpdateStatus(value)}
-                        isDisabled={loadingStatus}
-                    />
+                        isDisabled={loadingStatus} />
                 </FieldWrapper>
 
                 <FieldWrapper label="تغيير التوثيق">
                     <AppSelect<VerificationValue>
                         value={verificationValue}
                         options={verificationOptions}
-                        onChange={(value) =>
-                            void onUpdateVerification(value === "VERIFIED")
-                        }
-                        isDisabled={loadingVerification}
-                    />
+                        onChange={(value) => onUpdateVerification(value === "VERIFIED")}
+                        isDisabled={loadingVerification} />
                 </FieldWrapper>
+
             </div>
 
-            {error ? <AppInputError error={error} /> : null}
+            {
+                error
+                    ? <AppInputError error={error} />
+                    : null
+            }
+
         </DetailsSectionCard>
     );
 };

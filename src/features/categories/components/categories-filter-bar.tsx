@@ -10,6 +10,7 @@ import {
 } from "../constants/categories-select-options";
 import FilterBarCard from "../../../components/shared/filter-bar-card";
 import SearchInput from "../../../components/shared/search-input";
+import CategoryAsyncSelect from "./category-async-select";
 
 type CategoriesFilterBarProps = {
     filters: CategoriesFilters;
@@ -27,6 +28,7 @@ const CategoriesFilterBar = ({
     filters,
     onSearchChange,
     onParentFilterChange,
+    onParentIdChange,
     onIsActiveChange,
     onShowOnHomeChange,
     onSortByChange,
@@ -44,6 +46,18 @@ const CategoriesFilterBar = ({
                     value={filters.search}
                     onChange={onSearchChange}
                     placeholder="ابحث باسم التصنيف" />
+            </FieldWrapper>
+
+            <FieldWrapper label="التصنيف الرئيسي">
+                <CategoryAsyncSelect
+                    value={filters.parentId}
+                    placeholder="اختر التصنيف"
+                    isClearable={false}
+                    onlyActive={true}
+                    onChange={(value) => {
+                        onParentIdChange(value);
+                    }}
+                    rootOptionLabel="الكل" />
             </FieldWrapper>
 
             <FieldWrapper label="نوع التصنيف">

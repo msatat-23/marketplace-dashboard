@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router";
+import ViewBtn from "../../../components/btns/viewBtn";
 import DetailsInfoCard from "../../../components/shared/details-info-card";
 import type { StoreDetails } from "../types/store-details.types";
 
@@ -5,9 +7,13 @@ type StoreDetailsOwnerCardProps = {
     store: StoreDetails;
 };
 
-const StoreDetailsOwnerCard = ({
-    store,
-}: StoreDetailsOwnerCardProps) => {
+const StoreDetailsOwnerCard = (
+    {
+        store,
+    }: StoreDetailsOwnerCardProps) => {
+
+    const navigate = useNavigate();
+
     return (
         <DetailsInfoCard
             title="بيانات المالك"
@@ -30,8 +36,13 @@ const StoreDetailsOwnerCard = ({
                     value: <span dir="ltr">{store.user.id}</span>,
                     fullWidth: true,
                 },
-            ]}
-        />
+                {
+                    label: "عرض المستخدم",
+                    value: <ViewBtn
+                        title="عرض المستخدم"
+                        onClick={() => navigate(`/users/${store.user.id}`)} />,
+                },
+            ]} />
     );
 };
 

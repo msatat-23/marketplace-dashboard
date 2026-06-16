@@ -9,9 +9,15 @@ export type SellerType =
     | "USER"
     | "STORE";
 
+export type CarModelType = {
+    id: string;
+    name: string;
+};
+
 export type ListingCategory = {
     id: string;
     name: string;
+    carModel: CarModelType
 };
 
 export type ListingUser = {

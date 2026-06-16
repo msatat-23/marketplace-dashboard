@@ -1,6 +1,5 @@
 import type { StoreApplicationListItem } from "../types/store-applications.types";
 import StoreApplicationCard from "./store-application-card";
-import EmptyState from "../../../components/shared/empty-state";
 import MobileList from "../../../components/shared/mobile-list";
 import MobileOnlyCard from "../../../components/shared/mobile-only-card";
 
@@ -14,16 +13,14 @@ export default function StoreApplicationsMobileList(
     }: StoreApplicationsMobileListProps) {
 
 
-    if (applications.length === 0) {
-        return <EmptyState
-            title="لاتوجد نتائج"
-            description="لم يتم العثور على طلبات متجر مطابقة للفلاتر الحالية." />
-    }
 
     return (
         <MobileOnlyCard>
 
-            <MobileList>
+            <MobileList
+                isEmpty={applications.length === 0}
+                emptyTitle="لاتوجد نتائج"
+                emptyDescription="لم يتم العثور على طلبات متجر مطابقة للفلاتر الحالية.">
                 {
                     applications.map((application) => (
                         <StoreApplicationCard

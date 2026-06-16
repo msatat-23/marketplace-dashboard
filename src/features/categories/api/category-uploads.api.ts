@@ -27,3 +27,8 @@ export const confirmCategoryIconUploadRequest = async (
 
     return response.data;
 };
+
+export const deleteCategoryIconRequest = async (categoryId: string) => {
+    const response = await apiClient.delete(`/uploads/${categoryId}/icon`);
+    return response.data;
+};

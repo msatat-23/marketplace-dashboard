@@ -34,6 +34,9 @@ const CategoriesTableRow = (
                         <p className={classes.categoryName}>
                             {category.name}
                         </p>
+                        <p className={classes.categoryId}>
+                            {category.id}
+                        </p>
                     </div>
 
                 </div>

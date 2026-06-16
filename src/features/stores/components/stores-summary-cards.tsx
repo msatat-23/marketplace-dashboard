@@ -5,7 +5,11 @@ type StoresSummaryCardsProps = {
     summary: StoresSummary;
 };
 
-const StoresSummaryCards = ({ summary }: StoresSummaryCardsProps) => {
+const StoresSummaryCards = (
+    {
+        summary
+    }: StoresSummaryCardsProps) => {
+
     const items = [
         {
             title: "إجمالي المتاجر",

@@ -1,6 +1,5 @@
 import type { ListingListItem } from "../types/listings.types";
 import ListingsTableRow from "./listings-table-row";
-import EmptyState from "../../../components/shared/empty-state";
 import AppTable from "../../../components/shared/table-card";
 import DesktopOnlyCard from "../../../components/shared/desktop-only-card";
 
@@ -14,13 +13,6 @@ const ListingsTable = (
     }: ListingsTableProps) => {
 
 
-    if (listings.length === 0) {
-        return (
-            <EmptyState
-                title="لاتوجد نتائج"
-                description="لم يتم العثور على إعلانات مطابقة للفلاتر الحالية." />
-        );
-    }
 
     return (
         <DesktopOnlyCard>

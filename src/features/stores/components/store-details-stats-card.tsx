@@ -5,9 +5,12 @@ type StoreDetailsStatsCardProps = {
     store: StoreDetails;
 };
 
-const StoreDetailsStatsCard = ({
-    store,
-}: StoreDetailsStatsCardProps) => {
+const StoreDetailsStatsCard = (
+    {
+        store,
+    }: StoreDetailsStatsCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="الإحصائيات"
@@ -25,8 +28,7 @@ const StoreDetailsStatsCard = ({
                     label: "عدد تصنيفات المتجر",
                     value: store._count.storeCategories,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

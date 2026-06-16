@@ -33,7 +33,7 @@ export const mapFormValuesToCreatePayload = (
     values: CategoryFormValues
 ): CreateCategoryPayload => {
     return {
-        parentId: values.parentId.trim() ? values.parentId : null,
+        parentId: values.parentId.trim() === "ROOT" ? null : values.parentId,
         name: values.name.trim(),
         description: values.description.trim(),
         showOnHome: values.showOnHome,
@@ -47,7 +47,7 @@ export const mapFormValuesToUpdatePayload = (
     values: CategoryFormValues
 ): UpdateCategoryPayload => {
     return {
-        parentId: values.parentId.trim() ? values.parentId : null,
+        parentId: values.parentId.trim() === "ROOT" ? null : values.parentId,
         name: values.name.trim(),
         description: values.description.trim(),
         showOnHome: values.showOnHome,

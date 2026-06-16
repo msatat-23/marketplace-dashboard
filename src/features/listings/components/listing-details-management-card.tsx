@@ -107,6 +107,10 @@ const ListingDetailsManagementCard = (
         setRejectAdminNotes("");
     };
 
+    if (listing.status !== "PENDING") {
+        return null;
+    }
+
     return (
         <DetailsSectionCard title="إجراءات الإدارة">
 

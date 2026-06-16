@@ -68,6 +68,7 @@ const DetailsPageHeader = (
                             {
                                 badges.map((badge) => (
                                     <HeaderBadge
+                                        key={badge.value}
                                         property={badge.label}
                                         value={badge.value} />
                                 ))

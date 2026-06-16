@@ -84,7 +84,7 @@ const CategoryAttributesFormModal = (
 
     if (!isOpen) return null;
 
-    
+
     const isReferenceType = values.dataType === "REFERENCE";
     const isNumberType = values.dataType === "NUMBER";
     const isOptionType =
@@ -138,22 +138,23 @@ const CategoryAttributesFormModal = (
         <Backdrop zindexClass="overlay" onClick={onClose}>
 
             <Modal>
-                
+
                 <ModalHeader
                     title={categoryAttributeModalContent[mode].title}
                     instructions={categoryAttributeModalContent[mode].instructions}
-                    onClose={onClose}/>
-                
+                    onClose={onClose} />
+
 
                 <ModalBody>
+
                     <ModalGrid>
+
                         <FieldWrapper label="اسم الخاصية">
                             <AppInput
                                 type="text"
                                 value={values.name}
                                 placeholder="مثال: اللون"
-                                onChange={(value) => handleChange("name", value)}
-                            />
+                                onChange={(value) => handleChange("name", value)} />
                             <AppInputError error={errors.name} />
                         </FieldWrapper>
 
@@ -172,34 +173,33 @@ const CategoryAttributesFormModal = (
                                     if (value !== "NUMBER") {
                                         handleChange("unit", "");
                                     }
-                                }}
-                            />
+                                }} />
                             <AppInputError error={errors.dataType} />
                         </FieldWrapper>
 
-                        {isReferenceType && (
+                        {
+                            isReferenceType &&
                             <FieldWrapper label="مصدر المرجع">
                                 <AppSelect
                                     value={values.referenceSource}
                                     options={categoryAttributeReferenceSourceOptions}
                                     placeholder="اختر مصدر المرجع"
-                                    onChange={(value) => handleChange("referenceSource", value)}
-                                />
+                                    onChange={(value) => handleChange("referenceSource", value)} />
                                 <AppInputError error={errors.referenceSource} />
                             </FieldWrapper>
-                        )}
+                        }
 
-                        {isNumberType && (
+                        {
+                            isNumberType &&
                             <FieldWrapper label="الوحدة">
                                 <AppInput
                                     type="text"
                                     value={values.unit}
                                     placeholder="مثال: كغ / سم / متر"
-                                    onChange={(value) => handleChange("unit", value)}
-                                />
+                                    onChange={(value) => handleChange("unit", value)} />
                                 <AppInputError error={errors.unit} />
                             </FieldWrapper>
-                        )}
+                        }
 
                         <FieldWrapper label="يعتمد على خاصية">
                             <AppSelect
@@ -223,72 +223,76 @@ const CategoryAttributesFormModal = (
                                 type="number"
                                 value={values.sortOrder}
                                 onChange={(value) => handleChange("sortOrder", Number(value))}
-                                placeholder="الترتيب"
-                            />
+                                placeholder="الترتيب" />
                             <AppInputError error={errors.sortOrder} />
                         </FieldWrapper>
+
                     </ModalGrid>
 
                     <ModalSection>
+
                         <div className={classes.toggles}>
                             <AppCheckbox
                                 label="إجباري"
                                 checked={values.isRequired}
-                                onChange={(checked) => handleChange("isRequired", checked)}
-                            />
+                                onChange={(checked) => handleChange("isRequired", checked)} />
 
                             <AppCheckbox
                                 label="قابل للتصفية"
                                 checked={values.isFilterable}
-                                onChange={(checked) => handleChange("isFilterable", checked)}
-                            />
+                                onChange={(checked) => handleChange("isFilterable", checked)} />
 
                             <AppCheckbox
                                 label="قابل للترتيب"
                                 checked={values.isSortable}
-                                onChange={(checked) => handleChange("isSortable", checked)}
-                            />
+                                onChange={(checked) => handleChange("isSortable", checked)} />
 
                             <AppCheckbox
                                 label="ظاهر في البطاقة"
                                 checked={values.showInCard}
-                                onChange={(checked) => handleChange("showInCard", checked)}
-                            />
+                                onChange={(checked) => handleChange("showInCard", checked)} />
 
                             <AppCheckbox
                                 label="نشط"
                                 checked={values.isActive}
-                                onChange={(checked) => handleChange("isActive", checked)}
-                            />
+                                onChange={(checked) => handleChange("isActive", checked)} />
+
                         </div>
+
                     </ModalSection>
 
-                    {isOptionType && (
+                    {
+                        isOptionType &&
                         <ModalSection>
                             <div className={classes.infoBox}>
                                 بعد حفظ الخاصية يمكنك إدارة الخيارات من زر "الخيارات".
                             </div>
                         </ModalSection>
-                    )}
+                    }
 
-                    {error && (
+                    {
+                        error &&
                         <ModalSection>
                             <div className={classes.errorBox}>{error}</div>
                         </ModalSection>
-                    )}
+                    }
+
                 </ModalBody>
 
                 <ModalFooter>
+
                     <CancelBtn onClose={onClose} loading={loading} />
 
                     <SubmitBtn
                         type="button"
                         onClick={handleSubmit}
                         loading={loading}
-                        text={submitText}
-                    />
+                        text={submitText} />
+
                 </ModalFooter>
+
             </Modal>
+
         </Backdrop>
     );
 };

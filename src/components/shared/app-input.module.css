@@ -10,6 +10,10 @@
   padding: 0 12px;
   text-align: right;
   direction: rtl;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
 
 .input:focus {

@@ -12,7 +12,7 @@ import {
     getCategoryAttributesSummaryRequest,
 } from "../api/category-attributes.api";
 
-const DEFAULT_LIMIT = 10;
+const DEFAULT_LIMIT = 20;
 
 export const useCategoryAttributesPage = (categoryId: string) => {
     const [page, setPage] = useState(1);

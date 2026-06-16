@@ -161,7 +161,7 @@ const CategoryFormModal = ({
                                 excludeId={initialCategory?.id}
                                 onlyActive={true}
                                 onChange={(value) => {
-                                    handleChange("parentId", value === "ROOT" ? "" : value);
+                                    handleChange("parentId", value);
                                 }} />
                         </FieldWrapper>
 

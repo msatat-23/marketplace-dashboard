@@ -18,16 +18,14 @@ type CategoryAsyncSelectProps = {
     excludeId?: string;
     onlyActive?: boolean;
     includeRootOption?: boolean;
+    rootOptionLabel?: string;
 };
 
 
 const DEFAULT_LIMIT = 20;
 
 
-const rootOption: AppOption<"ROOT"> = {
-    value: "ROOT",
-    label: "بدون أب - تصنيف رئيسي",
-};
+
 
 
 
@@ -40,9 +38,13 @@ const CategoryAsyncSelect = ({
     excludeId,
     onlyActive,
     includeRootOption = true,
+    rootOptionLabel = "بدون أب - تصنيف رئيسي"
 }: CategoryAsyncSelectProps) => {
 
-
+    const rootOption: AppOption<""> = {
+        value: "",
+        label: rootOptionLabel,
+    };
 
     const [inputValue, setInputValue] = useState("");
 

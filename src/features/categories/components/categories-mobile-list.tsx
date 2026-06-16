@@ -20,7 +20,10 @@ const CategoriesMobileList = (
     return (
         <MobileOnlyCard>
 
-            <MobileList>
+            <MobileList
+                isEmpty={categories.length === 0}
+                emptyTitle="لاتوجد نتائج"
+                emptyDescription="لم يتم العثور على تصنيفات مطابقة للفلاتر الحالية.">
 
                 {
                     categories.map((category) => (

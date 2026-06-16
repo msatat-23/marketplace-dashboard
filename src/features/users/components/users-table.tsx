@@ -1,6 +1,5 @@
 import type { UserListItem } from "../types/users.types";
 import UsersTableRow from "./users-table-row";
-import EmptyState from "../../../components/shared/empty-state";
 import AppTable from "../../../components/shared/table-card";
 import DesktopOnlyCard from "../../../components/shared/desktop-only-card";
 
@@ -10,12 +9,6 @@ type UsersTableProps = {
 
 const UsersTable = ({ users }: UsersTableProps) => {
 
-    if (users.length === 0) {
-
-        return <EmptyState
-            title="لاتوجد نتائج"
-            description="لم يتم العثور على مستخدمين مطابقين للفلاتر الحالية." />;
-    }
 
 
 

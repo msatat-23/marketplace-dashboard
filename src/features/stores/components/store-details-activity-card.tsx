@@ -6,9 +6,12 @@ type StoreDetailsActivityCardProps = {
     store: StoreDetails;
 };
 
-const StoreDetailsActivityCard = ({
-    store,
-}: StoreDetailsActivityCardProps) => {
+const StoreDetailsActivityCard = (
+    {
+        store,
+    }: StoreDetailsActivityCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="النشاط"
@@ -22,8 +25,7 @@ const StoreDetailsActivityCard = ({
                     label: "آخر تحديث",
                     value: formatDate(store.updatedAt),
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

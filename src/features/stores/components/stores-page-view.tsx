@@ -13,6 +13,7 @@ import PaginationSkeleton from "../../../components/ui/skeletons/pagination-skel
 import PageViewCard from "../../../components/shared/page-view-card";
 
 const StoresPageView = () => {
+
     const {
         data,
         filters,

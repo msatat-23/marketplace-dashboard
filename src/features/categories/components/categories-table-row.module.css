@@ -38,6 +38,12 @@
   font-weight: 700;
 }
 
+.categoryId {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .metaRow {
   display: flex;
   align-items: center;

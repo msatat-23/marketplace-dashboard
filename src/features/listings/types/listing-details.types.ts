@@ -1,8 +1,15 @@
 import type { ListingStatus, SellerType } from "./listings.types";
 
+export type CarModelType = {
+    id: string;
+    name: string;
+};
+
+
 export type ListingDetailsCategory = {
     id: string;
     name: string;
+    carModel: CarModelType
 };
 
 export type ListingDetailsUser = {
@@ -32,7 +39,7 @@ export type ListingDetailsImage = {
 
 export type ListingDetailsAttributeOption = {
     id: string;
-    name: string;
+    value: string;
 };
 
 export type ListingDetailsSelectedOption = {
@@ -51,7 +58,7 @@ export type ListingDetailsAttributeValue = {
     categoryAttributeId: string;
     categoryAttribute: ListingDetailsCategoryAttribute;
     categoryAttributeOption: ListingDetailsAttributeOption | null;
-    selectedOptions: ListingDetailsSelectedOption[];
+    listingAttributeValueOptions: ListingDetailsSelectedOption[];
     valueText: string | null;
     valueInt: number | null;
     valueDecimal: number | null;
@@ -59,6 +66,11 @@ export type ListingDetailsAttributeValue = {
     valueDate: string | null;
     optionId: string | null;
     referenceId: string | null;
+    reference: {
+        id: string;
+        name: string;
+        categoryId?: string;
+    } | null;
 };
 
 export type ListingDetails = {

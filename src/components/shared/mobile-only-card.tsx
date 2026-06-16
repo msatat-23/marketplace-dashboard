@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 import classes from "./mobile-only-card.module.css";
 
 
+
 type MobileOnlyProps = {
     children: ReactNode;
 };
 
 const MobileOnlyCard = ({ children }: MobileOnlyProps) => {
+
 
 
 

@@ -76,4 +76,5 @@ export const categoryAttributeReferenceSourceOptions: AppOption<CategoryAttribut
         { label: "منطقة", value: "REGION" },
         { label: "تصنيف", value: "CATEGORY" },
         { label: "تصنيف متجر", value: "STORE_CATEGORY" },
+        { label: "موديل سيارة", value: "CAR_MODEL" },
     ];

@@ -5,6 +5,7 @@ import AppInputError from "../../../components/shared/app-input-error";
 import SubmitBtn from "../../../components/btns/submit-btn";
 import AppHiddenImageInput from "../../../components/shared/app-hidden-image-input";
 import IconPreviewBox from "../../../components/shared/preview-icon";
+import DeleteButton from "../../../components/btns/delete-btn";
 
 type CategoryIconUploadProps = {
     categoryId: string;
@@ -31,6 +32,8 @@ const CategoryIconUpload = ({
         uploading,
         uploadError,
         uploadIcon,
+        deleteIcon,
+        deleting
     } = useCategoryIconUpload(
         {
             categoryId,
@@ -75,6 +78,10 @@ const CategoryIconUpload = ({
     };
 
 
+    const handleDelete = async () => {
+        await deleteIcon(categoryId);
+    };
+
     const submitBtnText = uploading
         ? "جاري الرفع..."
         : "رفع أيقونة";
@@ -94,6 +101,14 @@ const CategoryIconUpload = ({
                 <AppHiddenImageInput
                     inputRef={inputRef}
                     onChange={handleSelectFile} />
+
+                {
+                    previewUrl &&
+                    <DeleteButton
+                        text={deleting ? "جاري الحذف" : "حذف"}
+                        onClick={handleDelete}
+                        disabled={deleting} />
+                }
 
                 <SubmitBtn
                     type="button"

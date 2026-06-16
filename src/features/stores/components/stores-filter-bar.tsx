@@ -22,16 +22,17 @@ type StoresFilterBarProps = {
     onClearFilters: () => void;
 };
 
-const StoresFilterBar = ({
-    filters,
-    onSearchChange,
-    onStatusChange,
-    onCityChange,
-    onIsVerifiedChange,
-    onSortByChange,
-    onSortOrderChange,
-    onClearFilters,
-}: StoresFilterBarProps) => {
+const StoresFilterBar = (
+    {
+        filters,
+        onSearchChange,
+        onStatusChange,
+        onCityChange,
+        onIsVerifiedChange,
+        onSortByChange,
+        onSortOrderChange,
+        onClearFilters,
+    }: StoresFilterBarProps) => {
 
 
 

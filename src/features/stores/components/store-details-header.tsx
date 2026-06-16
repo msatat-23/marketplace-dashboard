@@ -11,15 +11,18 @@ type StoreDetailsHeaderProps = {
     onRefresh: () => void;
 };
 
-const StoreDetailsHeader = ({
-    name,
-    storeType,
-    city,
-    status,
-    isVerified,
-    onBack,
-    onRefresh,
-}: StoreDetailsHeaderProps) => {
+const StoreDetailsHeader = (
+    {
+        name,
+        storeType,
+        city,
+        status,
+        isVerified,
+        onBack,
+        onRefresh,
+    }: StoreDetailsHeaderProps) => {
+
+
     return (
         <DetailsPageHeader
             title={name}
@@ -27,12 +30,18 @@ const StoreDetailsHeader = ({
             badges={[
                 { label: "نوع المتجر", value: storeType },
                 { label: "الحالة", value: status },
-                { label: "التوثيق", value: isVerified ? "موثق" : "غير موثق" },
-                ...(city ? [{ label: "المدينة", value: city }] : []),
+                {
+                    label: "التوثيق",
+                    value: isVerified
+                        ? "موثق"
+                        : "غير موثق"
+                },
+                ...(city
+                    ? [{ label: "المدينة", value: city }]
+                    : []),
             ]}
             onBack={onBack}
-            onRefresh={onRefresh}
-        />
+            onRefresh={onRefresh} />
     );
 };
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { handleBackendError } from "../../../app/utils/handleBackendError";
 import {
     confirmCategoryIconUploadRequest,
+    deleteCategoryIconRequest,
     signCategoryIconUploadRequest,
 } from "../api/category-uploads.api";
 import { uploadFileToCloudinary } from "../utils/category-uploads.utils";
@@ -22,7 +23,7 @@ export const useCategoryIconUpload = ({
     const [uploadError, setUploadError] =
         useState<string | null>(null);
 
-
+    const [deleting, setDeleting] = useState(false);
 
     const uploadIcon = async (file: File) => {
 
@@ -70,10 +71,27 @@ export const useCategoryIconUpload = ({
         }
     };
 
+    const deleteIcon = async (categoryId: string) => {
+        try {
+
+            setDeleting(true);
+
+            await deleteCategoryIconRequest(categoryId);
+
+            await onUploadSuccess?.();
+        } catch (error) {
+            setUploadError(handleBackendError(error));
+        } finally {
+            setDeleting(false);
+        }
+    };
+
     return {
         uploading,
         uploadError,
         uploadIcon,
+        deleteIcon,
+        deleting,
         clearUploadError: () => setUploadError(null),
     };
 };

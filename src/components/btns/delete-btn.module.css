@@ -3,12 +3,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-width: 82px;
-  height: 38px;
+  min-width: 130px;
+  height: 44px;
   border: 1px solid var(--danger-color);
   outline: none;
   border-radius: 12px;
-  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition:

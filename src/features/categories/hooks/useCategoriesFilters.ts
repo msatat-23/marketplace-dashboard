@@ -27,6 +27,8 @@ export const useCategoriesFilters = ({
 
     }, []);
 
+
+
     const updateParentFilter = (value: CategoriesFilters["parentFilter"]) => {
 
         setFilters((prev) => ({
@@ -44,7 +46,7 @@ export const useCategoriesFilters = ({
         setFilters((prev) => ({
             ...prev,
             parentId: value,
-            ...(value ? { parentFilter: "CHILD" } : {}),
+            ...(value ? { parentFilter: "CHILD" } : { parentFilter: "ALL" }),
         }));
 
         setPage(1);
@@ -99,7 +101,7 @@ export const useCategoriesFilters = ({
 
         setFilters(initialFilters);
         setPage(1);
-        
+
     };
 
     return {
