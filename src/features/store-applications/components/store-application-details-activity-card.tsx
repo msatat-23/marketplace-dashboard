@@ -6,9 +6,12 @@ type StoreApplicationDetailsActivityCardProps = {
     application: StoreApplicationDetails;
 };
 
-const StoreApplicationDetailsActivityCard = ({
-    application,
-}: StoreApplicationDetailsActivityCardProps) => {
+const StoreApplicationDetailsActivityCard = (
+    {
+        application,
+    }: StoreApplicationDetailsActivityCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="النشاط"

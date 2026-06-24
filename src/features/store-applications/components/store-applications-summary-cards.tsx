@@ -5,9 +5,10 @@ type StoreApplicationsSummaryCardsProps = {
     summary: StoreApplicationsSummary;
 };
 
-export default function StoreApplicationsSummaryCards({
-    summary,
-}: StoreApplicationsSummaryCardsProps) {
+export default function StoreApplicationsSummaryCards(
+    {
+        summary,
+    }: StoreApplicationsSummaryCardsProps) {
 
     const items = [
         {

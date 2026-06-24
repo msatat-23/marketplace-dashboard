@@ -6,21 +6,23 @@ type StoreApplicationDetailsMediaCardProps = {
     application: StoreApplicationDetails;
 };
 
-const StoreApplicationDetailsMediaCard = ({
-    application,
-}: StoreApplicationDetailsMediaCardProps) => {
+const StoreApplicationDetailsMediaCard = (
+    {
+        application,
+    }: StoreApplicationDetailsMediaCardProps) => {
+
+
     return (
         <DetailsSectionCard title="صورة الطلب">
             <div className={classes.wrapper}>
-                {application.cardImageUrl ? (
-                    <img
-                        src={application.cardImageUrl}
-                        alt={application.name}
-                        className={classes.image}
-                    />
-                ) : (
-                    <div className={classes.empty}>لا توجد صورة</div>
-                )}
+                {
+                    application.cardImageUrl
+                        ? <img
+                            src={application.cardImageUrl}
+                            alt={application.name}
+                            className={classes.image} />
+                        : <div className={classes.empty}>لا توجد صورة</div >
+                }
             </div>
         </DetailsSectionCard>
     );

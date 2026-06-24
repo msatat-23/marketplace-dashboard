@@ -5,9 +5,12 @@ type StoreApplicationDetailsOverviewCardProps = {
     application: StoreApplicationDetails;
 };
 
-const StoreApplicationDetailsOverviewCard = ({
-    application,
-}: StoreApplicationDetailsOverviewCardProps) => {
+const StoreApplicationDetailsOverviewCard = (
+    {
+        application,
+    }: StoreApplicationDetailsOverviewCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="البيانات الأساسية"
@@ -42,8 +45,8 @@ const StoreApplicationDetailsOverviewCard = ({
                     value: application.description || "--",
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
+
     );
 };
 

@@ -68,7 +68,9 @@ const ListingDetailsAttributesCard = (
 
 
     const items = listing.listingAttributeValues.length > 0
+
         ? listing.listingAttributeValues.map((item) => {
+
             const value = getAttributeValueLabel(item);
 
             const isNumber = isInteger(
@@ -77,13 +79,11 @@ const ListingDetailsAttributesCard = (
 
             return {
                 label: item.categoryAttribute.name,
-                value: isNumber ? (
-                    <span key={item.id} style={{ direction: "ltr" }} >
+                value: isNumber
+                    ? <span key={item.id} style={{ direction: "ltr" }} >
                         {value}
                     </span>
-                ) : (
-                    value
-                ),
+                    : value
             };
         })
         : [
@@ -95,7 +95,7 @@ const ListingDetailsAttributesCard = (
         ];
 
 
-    console.log(items)
+
     return (
         <DetailsInfoCard
             title="خصائص الإعلان"

@@ -6,9 +6,12 @@ type StoreApplicationDetailsReviewCardProps = {
     application: StoreApplicationDetails;
 };
 
-const StoreApplicationDetailsReviewCard = ({
-    application,
-}: StoreApplicationDetailsReviewCardProps) => {
+const StoreApplicationDetailsReviewCard = (
+    {
+        application,
+    }: StoreApplicationDetailsReviewCardProps) => {
+
+
     return (
         <DetailsInfoCard
             title="بيانات المراجعة"
@@ -32,8 +35,7 @@ const StoreApplicationDetailsReviewCard = ({
                     value: application.rejectionReason || "--",
                     fullWidth: true,
                 },
-            ]}
-        />
+            ]} />
     );
 };
 

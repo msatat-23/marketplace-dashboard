@@ -10,14 +10,17 @@ type StoreApplicationDetailsHeaderProps = {
     onRefresh: () => void;
 };
 
-const StoreApplicationDetailsHeader = ({
-    name,
-    storeType,
-    city,
-    status,
-    onBack,
-    onRefresh,
-}: StoreApplicationDetailsHeaderProps) => {
+const StoreApplicationDetailsHeader = (
+    {
+        name,
+        storeType,
+        city,
+        status,
+        onBack,
+        onRefresh,
+    }: StoreApplicationDetailsHeaderProps) => {
+
+
     return (
         <DetailsPageHeader
             title={name}
@@ -28,8 +31,7 @@ const StoreApplicationDetailsHeader = ({
                 ...(city ? [{ label: "المدينة", value: city }] : []),
             ]}
             onBack={onBack}
-            onRefresh={onRefresh}
-        />
+            onRefresh={onRefresh} />
     );
 };
 

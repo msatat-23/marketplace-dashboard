@@ -29,16 +29,19 @@ type StoreApplicationDetailsManagementCardProps = {
     onRequestChanges: (payload: RequestChangesPayload) => Promise<void>;
 };
 
-const StoreApplicationDetailsManagementCard = ({
-    application,
-    loadingApprove,
-    loadingReject,
-    loadingRequestChanges,
-    error,
-    onApprove,
-    onReject,
-    onRequestChanges,
-}: StoreApplicationDetailsManagementCardProps) => {
+const StoreApplicationDetailsManagementCard = (
+    {
+        application,
+        loadingApprove,
+        loadingReject,
+        loadingRequestChanges,
+        error,
+        onApprove,
+        onReject,
+        onRequestChanges,
+    }: StoreApplicationDetailsManagementCardProps) => {
+
+
     const [rejectionReason, setRejectionReason] = useState("");
     const [rejectAdminNotes, setRejectAdminNotes] = useState("");
     const [requestChangesNotes, setRequestChangesNotes] = useState("");
@@ -54,10 +57,12 @@ const StoreApplicationDetailsManagementCard = ({
         [canManage, loadingApprove, loadingReject, loadingRequestChanges]
     );
 
+
     const handleApprove = async () => {
         if (!canManage) return;
         await onApprove();
     };
+
 
     const handleReject = async () => {
         if (!canManage) return;
@@ -76,6 +81,7 @@ const StoreApplicationDetailsManagementCard = ({
         setRejectAdminNotes("");
     };
 
+
     const handleRequestChanges = async () => {
         if (!canManage) return;
 
@@ -90,21 +96,34 @@ const StoreApplicationDetailsManagementCard = ({
         setRequestChangesNotes("");
     };
 
+
     return (
         <DetailsSectionCard title="إجراءات الإدارة">
-            {!canManage ? (
-                <AppInputError error='لا يمكن تنفيذ إجراءات على الطلب إلا إذا كانت حالته "PENDING".' />
-            ) : null}
+            {
+                !canManage
+                    ? <AppInputError error='لا يمكن تنفيذ إجراءات على الطلب إلا إذا كانت حالته "PENDING".' />
+                    : null
+            }
 
-            {error ? <AppInputError error={error} /> : null}
+            {
+                error
+                    ? <AppInputError error={error} />
+                    : null
+            }
 
             <div className={classes.sections}>
+
                 <section className={classes.actionCard}>
+
                     <div className={classes.actionHeader}>
-                        <h3 className={classes.actionTitle}>الموافقة على الطلب</h3>
+
+                        <h3 className={classes.actionTitle}>
+                            الموافقة على الطلب
+                        </h3>
                         <p className={classes.actionDescription}>
                             سيتم اعتماد الطلب وإنشاء متجر جديد لصاحب الطلب.
                         </p>
+
                     </div>
 
                     <div className={classes.actionsRow}>
@@ -112,35 +131,40 @@ const StoreApplicationDetailsManagementCard = ({
                             onClick={() => void handleApprove()}
                             loading={loadingApprove}
                             disabled={disableAllActions}
-                            text="موافقة على الطلب"
-                        />
+                            text="موافقة على الطلب" />
                     </div>
+
                 </section>
 
                 <section className={classes.actionCard}>
+
                     <div className={classes.actionHeader}>
-                        <h3 className={classes.actionTitle}>رفض الطلب</h3>
+
+                        <h3 className={classes.actionTitle}>
+                            رفض الطلب
+                        </h3>
                         <p className={classes.actionDescription}>
                             يجب كتابة سبب الرفض بشكل واضح، ويمكن إضافة ملاحظات داخلية.
                         </p>
+
                     </div>
 
                     <div className={classes.fields}>
+
                         <FieldWrapper label="سبب الرفض">
                             <AppTextArea
                                 value={rejectionReason}
                                 onChange={setRejectionReason}
-                                placeholder="اكتب سبب الرفض..."
-                            />
+                                placeholder="اكتب سبب الرفض..." />
                         </FieldWrapper>
 
                         <FieldWrapper label="ملاحظات الإدارة">
                             <AppTextArea
                                 value={rejectAdminNotes}
                                 onChange={setRejectAdminNotes}
-                                placeholder="ملاحظات إضافية للإدارة (اختياري)..."
-                            />
+                                placeholder="ملاحظات إضافية للإدارة (اختياري)..." />
                         </FieldWrapper>
+
                     </div>
 
                     <div className={classes.actionsRow}>
@@ -150,25 +174,29 @@ const StoreApplicationDetailsManagementCard = ({
                             disabled={
                                 disableAllActions || rejectionReason.trim().length < 3
                             }
-                            text="رفض الطلب"
-                        />
+                            text="رفض الطلب" />
                     </div>
+
                 </section>
 
                 <section className={classes.actionCard}>
+
                     <div className={classes.actionHeader}>
-                        <h3 className={classes.actionTitle}>طلب تعديلات</h3>
+
+                        <h3 className={classes.actionTitle}>
+                            طلب تعديلات
+                        </h3>
                         <p className={classes.actionDescription}>
                             اكتب الملاحظات المطلوبة ليتمكن مقدم الطلب من تعديل البيانات.
                         </p>
+
                     </div>
 
                     <FieldWrapper label="ملاحظات التعديل">
                         <AppTextArea
                             value={requestChangesNotes}
                             onChange={setRequestChangesNotes}
-                            placeholder="اكتب التعديلات المطلوبة..."
-                        />
+                            placeholder="اكتب التعديلات المطلوبة..." />
                     </FieldWrapper>
 
                     <div className={classes.actionsRow}>
@@ -178,10 +206,11 @@ const StoreApplicationDetailsManagementCard = ({
                             disabled={
                                 disableAllActions || requestChangesNotes.trim().length < 3
                             }
-                            text="طلب تعديلات"
-                        />
+                            text="طلب تعديلات" />
                     </div>
+
                 </section>
+
             </div>
         </DetailsSectionCard>
     );

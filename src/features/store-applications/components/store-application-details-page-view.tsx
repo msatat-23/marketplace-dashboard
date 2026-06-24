@@ -41,8 +41,7 @@ export default function StoreApplicationDetailsPageView() {
         return (
             <Error
                 errorMessage="لم يتم تحديد طلب المتجر المطلوب."
-                refetch={refetchApplication}
-            />
+                refetch={refetchApplication} />
         );
     }
 
@@ -60,14 +59,15 @@ export default function StoreApplicationDetailsPageView() {
 
     return (
         <PageViewCard>
+
             <StoreApplicationDetailsHeader
                 name={application.name}
                 storeType={application.storeType}
                 city={application.city?.name}
                 status={application.status}
                 onRefresh={refetchApplication}
-                onBack={() => backNavigation("/store-applications")}
-            />
+                onBack={() => backNavigation("/store-applications")} />
+
 
             <StoreApplicationDetailsOverviewCard application={application} />
 
@@ -87,8 +87,8 @@ export default function StoreApplicationDetailsPageView() {
                 error={managementError}
                 onApprove={approveApplication}
                 onReject={rejectApplication}
-                onRequestChanges={requestChangesApplication}
-            />
+                onRequestChanges={requestChangesApplication} />
+
         </PageViewCard>
     );
 }
