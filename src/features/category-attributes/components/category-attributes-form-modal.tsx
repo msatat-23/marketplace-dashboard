@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import classes from "./category-attributes-form-modal.module.css";
 import FieldWrapper from "../../../components/shared/field-wrapper";
 import Backdrop from "../../../components/ui/backdrop";
 import Modal from "../../../components/shared/modal";
@@ -30,6 +29,10 @@ import {
 } from "../constants/category-attributes-select-options";
 import { categoryAttributeModalContent } from "../constants/category-attribute-modal-content";
 import { initialFormErrors } from "../constants/category-attributes-initials";
+import TogglesCard from "../../../components/shared/toggles-card";
+import ErrorBox from "../../../components/shared/error-box";
+import InfoBox from "../../../components/shared/info-box";
+
 
 type CategoryAttributesFormModalProps = {
     isOpen: boolean;
@@ -231,7 +234,8 @@ const CategoryAttributesFormModal = (
 
                     <ModalSection>
 
-                        <div className={classes.toggles}>
+                        <TogglesCard>
+
                             <AppCheckbox
                                 label="إجباري"
                                 checked={values.isRequired}
@@ -257,23 +261,25 @@ const CategoryAttributesFormModal = (
                                 checked={values.isActive}
                                 onChange={(checked) => handleChange("isActive", checked)} />
 
-                        </div>
+                        </TogglesCard>
 
                     </ModalSection>
 
                     {
                         isOptionType &&
                         <ModalSection>
-                            <div className={classes.infoBox}>
+                            <InfoBox>
                                 بعد حفظ الخاصية يمكنك إدارة الخيارات من زر "الخيارات".
-                            </div>
+                            </InfoBox>
                         </ModalSection>
                     }
 
                     {
                         error &&
                         <ModalSection>
-                            <div className={classes.errorBox}>{error}</div>
+                            <ErrorBox>
+                                {error}
+                            </ErrorBox>
                         </ModalSection>
                     }
 

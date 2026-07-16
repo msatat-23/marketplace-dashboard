@@ -17,6 +17,7 @@ import CategoryAttributeModalPortal from "./category-attribute-modal.portal";
 import GetBackBtn from "../../../components/btns/get-back-btn";
 
 const CategoryAttributesPageView = () => {
+    
     const { categoryId = "" } = useParams();
 
     const {

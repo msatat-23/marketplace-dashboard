@@ -8,10 +8,11 @@ type CategoryAttributesTableRowProps = {
     onEditAttribute?: (attribute: CategoryAttributeListItem) => void;
 };
 
-const CategoryAttributesTableRow = ({
-    attribute,
-    onEditAttribute,
-}: CategoryAttributesTableRowProps) => {
+const CategoryAttributesTableRow = (
+    {
+        attribute,
+        onEditAttribute,
+    }: CategoryAttributesTableRowProps) => {
     const navigate = useNavigate();
 
     const isOptionType =
@@ -20,12 +21,17 @@ const CategoryAttributesTableRow = ({
 
     return (
         <tr>
+
             <td>
+
                 <div className={classes.attributeCell}>
                     <div className={classes.attributeInfo}>
-                        <p className={classes.attributeName}>{attribute.name}</p>
+                        <p className={classes.attributeName}>
+                            {attribute.name}
+                        </p>
                     </div>
                 </div>
+
             </td>
 
             <td>
@@ -36,30 +42,39 @@ const CategoryAttributesTableRow = ({
 
             <td>
                 <div className={classes.flags}>
-                    {attribute.isRequired ? (
-                        <span className={`${classes.badge} ${classes.requiredBadge}`}>
-                            إجباري
-                        </span>
-                    ) : null}
+                    {
+                        attribute.isRequired
+                            ? <span className={`${classes.badge} ${classes.requiredBadge}`}>
+                                إجباري
+                            </span>
+                            : null
+                    }
 
-                    {attribute.isFilterable ? (
-                        <span className={`${classes.badge} ${classes.filterableBadge}`}>
-                            قابل للتصفية
-                        </span>
-                    ) : null}
+                    {
+                        attribute.isFilterable
+                            ? <span className={`${classes.badge} ${classes.filterableBadge}`}>
+                                قابل للتصفية
+                            </span>
+                            : null
+                    }
 
-                    {attribute.isSortable ? (
-                        <span className={`${classes.badge} ${classes.sortableBadge}`}>
-                            قابل للترتيب
-                        </span>
-                    ) : null}
+                    {
+                        attribute.isSortable
+                            ? <span className={`${classes.badge} ${classes.sortableBadge}`}>
+                                قابل للترتيب
+                            </span>
+                            : null
+                    }
 
-                    {attribute.showInCard ? (
-                        <span className={`${classes.badge} ${classes.showInCardBadge}`}>
-                            ظاهر في البطاقة
-                        </span>
-                    ) : null}
+                    {
+                        attribute.showInCard
+                            ? <span className={`${classes.badge} ${classes.showInCardBadge}`}>
+                                ظاهر في البطاقة
+                            </span>
+                            : null
+                    }
                 </div>
+
             </td>
 
             <td>{attribute.dependsOnAttrName || "--"}</td>
@@ -74,10 +89,7 @@ const CategoryAttributesTableRow = ({
             <td>{attribute.optionsCount}</td>
 
             <td>
-                <span
-                    className={`${classes.badge} ${attribute.isActive ? classes.activeBadge : classes.inactiveBadge
-                        }`}
-                >
+                <span className={`${classes.badge} ${attribute.isActive ? classes.activeBadge : classes.inactiveBadge}`}>
                     {attribute.isActive ? "نشط" : "غير نشط"}
                 </span>
             </td>
@@ -85,6 +97,7 @@ const CategoryAttributesTableRow = ({
             <td>{attribute.sortOrder}</td>
 
             <td>
+
                 <div className={classes.actions}>
 
                     <TableActionBtn
@@ -98,7 +111,9 @@ const CategoryAttributesTableRow = ({
                         onClick={() => navigate(`/category-attributes/${attribute.id}/options`)} />
 
                 </div>
+
             </td>
+
         </tr>
     );
 };

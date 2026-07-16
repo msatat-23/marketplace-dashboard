@@ -8,10 +8,11 @@ type CategoryAttributesMobileListProps = {
     onEditAttribute?: (attribute: CategoryAttributeListItem) => void;
 };
 
-const CategoryAttributesMobileList = ({
-    attributes,
-    onEditAttribute,
-}: CategoryAttributesMobileListProps) => {
+const CategoryAttributesMobileList = (
+    {
+        attributes,
+        onEditAttribute,
+    }: CategoryAttributesMobileListProps) => {
 
     if (attributes.length === 0) {
         return <MobileOnlyCard>
@@ -28,8 +29,7 @@ const CategoryAttributesMobileList = ({
                     <CategoryAttributesCard
                         key={attribute.id}
                         attribute={attribute}
-                        onEditAttribute={onEditAttribute}
-                    />))
+                        onEditAttribute={onEditAttribute} />))
             }
         </MobileOnlyCard>
     );

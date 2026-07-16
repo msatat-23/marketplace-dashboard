@@ -10,10 +10,11 @@ type CategoryAttributesTableProps = {
 };
 
 
-const CategoryAttributesTable = ({
-    attributes,
-    onEditAttribute,
-}: CategoryAttributesTableProps) => {
+const CategoryAttributesTable = (
+    {
+        attributes,
+        onEditAttribute,
+    }: CategoryAttributesTableProps) => {
 
 
     return (
