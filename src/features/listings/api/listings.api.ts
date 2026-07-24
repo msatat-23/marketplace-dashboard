@@ -1,52 +1,53 @@
-
-import { apiClient } from "../../../services/api/apiClient";
+import { apiClient } from '../../../services/api/apiClient';
 import type {
-    ListingsFilters,
-    ListingsListResponse,
-    ListingsSummary,
-} from "../types/listings.types";
+  ListingsFilters,
+  ListingsListResponse,
+  ListingsSummary,
+} from '../types/listings.types';
 
 type ApiResponse<T> = {
-    success: boolean;
-    message?: string;
-    data: T;
+  success: boolean;
+  message?: string;
+  data: T;
 };
 
 type GetListingsRequestParams = {
-    filters: ListingsFilters;
-    page: number;
-    limit?: number;
+  filters: ListingsFilters;
+  page: number;
+  limit?: number;
 };
 
 export const getListingsRequest = async ({
-    filters,
-    page,
-    limit = 10,
+  filters,
+  page,
+  limit = 10,
 }: GetListingsRequestParams) => {
-    const params = new URLSearchParams();
+  const params = new URLSearchParams();
 
-    if (filters.search.trim()) {
-        params.set("search", filters.search.trim());
-    }
+  if (filters.userId.trim()) {
+    params.set('userId', filters.userId.trim());
+  }
 
-    if (filters.status !== "ALL") {
-        params.set("status", filters.status);
-    }
+  if (filters.search.trim()) {
+    params.set('search', filters.search.trim());
+  }
 
-    if (filters.sellerType !== "ALL") {
-        params.set("sellerType", filters.sellerType);
-    }
+  if (filters.status !== 'ALL') {
+    params.set('status', filters.status);
+  }
 
-    params.set("sortBy", filters.sortBy);
-    params.set("sortOrder", filters.sortOrder);
-    params.set("page", String(page));
-    params.set("limit", String(limit));
+  if (filters.sellerType !== 'ALL') {
+    params.set('sellerType', filters.sellerType);
+  }
 
-    return apiClient.get<ApiResponse<ListingsListResponse>>(
-        `/admin/listings?${params.toString()}`
-    );
+  params.set('sortBy', filters.sortBy);
+  params.set('sortOrder', filters.sortOrder);
+  params.set('page', String(page));
+  params.set('limit', String(limit));
+
+  return apiClient.get<ApiResponse<ListingsListResponse>>(`/admin/listings?${params.toString()}`);
 };
 
 export const getListingsSummaryRequest = async () => {
-    return apiClient.get<ApiResponse<ListingsSummary>>(`/admin/listings/summary`);
+  return apiClient.get<ApiResponse<ListingsSummary>>(`/admin/listings/summary`);
 };
