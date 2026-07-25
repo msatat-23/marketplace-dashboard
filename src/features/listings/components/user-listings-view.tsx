@@ -2,7 +2,6 @@ import SkeletonPage from '@/components/ui/skeletons/skeleton-page';
 import { useListingsPage } from '../hooks/useListingsPage';
 import Error from '@/components/error/error';
 import PageViewCard from '@/components/shared/page-view-card';
-import ListingsPageHeader from './listings-page-header';
 import ListingsSummaryCards from './listings-summary-cards';
 import ListingsFilterBar from './listings-filter-bar';
 import TableSkeleton from '@/components/ui/skeletons/table-skeleton';
@@ -11,6 +10,7 @@ import MobileListSkeleton from '@/components/ui/skeletons/mobile-list-skeleton';
 import ListingsMobileList from './listings-mobile-list';
 import PaginationSkeleton from '@/components/ui/skeletons/pagination-skeleton';
 import Pagination from '@/components/pagination/pagination';
+import UserListingsHeader from './user-listings-header';
 
 const UserListingsView = ({ userId }: { userId: string }) => {
   const {
@@ -27,7 +27,7 @@ const UserListingsView = ({ userId }: { userId: string }) => {
     updateSortOrder,
     clearFilters,
     refetchPage,
-  } = useListingsPage(userId);
+  } = useListingsPage({ userId, storeId: '' });
 
   const onRefresh = () => {
     refetchPage();
@@ -47,7 +47,7 @@ const UserListingsView = ({ userId }: { userId: string }) => {
 
   return (
     <PageViewCard>
-      <ListingsPageHeader totalListings={data.summary.totalListings} onRefresh={onRefresh} />
+      <UserListingsHeader totalListings={data.summary.totalListings} onRefresh={onRefresh} />
 
       <ListingsSummaryCards summary={data.summary} />
 

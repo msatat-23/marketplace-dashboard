@@ -6,6 +6,7 @@ import type { ListingsFilters, ListingsPageData } from '../types/listings.types'
 
 const DEFAULT_FILTERS: ListingsFilters = {
   userId: '',
+  storeId: '',
   search: '',
   status: 'ALL',
   sellerType: 'ALL',
@@ -13,7 +14,12 @@ const DEFAULT_FILTERS: ListingsFilters = {
   sortOrder: 'desc',
 };
 
-export const useListingsPage = (userId = '') => {
+type UseListingPageParams = {
+  userId?: string;
+  storeId?: string;
+};
+
+export const useListingsPage = ({ userId = '', storeId = '' }: UseListingPageParams) => {
   const [filters, setFilters] = useState<ListingsFilters>(DEFAULT_FILTERS);
   const [page, setPage] = useState(1);
 
@@ -26,6 +32,16 @@ export const useListingsPage = (userId = '') => {
 
     updateUserIdInFilters();
   }, [userId]);
+
+  useEffect(() => {
+    if (!storeId) return;
+
+    const updateUserIdInFilters = () => {
+      setFilters((prev) => ({ ...prev, storeId }));
+    };
+
+    updateUserIdInFilters();
+  }, [storeId]);
 
   const listingsQuery = useQuery({
     queryKey: ['admin-listings', filters, page],
@@ -40,9 +56,9 @@ export const useListingsPage = (userId = '') => {
   });
 
   const summaryQuery = useQuery({
-    queryKey: ['admin-listings-summary'],
+    queryKey: ['admin-listings-summary', userId, storeId],
     queryFn: async () => {
-      const res = await getListingsSummaryRequest();
+      const res = await getListingsSummaryRequest({ userId, storeId });
       return res.data.data;
     },
   });

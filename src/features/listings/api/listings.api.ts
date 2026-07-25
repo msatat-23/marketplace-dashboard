@@ -28,6 +28,10 @@ export const getListingsRequest = async ({
     params.set('userId', filters.userId.trim());
   }
 
+  if (filters.storeId.trim()) {
+    params.set('storeId', filters.storeId.trim());
+  }
+
   if (filters.search.trim()) {
     params.set('search', filters.search.trim());
   }
@@ -48,6 +52,18 @@ export const getListingsRequest = async ({
   return apiClient.get<ApiResponse<ListingsListResponse>>(`/admin/listings?${params.toString()}`);
 };
 
-export const getListingsSummaryRequest = async () => {
-  return apiClient.get<ApiResponse<ListingsSummary>>(`/admin/listings/summary`);
+export const getListingsSummaryRequest = async ({ userId = '', storeId = '' }) => {
+  const params = new URLSearchParams();
+
+  if (userId) {
+    params.set('userId', userId);
+  }
+
+  if (storeId) {
+    params.set('storeId', storeId);
+  }
+
+  return apiClient.get<ApiResponse<ListingsSummary>>(
+    `/admin/listings/summary?${params.toString()}`,
+  );
 };

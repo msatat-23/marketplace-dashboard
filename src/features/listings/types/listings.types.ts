@@ -63,6 +63,7 @@ export type ListingsSummary = {
 
 export type ListingsFilters = {
   userId: string;
+  storeId: string;
   search: string;
   status: ListingStatus | 'ALL';
   sellerType: SellerType | 'ALL';
