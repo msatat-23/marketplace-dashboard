@@ -1,0 +1,60 @@
+.mainLayout {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-main-color);
+  display: flex;
+  position: relative;
+}
+
+.mainContent {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.pageContent {
+  flex: 1;
+  width: 100%;
+  padding: 16px;
+  position: relative;
+  z-index: 2;
+  margin-top: 78px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  border: none;
+  outline: none;
+  background: var(--bg-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 80;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .pageContent {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mainLayout {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+
+  .pageContent {
+    padding: 24px;
+  }
+
+  .backdrop {
+    display: none;
+  }
+}

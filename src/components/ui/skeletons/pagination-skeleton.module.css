@@ -1,0 +1,32 @@
+.paginationWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pages {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pageButton {
+  width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  outline: none;
+  border-radius: 12px;
+}
+.paginationButton {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  outline: none;
+  border-radius: 12px;
+}

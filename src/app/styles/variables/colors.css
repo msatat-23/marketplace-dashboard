@@ -1,0 +1,100 @@
+:root {
+  /* ========== Brand Colors ========== */
+  --main-color: #007abd;
+  --main-color-hover: #1090d8;
+  --main-color-active: #00659d;
+  --main-color-soft: rgba(0, 122, 189, 0.1);
+
+  --accent-color: #38bdf8;
+  --accent-color-hover: #7dd3fc;
+  --accent-color-active: #0ea5e9;
+  --accent-color-soft: rgba(56, 189, 248, 0.14);
+
+  /* ========== Dashboard Backgrounds ========== */
+  --bg-main-color: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-secondary: #eef3f8;
+  --bg-surface-tertiary: #e7eef6;
+
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fbff;
+  --bg-card-active: #eef6fd;
+
+  --bg-sidebar: #0c1b29;
+  --bg-sidebar-hover: #12283b;
+  --bg-sidebar-active: #17344b;
+
+  --bg-navbar: rgba(255, 255, 255, 0.92);
+
+  --bg-input: #f8fafc;
+  --bg-input-focus: #ffffff;
+
+  --bg-overlay: rgba(15, 23, 42, 0.18);
+  --bg-backdrop: rgba(2, 8, 23, 0.2);
+
+  /* ========== Text Colors ========== */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-soft: #94a3b8;
+  --text-placeholder: #94a3b8;
+  --text-inverse: #ffffff;
+  --text-dark-on-accent: #001f33;
+
+  --text-sidebar-primary: rgba(255, 255, 255, 0.96);
+  --text-sidebar-secondary: rgba(255, 255, 255, 0.76);
+  --text-sidebar-muted: rgba(255, 255, 255, 0.54);
+
+  /* ========== Borders ========== */
+  --border-color: #dbe5ef;
+  --border-color-strong: #c9d8e6;
+  --border-soft: #e8eef5;
+  --border-accent: #7dd3fc;
+  --border-sidebar: rgba(255, 255, 255, 0.08);
+
+  /* ========== Status Colors ========== */
+  --success-color: #16a34a;
+  --success-hover: #15803d;
+  --success-soft: rgba(22, 163, 74, 0.12);
+  --success-text: #166534;
+
+  --warning-color: #d97706;
+  --warning-hover: #b45309;
+  --warning-soft: rgba(217, 119, 6, 0.14);
+  --warning-text: #92400e;
+
+  --danger-color: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --danger-text: #991b1b;
+
+  --info-color: #0284c7;
+  --info-hover: #0369a1;
+  --info-soft: rgba(2, 132, 199, 0.12);
+  --info-text: #075985;
+
+  /* ========== Table ========== */
+  --table-head-bg: #f8fafc;
+  --table-row-hover: #f5f9fd;
+  --table-border: #e2e8f0;
+
+  /* ========== Scrollbar ========== */
+  --scrollbar-bg: #edf2f7;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+
+  /* ========== Shadows ========== */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.12);
+
+  --shadow-accent-sm: 0 4px 14px rgba(56, 189, 248, 0.18);
+  --shadow-accent-md: 0 10px 24px rgba(56, 189, 248, 0.22);
+
+  /* ========== Interactive ========== */
+  --icon-color: #475569;
+  --icon-color-hover: #0f172a;
+  --icon-soft-bg: #eff6ff;
+  --icon-soft-bg-hover: #dbeafe;
+}

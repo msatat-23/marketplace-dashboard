@@ -1,0 +1,94 @@
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.table {
+  width: 100%;
+  min-width: 900px;
+}
+
+.table thead {
+  background: var(--table-head-bg);
+}
+
+.table th,
+.table td {
+  padding: 16px;
+  text-align: right;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table th {
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.table td {
+  font-size: 14px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background var(--transition-base);
+}
+
+.table tbody tr:hover {
+  background: var(--table-row-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tableCellMuted {
+  color: var(--text-muted);
+}
+
+.tableActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.statusSuccess {
+  background: var(--success-soft);
+  color: #7df0a4;
+}
+
+.statusPending {
+  background: var(--warning-soft);
+  color: #ffd27a;
+}
+
+.statusDanger {
+  background: var(--danger-soft);
+  color: #ff8c89;
+}
+
+.statusInfo {
+  background: var(--info-soft);
+  color: #8bdcff;
+}

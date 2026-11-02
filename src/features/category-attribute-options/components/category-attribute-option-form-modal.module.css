@@ -1,0 +1,9 @@
+.errorBox {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font-size: 13px;
+  line-height: 1.7;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}

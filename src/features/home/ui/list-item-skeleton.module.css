@@ -1,0 +1,27 @@
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #dbe7f3;
+}
+
+.activityDot {
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.activityContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.activityTitle {
+  line-height: 1.4;
+}
+
+.activityDescription {
+  margin-top: 4px;
+  line-height: 1.7;
+}

@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+@import "./variables/colors.css";
+@import "./variables/typography.css";
+@import "./variables/spacing.css";
+@import "./variables/radius.css";
+@import "./variables/shadows.css";
+@import "./variables/transitions.css";
+@import "./variables/z-index.css";
+
+@import "./base/global.css";
+@import "./base/utilities.css";
+
+@import "./components/button.css";
+@import "./components/input.css";
+@import "./components/card.css";
+@import "./components/table.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --main-color: #007abd;
+  --bg-color: linear-gradient(135deg, #001f33, #007abd);
+}
+
+body {
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+}
+
+[aria-label]:hover:after,
+[aria-label]:focus-visible:after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 2.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  background: #333;
+  color: #fff;
+  white-space: nowrap;
+  border-radius: 4px;
+  font-size: 0.85em;
+  z-index: 10;
+  display: block;
+  animation: showAriaLabelAnimation 0.3s;
+}
+@keyframes showAriaLabelAnimation {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes zeroPointThreeOpacity {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}

@@ -1,0 +1,25 @@
+.authLayout {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.credentials {
+  position: fixed;
+  height: 200px;
+  width: 200px;
+  background-color: #fff;
+  top: 50%;
+  left: 100px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+  color: var(--main-color);
+  font-weight: 900;
+  border-radius: 20px;
+  padding: 40px 10px;
+}

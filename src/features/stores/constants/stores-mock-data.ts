@@ -1,0 +1,63 @@
+import type { StoresPageData } from "../types/stores.types";
+
+export const storesMockData: StoresPageData = {
+    summary: {
+        totalStores: 38,
+        activeStores: 21,
+        pendingStores: 8,
+        suspendedStores: 5,
+        verifiedStores: 14,
+    },
+    stores: [
+        {
+            id: "store-1",
+            name: "متجر النور",
+            storeType: "إلكترونيات",
+            description: "متجر متخصص في الأجهزة الإلكترونية",
+            cardImageUrl: "https://via.placeholder.com/300x200",
+            logoUrl: null,
+            phone: "0999999999",
+            whatsapp: "0999999999",
+            email: "noor@example.com",
+            address: "دمشق - المزة",
+            status: "ACTIVE",
+            isVerified: true,
+            createdAt: new Date().toISOString(),
+            city: { id: "1", name: "دمشق" },
+            user: {
+                id: "user-1",
+                fullName: "أحمد محمد",
+                phone: "0999999999",
+                email: "ahmad@example.com",
+            },
+        },
+        {
+            id: "store-2",
+            name: "متجر الأناقة",
+            storeType: "ألبسة",
+            description: "متجر للألبسة والإكسسوارات",
+            cardImageUrl: "https://via.placeholder.com/300x200",
+            logoUrl: null,
+            phone: "0988888888",
+            whatsapp: null,
+            email: "fashion@example.com",
+            address: "حلب - الجميلية",
+            status: "PENDING",
+            isVerified: false,
+            createdAt: new Date().toISOString(),
+            city: { id: "2", name: "حلب" },
+            user: {
+                id: "user-2",
+                fullName: "سارة علي",
+                phone: "0988888888",
+                email: "sara@example.com",
+            },
+        },
+    ],
+    pagination: {
+        page: 1,
+        limit: 10,
+        total: 38,
+        totalPages: 4,
+    },
+};

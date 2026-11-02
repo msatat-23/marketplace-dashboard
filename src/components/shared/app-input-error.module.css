@@ -1,0 +1,7 @@
+.errorText {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--danger-text);
+  font-size: 12px;
+  font-weight: 600;
+}

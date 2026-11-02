@@ -1,0 +1,9 @@
+.infoBox {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  border: 1px dashed var(--border-color);
+}

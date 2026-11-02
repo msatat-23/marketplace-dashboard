@@ -1,0 +1,110 @@
+.attributeCell {
+  display: flex;
+  align-items: center;
+}
+
+.attributeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.attributeName {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.referenceInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dataTypeBadge {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+.requiredBadge {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.filterableBadge {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.sortableBadge {
+  background: rgba(139, 92, 246, 0.14);
+  color: #6d28d9;
+}
+
+.showInCardBadge {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369a1;
+}
+
+.activeBadge {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.inactiveBadge {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.primaryButton,
+.secondaryButton {
+  min-width: 82px;
+  height: 38px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: var(--main-color);
+  color: var(--text-inverse);
+}
+
+.primaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondaryButton {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}

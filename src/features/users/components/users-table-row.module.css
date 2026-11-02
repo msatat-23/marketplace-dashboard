@@ -1,0 +1,58 @@
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fullName {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.userId {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.badge {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ACTIVE {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.PENDING {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.SUSPENDED {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.roleBadge {
+  background: var(--main-color-soft);
+  color: var(--main-color);
+}
+
+.verificationCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.verificationItem {
+  color: var(--text-secondary);
+  font-size: 12px;
+}

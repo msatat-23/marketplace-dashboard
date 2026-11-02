@@ -1,0 +1,107 @@
+.button {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-base);
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-fast),
+    opacity var(--transition-base);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.buttonPrimary {
+  background: var(--accent-color);
+  color: var(--text-dark-on-accent);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+}
+
+.buttonPrimary:hover {
+  background: var(--accent-color-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.45);
+}
+
+.buttonPrimary:focus {
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.12),
+    0 0 0 8px rgba(56, 189, 248, 0.25);
+}
+
+.buttonSecondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--blur-md);
+}
+
+.buttonSecondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--border-color-strong);
+  transform: translateY(-2px);
+}
+
+.buttonOutline {
+  background: transparent;
+  color: var(--accent-color-hover);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+}
+
+.buttonOutline:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(125, 211, 252, 0.8);
+}
+
+.buttonDanger {
+  background: var(--danger-color);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(229, 57, 53, 0.28);
+}
+
+.buttonDanger:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.buttonGhost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.buttonGhost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.buttonSm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.buttonLg {
+  min-height: 52px;
+  padding: 0 22px;
+  font-size: 16px;
+}

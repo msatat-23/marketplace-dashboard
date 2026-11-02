@@ -1,0 +1,11 @@
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 1200px) {
+  .mainGrid {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}

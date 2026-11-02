@@ -1,0 +1,147 @@
+.storeCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 230px;
+}
+
+.storeAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007abd, #38bdf8);
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.storeAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.storeName {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaText {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.metaDivider {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.ownerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+}
+
+.ownerName {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ownerMeta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.badge {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ACTIVE {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.PENDING {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.SUSPENDED,
+.SUSPENDED_BY_ADMIN {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.REJECTED {
+  background: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+}
+
+.verifiedBadge {
+  background: var(--main-color-soft);
+  color: var(--main-color);
+}
+
+.unverifiedBadge {
+  background: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contactItem {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.viewButton {
+  min-width: 82px;
+  height: 38px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: var(--main-color);
+  color: var(--text-inverse);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.viewButton:hover {
+  background: var(--main-color-hover);
+  transform: translateY(-1px);
+}

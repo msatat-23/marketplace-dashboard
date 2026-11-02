@@ -1,0 +1,6 @@
+:root {
+  /* ========== Layout ========== */
+  --sidebar-width: 280px;
+  --topbar-height: 72px;
+  --content-max-width: 1600px;
+}
